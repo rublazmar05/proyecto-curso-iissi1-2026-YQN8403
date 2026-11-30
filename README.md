@@ -736,20 +736,26 @@ Si se identificaron jerarquías en el modelo conceptual, se debe justificar la e
 
 La matriz debe relacionar las restricciones del modelo conceptual con los elementos del modelo tecnológico en SQL, como disparadores y restricciones declarativas. Para el entregable 3, se deben incluir las reglas de negocio y su implementación mediante restricciones o disparadores.
 
-|         | Entidad X | Asociación X | Restricción X | Entidad 2... |
-| :------ | :-------- | :----------- | :------------ | :----------- |
-| TABLA-1 |           |              |               |              |
-| TABLA-2 |           |              |               |              |
-| TABLA-3 |           |              |               |              |
-| TABLA-4 |           |              |               |              |
-| TRIG-1  |           |              |               |              |
-| TRIG-2  | X         | X            |               | X            |
-| TRIG-3  |           | X            |               | X            |
-| TRIG-4  |           |              | X             |              |
-| CONST-1 |           |              |               |              |
-| CONST-2 | X         | X            |               | X            |
-| CONST-3 |           | X            |               | X            |
-| CONST-4 |           |              | X             |              |
+|                          | Restricción 1 | Restricción 2 | Restricción 3 | Restricción 4 | Restricción 5 |
+| :----------------------- | :------------ | :------------ | :------------ | :------------ | :------------ |
+| Usuarios                 | X             | X             |               |               |               |
+| Clientes                 | X             |               |               |               |               |
+| Empleados                |               | X             |               |               |               |
+| Productos                |               | X             |               |               |               |
+| Pedidos                  | X             |               | X             | X             | X             |
+| LineasPedido             | X             |               |               | X             | X             |
+| Pagos                    | X             |               |               | X             | X             |
+| Devoluciones             |               |               | X             |               |               |
+| Valoración 1-10          |               |               |               |               |               |
+| Salario>0                |               |               |               |               |               |
+| PrecioUnitario>=0        | X             |               |               | X             | X             |
+| cantidadProducto>0       | X             |               |               | X             | X             |
+| importe>0                | X             |               |               | X             | X             |
+| t_limiteDeudaCliente     | X             |               |               |               |               |
+| t_limitePedidosEmpleado  |               | X             |               |               |               |
+| TRIG-3                   |               |               | X             |               |               |
+| TRIG-4                   |               |               |               | X             |               |
+| TRIG-5                   |               |               |               |               | X             |
 
 Se consideran todos los tipos de restricciones declarativas, es decir, las definidas en las instrucciones `CREATE TABLE`.
 
