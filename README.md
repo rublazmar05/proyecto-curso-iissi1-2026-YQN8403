@@ -591,14 +591,12 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos positivos**
 
-- Un cliente sin deudas con la empresa introduce en la linea de pedido 100 camisetas a 20 euros cada una.
 - Un cliente sin deudas con la empresa introduce en la linea de pedido 100 chaquetas a 40 euros cada una.
 - Un cliente con una deuda calculada de 2000 euros hacia la empresa introduce una linea de pedido con un valor total de 1999'99 euros.
 
 **Casos negativos**
 
-- Salta error cuando un cliente sin deudas intenta introducir una linea de pedido de 100 chaquetas a 40 euros cada una.
-- Salta error cuando un cliente con una deuda de 3980 euros intenta introducir una linea de pedido de 1 pantalón a 30 euros.
+- Salta una excepción esperada cuando un cliente con una deuda de 4980 euros intenta introducir una linea de pedido de 1 pantalón a 30 euros.
 
 #### Escenarios de prueba de la RN-002
 
@@ -606,24 +604,21 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 - Un empleado de la empresa está a cargo de 3 pedidos y llega una petición para realizar otro pedido más.
 - Un empleado de la empresa no tiene ningún pedido asociado y le llegan 4 peticiones al mismo tiempo para encargarse de 4 pedidos.
-- Salta un error cuando un empleado de la empresa con 5 pedidos asignados recibe una petición para encargarse de otro pedido más.
 
 **Casos negativos**
 
-- Salta error cuando un empleado está a cargo de 1 pedido y llega una petición para realizar otro pedido más.
-- No salta ningún error si un empleado de la empresa con 5 pedidos asignados recibe una petición para encargarse de otro pedido más.
+- Salta una excepcion esperada cuando un empleado está a cargo de 2 pedidos y llega una petición para encargarse de 3 pedidos más.
 
 #### Escenarios de prueba de la RN-003
 
 **Casos positivos**
 
 - Un cliente trata de hacer una devolución a la semana de comprar el producto.
-- Salta un error cuando un cliente trata de hacer una devolución a los dos meses de comprar el producto.
 - Un cliente trata de hacer una devolución a los 29 días de comprar el producto a las 23:59:50 de la noche.
 
 **Casos negativos**
 
-- Salta error cuando un cliente trata de hacer una devolución al día siguiente de comprar el producto.
+- Salta una excepción esperada cuando un cliente trata de hacer una devolución dos meses después de comprar el producto.
 
 #### Escenarios de prueba de la RN-004
 
@@ -631,25 +626,21 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 - Un cliente trata de hacer un pago menor a 500.00 euros en un solo plazo.
 - Un cliente trata de hacer un pago de 2499.99 euros en 3 plazos distintos de 833.33 euros cada uno.
-- Salta un error cuando un cliente trata de hacer un pago de 200.00 euros en más de un plazo.
 
 **Casos negativos**
 
-- No ocurre nada si un cliente trata de hacer un pago de 170.00 euros en 2 plazos.
-- Salta un error cuando un cliente trata de hacer un pago de 700.00 euros en más de un plazo.
+- Salta una excepción esperada cuando un cliente trata de hacer un pago de 200.00 euros en más de un plazo.
 
 #### Escenarios de prueba de la RN-005
 
 **Casos positivos**
 
 - Un empleado envía un pedido de 80.00 euros después que el cliente pague la cantidad íntegra del mismo.
-- Un empleado envía un pedido de 120.00 euros después que el cliente pague 50.00 euros.
-- Salta un error cuando un empleado envía un pedido de 80.00 euros después que el cliente pague solo 25.00 euros del mismo.
+- Un empleado envía un pedido de 120.00 euros después que el cliente pague 50.00 euros del mismo.
 
 **Casos negativos**
 
-- No salta ningún error si un empleado envía un pedido de 60.00 euros después que un cliente pague solo 10.00 euros.
-- Salta un error si un empleado envía un pedido de 160.00 euros y el cliente ya ha pagado 100.00 euros.
+- Salta una excepción esperada si un empleado envía un pedido de 160.00 euros después de que el cliente pague solo 20.00 euros del mismo.
 
 ---
 
