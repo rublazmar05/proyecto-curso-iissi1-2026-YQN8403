@@ -440,76 +440,234 @@ Este glosario recoge los términos del dominio de KUMAFU necesarios para compren
 
 #### 4.1.1. Requisitos de información
 
-##### R.I.01. Registro de usuarios, clientes y empleados
+##### R.I.01. Información sobre usuarios
 
-- **Como:** Administrador.
-- **Quiero:** Registrar los datos de la entidad **Usuario** (`nombre`, `apellidos`, `email`, `password` y `telefono`), diferenciando mediante jerarquía completa y disjunta (`{complete, disjoint}`) entre **Cliente** (`direccionEnvio` y `/deuda` derivada, relacionado con **Pedido** mediante **solicita**) y **Empleado** (`fechaContratación` y `salario`, relacionado con **Pedido** mediante **gestiona**).
-- **Para:** Gestionar las cuentas de acceso al sistema, las direcciones de envío y deudas de los clientes, y la asignación de pedidos a los empleados.
-
-**Pruebas de aceptación**
-
-- Comprobar que se almacenan los atributos definidos para **Usuario** (`nombre`, `apellidos`, `email`, `password` y `telefono: str`) y que todo usuario es exclusivamente **Cliente** o **Empleado** (`{complete, disjoint}`).
-- Comprobar que para cada **Cliente** se almacena su `direccionEnvio`, se calcula su atributo derivado `/deuda` y se relaciona con los pedidos que solicita (**solicita**, `1` a `0..*`), impidiendo nuevas solicitudes si alcanza o supera los 500 euros de deuda (**R.N.001**).
-- Comprobar que para cada **Empleado** se almacenan su `fechaContratación` y `salario`, y se relaciona con los pedidos que gestiona (**gestiona**, `1` a `0..*`), sin superar el límite de 5 pedidos en curso (`{EN_CURSO}`) gestionados simultáneamente (**R.N.002**).
-
-##### R.I.02. Registro de pedidos
-
-- **Como:** Encargado de almacén.
-- **Quiero:** Registrar los datos de cada **Pedido** (`fechaEnvío` opcional, `fechaEntrega` opcional, `valoración` opcional, `comentario` opcional y los atributos derivados `/precioTotal`, `/estado: EstadoPedido`, `/importePorPagar` y `/estadoDevolucion: EstadoDevolucion`), así como sus relaciones con el cliente que lo realiza (**solicita** `Cliente`), el empleado que lo gestiona (**gestiona** `Empleado`), los productos incluidos (**Contiene** `Producto` mediante `LineaPedido`), los pagos asociados (**tiene** `Pago`) y su posible devolución (**solicita** `Devolucion`).
-- **Para:** Realizar el seguimiento completo de las compras, su estado de tramitación y entrega, sus pagos, sus devoluciones y su valoración.
+Como administrador,
+quiero disponer de la siguiente información sobre los usuarios:
+- El nombre y los apellidos
+- El correo electrónico
+- La contraseña
+- El teléfono
 
 **Pruebas de aceptación**
 
-- Comprobar que se almacenan los atributos definidos para la entidad **Pedido** (`fechaEnvío` [0..1], `fechaEntrega` [0..1], `valoración` [0..1] y `comentario` [0..1]) y se calculan sus atributos derivados (`/precioTotal`, `/estado: EstadoPedido` [*Procesando*, *Enviado*, *EnReparto*, *Entregado*, *Cancelado*], `/importePorPagar` y `/estadoDevolucion: EstadoDevolucion` [*Enviado*, *EnRevision*, *Aceptada*, *Rechazada*]).
-- Comprobar que todo pedido está asociado a un único **Cliente** que lo solicita (`1` a `0..*`), a un único **Empleado** que lo gestiona (`1` a `0..*`) y contiene al menos un **Producto** (`1..*`) a través de **LineaPedido**.
-- Comprobar que un pedido puede tener asociados cero o varios pagos (**Pago**, `0..*`) mediante la relación **tiene** y como máximo una **Devolucion** (`0..1`) mediante la relación **solicita**.
-- Comprobar que no se permite registrar un nuevo pedido para un cliente cuya `/deuda` sea mayor o igual a 500 euros (**R.N.001**), ni asignarlo a un empleado que ya gestione 5 pedidos en curso (**R.N.002**).
+- Se registra un usuario nuevo, se pide un listado de usuarios y aparece el usuario nuevo.
+- Se modifican los datos de un usuario, se pide un listado de usuarios y aparece el usuario con los datos modificados.
+- Se elimina un usuario, se pide un listado de usuarios y aparece como eliminado.
+- Se intenta registrar un usuario con un correo electrónico ya registrado y se recibe un mensaje de error.
+- No se permiten registros de usuarios nuevos ni modificaciones que dejen sin valor algún dato obligatorio.
 
-##### R.I.03. Registro de líneas de pedido
+##### R.I.02. Información sobre clientes
 
-- **Como:** Encargado de almacén.
-- **Quiero:** Registrar cada **LineaPedido** (`cantidadPedida` y `/precioUnitario` derivado) como clase asociativa de la relación **Contiene** entre **Pedido** y **Producto**.
-- **Para:** Conocer el detalle de prendas, cantidades e importes unitarios que componen cada pedido.
-
-**Pruebas de aceptación**
-
-- Comprobar que la clase asociativa **LineaPedido** almacena el atributo `cantidadPedida` y calcula el atributo derivado `/precioUnitario`.
-- Comprobar que cada **LineaPedido** vincula un **Pedido** (`0..*`) con al menos un **Producto** (`1..*`) mediante la asociación **Contiene**.
-
-##### R.I.04. Registro de pagos
-
-- **Como:** Cliente.
-- **Quiero:** Que el sistema registre los datos de cada **Pago** (`cantidad` y `/estadoPago: EstadoPago` derivado), asociándolo con el pedido correspondiente mediante la relación **tiene** (`Pedido`).
-- **Para:** Llevar el control de los importes abonados, el estado de cada cobro y el importe pendiente de pago de cada pedido.
+Como administrador,
+quiero disponer de la siguiente información sobre los clientes:
+- Sus datos de usuario (nombre, apellidos, correo electrónico, contraseña y teléfono)
+- La dirección de envío
+- La deuda acumulada
+- Los pedidos que realiza el cliente
+- Las reseñas que escribe el cliente
 
 **Pruebas de aceptación**
 
-- Comprobar que se almacena el atributo `cantidad` y se obtiene el atributo derivado `/estadoPago: EstadoPago` (*EnProceso*, *Confirmado* o *Fallido*) definidos para la entidad **Pago**.
-- Comprobar que cada pago está asociado obligatoriamente a un único **Pedido** mediante la relación **tiene** (`1` `Pedido` a `0..*` `Pago`).
-- Comprobar que si el `/precioTotal` del pedido es inferior a 500 euros no se permite registrar más de un pago para dicho pedido, conforme a la regla de negocio **R.N.004**.
+- Se registra un cliente nuevo, se pide un listado de clientes y aparece el cliente nuevo con su dirección de envío y su deuda calculada.
+- Se modifican los datos de un cliente, se pide un listado de clientes y aparece el cliente con los datos modificados.
+- Se elimina un cliente, se pide un listado de clientes y aparece como eliminado.
+- No se permiten registros de clientes nuevos ni modificaciones que dejen sin valor la dirección de envío o sus datos de usuario.
+- Se intenta registrar un usuario como cliente cuando ya está registrado como empleado y se recibe un mensaje de error.
 
-##### R.I.05. Registro de productos
+##### R.I.03. Información sobre empleados
 
-- **Como:** Gerente de la tienda.
-- **Quiero:** Registrar los datos de cada **Producto** (`nombre`, `descripcion` opcional, `valoración` opcional, `precio`, `stock` y `/disponibilidad` derivada) junto con su relación con los pedidos en los que se incluye (**Contiene** `Pedido` a través de `LineaPedido`).
-- **Para:** Disponer del catálogo de prendas actualizado con sus características, existencias, disponibilidad y precios para su consulta y venta.
-
-**Pruebas de aceptación**
-
-- Comprobar que se almacenan los atributos definidos para la entidad **Producto** (`nombre`, `descripcion` [0..1], `valoración` [0..1], `precio` y `stock`) y que `/disponibilidad` se calcula como atributo derivado en función de las existencias.
-- Comprobar que un producto puede formar parte de cero o varios pedidos (`0..*`) a través de la asociación **Contiene** y la clase asociativa **LineaPedido**.
-
-##### R.I.06. Registro de devoluciones
-
-- **Como:** Gerente de la tienda.
-- **Quiero:** Registrar las solicitudes de **Devolucion** (`fechaSolicitud` y `descripción` opcional), asociándolas con su pedido correspondiente mediante la relación **solicita** (`Pedido`).
-- **Para:** Gestionar las incidencias comunicadas sobre los pedidos y reflejar su evolución en el `/estadoDevolucion` del pedido.
+Como administrador,
+quiero disponer de la siguiente información sobre los empleados:
+- Sus datos de usuario (nombre, apellidos, correo electrónico, contraseña y teléfono)
+- La fecha de incorporación
+- El salario
+- La valoración media
+- Los pedidos que gestiona el empleado
+- El local en el que trabaja, si tiene uno asignado
 
 **Pruebas de aceptación**
 
-- Comprobar que se almacenan los atributos definidos para la entidad **Devolucion** (`fechaSolicitud` y `descripción` [0..1]).
-- Comprobar que cada **Devolucion** se asocia obligatoriamente a un único **Pedido** mediante la relación **solicita** (`1` `Pedido` a `0..1` `Devolucion`), reflejando el estado de tramitación en el atributo derivado `/estadoDevolucion: EstadoDevolucion` del pedido (*Enviado*, *EnRevision*, *Aceptada* o *Rechazada*).
-- Comprobar que solo se permite registrar una devolución si han transcurrido menos de 30 días, conforme a la regla de negocio **R.N.003**.
+- Se registra un empleado nuevo, se pide un listado de empleados y aparece el empleado nuevo con su fecha de incorporación, salario y valoración media.
+- Se modifican los datos de un empleado, se pide un listado de empleados y aparece el empleado con los datos modificados.
+- Se elimina un empleado, se pide un listado de empleados y aparece como eliminado.
+- No se permiten registros de empleados nuevos ni modificaciones que dejen sin valor la fecha de incorporación, el salario o sus datos de usuario.
+- Se intenta registrar un usuario como empleado cuando ya está registrado como cliente y se recibe un mensaje de error.
+
+##### R.I.04. Información sobre pedidos
+
+Como encargado de almacén,
+quiero disponer de la siguiente información sobre los pedidos:
+- El cliente que realiza el pedido
+- El empleado que gestiona el pedido, si tiene uno asignado
+- El local que gestiona el pedido
+- La fecha en la que se realizó el pedido
+- La fecha de envío, si se ha producido
+- La fecha de entrega, si se ha producido
+- La valoración y el comentario del cliente, si se han registrado
+- El precio total del pedido
+- El estado del pedido (procesando pedido, en camino, entregado o cancelado)
+- El importe pendiente por pagar y el estado del pago (pendiente o completo)
+- Los productos incluidos en el pedido a través de sus líneas de pedido
+- Los pagos realizados sobre el pedido
+- La devolución asociada, si se ha solicitado
+
+**Pruebas de aceptación**
+
+- Se registra un pedido nuevo asociado a un cliente y a un local, se pide un listado de pedidos y aparece el pedido nuevo.
+- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
+- Se elimina un pedido, se pide un listado de pedidos y aparece como eliminado.
+- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor el cliente, el local o la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario y el empleado asignado.
+
+##### R.I.05. Información sobre líneas de pedido
+
+Como encargado de almacén,
+quiero disponer de la siguiente información sobre las líneas de pedido:
+- El pedido al que pertenece la línea
+- El producto incluido en la línea
+- La cantidad solicitada del producto
+- El precio unitario aplicado al producto en el pedido
+
+**Pruebas de aceptación**
+
+- Se registra una línea de pedido nueva asociando un pedido y un producto, se consulta el detalle del pedido y aparece la línea nueva.
+- Se modifica la cantidad de una línea de pedido, se consulta el detalle del pedido y aparece con la cantidad modificada.
+- Se elimina una línea de pedido, se consulta el detalle del pedido y deja de aparecer.
+- No se permiten registros ni modificaciones de líneas de pedido que dejen sin valor el pedido, el producto, la cantidad o el precio unitario.
+
+##### R.I.06. Información sobre pagos
+
+Como cliente,
+quiero disponer de la siguiente información sobre los pagos:
+- El pedido al que corresponde el pago
+- La cantidad abonada
+
+**Pruebas de aceptación**
+
+- Se registra un pago nuevo asociado a un pedido, se pide un listado de pagos del pedido y aparece el pago nuevo.
+- Se modifica la cantidad de un pago, se pide un listado de pagos y aparece el pago con la cantidad modificada.
+- Se elimina un pago, se pide un listado de pagos y aparece como eliminado.
+- No se permiten registros de pagos nuevos ni modificaciones que dejen sin valor la cantidad o el pedido asociado.
+
+##### R.I.07. Información sobre productos
+
+Como gerente de la tienda,
+quiero disponer de la siguiente información sobre los productos:
+- El nombre del producto
+- La descripción, si se proporciona
+- La valoración, si dispone de ella
+- El precio y el stock disponible en almacén
+- La disponibilidad del producto
+- El color del producto
+- Las ofertas aplicadas al producto
+- Los pedidos en los que aparece incluido el producto
+- Para cada calzado:
+  - La talla numérica del calzado
+- Para cada prenda:
+  - La temporada (verano o invierno)
+  - La talla de prenda que posee
+- Para cada accesorio:
+  - Si es electrónico o no
+
+**Pruebas de aceptación**
+
+- Se registra un producto nuevo (calzado, prenda o accesorio), se pide un listado de productos y aparece el producto nuevo con su disponibilidad.
+- Se modifican los datos de un producto, se pide un listado de productos y aparece el producto con los datos modificados.
+- Se elimina un producto, se pide un listado de productos y aparece como eliminado.
+- No se permiten registros de productos nuevos ni modificaciones que dejen sin valor el nombre, el precio, el stock, el color o el dato específico de su categoría; sí se permite dejar vacías la descripción y la valoración.
+
+##### R.I.08. Información sobre devoluciones
+
+Como gerente de la tienda,
+quiero disponer de la siguiente información sobre las devoluciones:
+- El pedido sobre el que se solicita la devolución
+- La fecha en la que se realizó la solicitud
+- La descripción del motivo de la devolución, si se proporciona
+
+**Pruebas de aceptación**
+
+- Se registra una devolución nueva asociada a un pedido, se pide un listado de devoluciones y aparece la devolución nueva.
+- Se modifica la descripción de una devolución, se pide un listado de devoluciones y aparece con la descripción modificada.
+- Se elimina una devolución, se pide un listado de devoluciones y aparece como eliminada.
+- Se intenta registrar una segunda devolución para un mismo pedido o dejar sin valor la fecha de solicitud o el pedido asociado y se recibe un mensaje de error.
+
+##### R.I.09. Información sobre ofertas
+
+Como gerente de la tienda,
+quiero disponer de la siguiente información sobre las ofertas:
+- El producto al que se aplica la oferta
+- El porcentaje de descuento
+- La fecha de inicio de la oferta
+- La fecha de finalización de la oferta, si tiene una definida
+
+**Pruebas de aceptación**
+
+- Se registra una oferta nueva asociada a un producto, se pide un listado de ofertas y aparece la oferta nueva.
+- Se modifican los datos de una oferta, se pide un listado de ofertas y aparece con los datos modificados.
+- Se elimina una oferta, se pide un listado de ofertas y aparece como eliminada.
+- No se permiten registros de ofertas nuevas ni modificaciones que dejen sin valor el producto, el porcentaje de descuento o la fecha de inicio; sí se permite dejar vacía la fecha de finalización.
+
+##### R.I.10. Información sobre colores
+
+Como gerente de la tienda,
+quiero disponer de la siguiente información sobre los colores:
+- El nombre del color
+- Los productos que son de dicho color
+
+**Pruebas de aceptación**
+
+- Se registra un color nuevo, se pide un listado de colores y aparece el color nuevo.
+- Se modifica el nombre de un color, se pide un listado de colores y aparece con el nombre modificado.
+- Se elimina un color sin productos asociados, se pide un listado de colores y aparece como eliminado.
+- No se permiten registros de colores nuevos ni modificaciones que dejen sin valor el nombre.
+
+##### R.I.11. Información sobre tallas de prenda
+
+Como gerente de la tienda,
+quiero disponer de la siguiente información sobre las tallas de prenda:
+- El nombre de la talla
+- Las prendas que poseen dicha talla
+
+**Pruebas de aceptación**
+
+- Se registra una talla de prenda nueva, se pide un listado de tallas y aparece la talla nueva.
+- Se modifica el nombre de una talla de prenda, se pide un listado de tallas y aparece con el nombre modificado.
+- Se elimina una talla de prenda sin prendas asociadas, se pide un listado de tallas y aparece como eliminada.
+- No se permiten registros de tallas nuevas ni modificaciones que dejen sin valor el nombre.
+
+##### R.I.12. Información sobre locales
+
+Como administrador,
+quiero disponer de la siguiente información sobre los locales:
+- La ubicación del local
+- El tipo de local (almacén o comercio)
+- Los empleados que trabajan en el local
+- Los pedidos que gestiona el local
+- Las reseñas realizadas sobre el local
+
+**Pruebas de aceptación**
+
+- Se registra un local nuevo, se pide un listado de locales y aparece el local nuevo.
+- Se modifican los datos de un local, se pide un listado de locales y aparece con los datos modificados.
+- Se elimina un local, se pide un listado de locales y aparece como eliminado.
+- No se permiten registros de locales nuevos ni modificaciones que dejen sin valor la ubicación o el tipo de local.
+
+##### R.I.13. Información sobre reseñas
+
+Como cliente,
+quiero disponer de la siguiente información sobre las reseñas:
+- El cliente que escribe la reseña, si consta
+- El local al que aplica la reseña
+- El asunto de la reseña
+- El cuerpo del mensaje
+- La valoración otorgada
+
+**Pruebas de aceptación**
+
+- Se registra una reseña nueva sobre un comercio, se pide un listado de reseñas y aparece la reseña nueva.
+- Se modifican los datos de una reseña, se pide un listado de reseñas y aparece con los datos modificados.
+- Se elimina una reseña, se pide un listado de reseñas y aparece como eliminada.
+- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local, el asunto, el cuerpo del mensaje o la valoración.
 
 
 #### 4.1.2. Reglas de negocio
