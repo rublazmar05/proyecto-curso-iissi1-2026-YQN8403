@@ -7,15 +7,17 @@ DROP TABLE IF EXISTS Clientes;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Usuarios;
 
-
 CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(255) UNIQUE NOT NULL,
     contraseña VARCHAR(255) NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    apellidos VARCHAR(255) NOT NULL,
     telefono VARCHAR(255) NOT NULL
 );
+
+ALTER TABLE usuarios
+DROP COLUMN apellidos;
+
 
 CREATE TABLE Empleados (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -45,11 +47,12 @@ CREATE TABLE Productos (
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10)
 );
 
-CREATE TABLE Pedidos (
+CREATE TABLE pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
+    direccionEntrega VARCHAR(255) NOT NULL,
     comentario TEXT,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     clienteId INT NOT NULL,
