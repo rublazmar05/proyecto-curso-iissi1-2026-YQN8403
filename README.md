@@ -313,6 +313,7 @@ quiero disponer de la siguiente información sobre los pedidos:
 - La fecha en la que se realizó el pedido
 - La fecha de envío, si se ha producido
 - La fecha de entrega, si se ha producido
+- La dirección de entrega del pedido
 - La valoración y el comentario del cliente, si se han registrado
 - El precio total del pedido
 - El estado del pedido (procesando pedido, en camino, entregado o cancelado)
@@ -324,9 +325,9 @@ quiero disponer de la siguiente información sobre los pedidos:
 **Pruebas de aceptación**
 
 - Se registra un pedido nuevo asociado a un cliente y a un local, se pide un listado de pedidos y aparece el pedido nuevo.
-- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
+- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, dirección de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
 - Se elimina un pedido, se pide un listado de pedidos y aparece como eliminado.
-- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor el cliente, el local o la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario y el empleado asignado.
+- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor el cliente, el local, la dirección de entrega o la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario y el empleado asignado.
 
 ##### R.I.05. Información sobre líneas de pedido
 
@@ -414,7 +415,7 @@ quiero disponer de la siguiente información sobre las ofertas:
 - Se registra una oferta nueva asociada a un producto, se pide un listado de ofertas y aparece la oferta nueva.
 - Se modifican los datos de una oferta, se pide un listado de ofertas y aparece con los datos modificados.
 - Se elimina una oferta, se pide un listado de ofertas y aparece como eliminada.
-- No se permiten registros de ofertas nuevas ni modificaciones que dejen sin valor el producto, el porcentaje de descuento o la fecha de inicio; sí se permite dejar vacía la fecha de finalización.
+- No se permiten registros de ofertas nuevas ni modificaciones que dejen sin valor el producto, el porcentaje de descuento o la fecha de inicio, ni cuya fecha de finalización sea anterior o igual a la fecha de inicio; sí se permite dejar vacía la fecha de finalización.
 
 ##### R.I.10. Información sobre colores
 
@@ -442,13 +443,14 @@ quiero disponer de la siguiente información sobre las tallas de prenda:
 - Se registra una talla de prenda nueva, se pide un listado de tallas y aparece la talla nueva.
 - Se modifica el nombre de una talla de prenda, se pide un listado de tallas y aparece con el nombre modificado.
 - Se elimina una talla de prenda sin prendas asociadas, se pide un listado de tallas y aparece como eliminada.
-- No se permiten registros de tallas nuevas ni modificaciones que dejen sin valor el nombre.
+- Se intenta registrar una talla de prenda con un nombre ya registrado o dejando sin valor el nombre y se recibe un mensaje de error.
 
 ##### R.I.12. Información sobre locales
 
 Como administrador,
 quiero disponer de la siguiente información sobre los locales:
-- La ubicación del local
+- La calle en la que se encuentra el local
+- La ciudad a la que pertenece el local, si se indica
 - El tipo de local (almacén o comercio)
 - Los empleados que trabajan en el local
 - Los pedidos que gestiona el local
@@ -459,7 +461,7 @@ quiero disponer de la siguiente información sobre los locales:
 - Se registra un local nuevo, se pide un listado de locales y aparece el local nuevo.
 - Se modifican los datos de un local, se pide un listado de locales y aparece con los datos modificados.
 - Se elimina un local, se pide un listado de locales y aparece como eliminado.
-- No se permiten registros de locales nuevos ni modificaciones que dejen sin valor la ubicación o el tipo de local.
+- No se permiten registros de locales nuevos ni modificaciones que dejen sin valor la calle o el tipo de local; sí se permite dejar sin indicar la ciudad.
 
 ##### R.I.13. Información sobre reseñas
 
@@ -468,7 +470,7 @@ quiero disponer de la siguiente información sobre las reseñas:
 - El cliente que escribe la reseña, si consta
 - El local al que aplica la reseña
 - El asunto de la reseña
-- El cuerpo del mensaje
+- El comentario de la reseña, si se proporciona
 - La valoración otorgada
 
 **Pruebas de aceptación**
@@ -476,7 +478,36 @@ quiero disponer de la siguiente información sobre las reseñas:
 - Se registra una reseña nueva sobre un comercio, se pide un listado de reseñas y aparece la reseña nueva.
 - Se modifican los datos de una reseña, se pide un listado de reseñas y aparece con los datos modificados.
 - Se elimina una reseña, se pide un listado de reseñas y aparece como eliminada.
-- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local, el asunto, el cuerpo del mensaje o la valoración.
+- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local o el asunto, ni con una valoración fuera del rango permitido.
+
+##### R.I.14. Información sobre ciudades
+
+Como administrador,
+quiero disponer de la siguiente información sobre las ciudades:
+- El nombre de la ciudad
+- La comunidad autónoma a la que pertenece, si se indica
+- Los locales ubicados en la ciudad
+
+**Pruebas de aceptación**
+
+- Se registra una ciudad nueva, se pide un listado de ciudades y aparece la ciudad nueva.
+- Se modifican los datos de una ciudad, se pide un listado de ciudades y aparece con los datos modificados.
+- Se elimina una ciudad, se pide un listado de ciudades y aparece como eliminada.
+- No se permiten registros de ciudades nuevas ni modificaciones que dejen sin valor el nombre; sí se permite dejar sin indicar la comunidad autónoma.
+
+##### R.I.15. Información sobre comunidades autónomas
+
+Como administrador,
+quiero disponer de la siguiente información sobre las comunidades autónomas:
+- El nombre de la comunidad autónoma
+- Las ciudades que pertenecen a dicha comunidad autónoma
+
+**Pruebas de aceptación**
+
+- Se registra una comunidad autónoma nueva, se pide un listado de comunidades autónomas y aparece la comunidad autónoma nueva.
+- Se modifica el nombre de una comunidad autónoma, se pide un listado de comunidades autónomas y aparece con el nombre modificado.
+- Se elimina una comunidad autónoma, se pide un listado de comunidades autónomas y aparece como eliminada.
+- Se intenta registrar una comunidad autónoma con un nombre ya registrado o dejando sin valor el nombre y se recibe un mensaje de error.
 
 
 #### 4.1.2. Reglas de negocio
