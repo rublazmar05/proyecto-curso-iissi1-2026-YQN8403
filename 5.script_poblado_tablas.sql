@@ -1,15 +1,15 @@
-INSERT INTO usuarios(email, contraseña, nombre, telefono)
+INSERT INTO usuarios(email, contraseña, nombre, apellido, telefono)
 VALUES
-('elsapogeneroso@gmail.com', 'Juan1308', 'Juan Hernández', '376493180'),
-('vicguerodkumafu@hotmail.com', 'Chi90dor_43', 'Víctor Guerra', '376493197'),
-('manolram@gmail.com', 'Manu_74', 'Manuel Ramírez', '618573998'),
-('lavigilante@gmail.com', 'Vickyvig', 'Victoria Fernández', '668493540'),
-('pabloperezgmail.com', 'PabloPer_', 'Pablo Pérez', '665748226'),
-('palvilkumafu@hotmail.com', 'J1rafeit0r', 'Paloma Vílchez', '396426485'),
-('aleparkumafu@hotmail.com', '_4lel1rics_', 'Alejandro Pardo', '454852575'),
-('mariavazq@gmail.com', 'Mari_quilla95', 'María Vázquez', '661283038'),
-('killidekumafu@hotmail.com', 'Ki11i.can', 'Killian Deco', '66442332'),
-('vicmonfer@gmail.com', '_V1cM0n', 'Victor Mongil', '666320023');
+('elsapogeneroso@gmail.com', 'Juan1308', 'Juan', 'Hernández', '376493180'),
+('vicguerodkumafu@hotmail.com', 'Chi90dor_43', 'Víctor','Guerra', '376493197'),
+('manolram@gmail.com', 'Manu_74', 'Manuel', 'Ramírez', '618573998'),
+('lavigilante@gmail.com', 'Vickyvig', 'Victoria', 'Fernández', '668493540'),
+('pabloperezgmail.com', 'PabloPer_', 'Pablo', 'Pérez', '665748226'),
+('palvilkumafu@hotmail.com', 'J1rafeit0r', 'Paloma', 'Vílchez', '396426485'),
+('aleparkumafu@hotmail.com', '_4lel1rics_', 'Alejandro', 'Pardo', '454852575'),
+('mariavazq@gmail.com', 'Mari_quilla95', 'María', 'Vázquez', '661283038'),
+('killidekumafu@hotmail.com', 'Ki11i.can', 'Killian', 'Deco', '66442332'),
+('vicmonfer@gmail.com', '_V1cM0n', 'Victor', 'Mongil', '666320023');
 
 INSERT INTO clientes(usuarioId, direccionEnvio)
 VALUES

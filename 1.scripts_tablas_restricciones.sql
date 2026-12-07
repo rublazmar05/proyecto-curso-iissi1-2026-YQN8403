@@ -12,12 +12,9 @@ CREATE TABLE Usuarios (
     email VARCHAR(255) UNIQUE NOT NULL,
     contraseña VARCHAR(255) NOT NULL,
     nombre VARCHAR(255) NOT NULL,
+    apellido VARCHAR(255) NOT NULL,
     telefono VARCHAR(255) NOT NULL
 );
-
-ALTER TABLE usuarios
-DROP COLUMN apellidos;
-
 
 CREATE TABLE Empleados (
     id INT PRIMARY KEY AUTO_INCREMENT,
