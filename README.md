@@ -676,15 +676,22 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 
 ## 7. Modelo relacional en 3FN
 - **Usuarios**(!id, #email, nombre, password, telefono)
-- **Empleados**(!id, @usuarioId, fechaIncorporación, salario)
 - **Clientes**(!id, @usuarioId, direccionEnvio)
-- **Pedidos**(!id, @clienteId, @empleadoId, fechaEnvio, fechaEntrega, valoración, comentario)
-- **EstadosPedido**(!id, nombre)
+- **ComunidadesAutonomas**(!id, nombre)
+- **Ciudades**(!id, @comunidadAutonomaId, nombre)
+- **Locales**(!id, @ciudadId, calle, tipo)
+- **Reseñas**(!id, @clienteId, @localId, asunto, comentario, valoracion)
+- **Empleados**(!id, @usuarioId, @localId, fechaIncorporación, salario)
+- **Pedidos**(!id, @clienteId, @empleadoId, @localId fechaEnvio, fechaEntrega, valoración, comentario)
 - **LineasPedido**(!id, #(@pedidoId, @productoId), precioUnitario, cantidadProducto)
 - **Productos**(!id, nombre, descripción, valoración, precioUnitario)
+- **Calzados**(!id, @productoId, talla)
+- **Prendas**(!id, @productoId, temporada)
+- **Accesorio**(!id, @productoId, esElectronico)
 - **Pagos**(!id, @pedidoId, cantidad)
-- **EstadosPago**(!id, nombre)
 - **Devoluciones**(!id, @pedidoId, fechaSolicitud, descripción)
+- **Ofertas**(!id, @productoId, fechaInicio, fechaFin)
+- **Colores**(!id, #nombre)
   
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
