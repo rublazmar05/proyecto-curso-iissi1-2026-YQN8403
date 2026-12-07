@@ -125,318 +125,127 @@ Este glosario recoge los términos del dominio de KUMAFU necesarios para compren
 
 ### 4.1. Requisitos funcionales
 
-#### R.F.1.1. Crear cuentas de usuario
+#### R.F.1. Deuda del cliente
 
 - **Como:** administrador.
-- **Quiero:** registrar nuevas cuentas de usuario, indicando sus datos y si corresponden a clientes o empleados.
-- **Para:** dar acceso al sistema a los usuarios de la tienda.
+- **Quiero:** conocer cuánto dinero debe un cliente a la empresa entre todos sus pedidos enviados, pero no pagados completamente.
+- **Para:** saber qué clientes son de mayor confianza.
 
-**Pruebas de aceptación**
+#### R.F.2. Información del precio total
 
-- Al introducir los datos obligatorios, se crea la cuenta con el tipo de usuario seleccionado.
-- Si faltan datos obligatorios, se informa del problema y no se crea la cuenta.
-- La cuenta creada aparece en la consulta de usuarios.
+- **Como:** cliente.
+- **Quiero:** saber el valor total de todas mis líneas de pedido.
+- **Para:** controlar de forma más accesible la cantidad que se tiene que pagar.
 
-#### R.F.1.2. Consultar cuentas de usuario
+#### R.F.3. Conocimiento sobre el estado del pedido
+
+- **Como:** cliente.
+- **Quiero:** poder consultar en qué proceso del envío se encuentra el pedido.
+- **Para:** tener mejor localizado el envío.
+
+#### R.F.4. Pagos pendientes de los pedidos
 
 - **Como:** administrador.
-- **Quiero:** consultar las cuentas de los usuarios y sus datos.
-- **Para:** disponer de la información de los clientes y empleados de la tienda.
+- **Quiero:** localizar si el pedido tiene los pagos completos, además de indicar por cuanto el pago está incompleto en caso de estarlo.
+- **Para:** poder gestionar la deuda del cliente a un nivel más detallado.
 
-**Pruebas de aceptación**
+#### R.F.5. Ingresos por comercio del último año
 
-- Se muestra el listado de usuarios registrados.
-- Al seleccionar un usuario, se muestran sus datos y su tipo de cuenta.
-- Si no hay usuarios registrados, se informa de que no hay resultados.
+- **Como:** analista de Kumafu.
+- **Quiero:** poder ver todos los ingresos de pedidos pagados completamente realizados en el último año de cada uno de nuestros comercios, indicando su dirección, ciudad y comunidad Autónoma, ordenando de mayor a menor ingresos.
+- **Para:** poder realizar estudios acerca del éxito de las tiendas físicas en las diferentes zonas.
 
-#### R.F.1.3. Modificar cuentas de usuario
+#### R.F.6. Disponibilidad de los productos
 
-- **Como:** administrador.
-- **Quiero:** modificar los datos de las cuentas de usuario.
-- **Para:** mantener actualizada la información de los clientes y empleados.
+- **Como:** encargado del almacén.
+- **Quiero:** conocer la disponibilidad de los productos de forma visual.
+- **Para:** gestionar las caídas de existencias más ágilmente.
 
-**Pruebas de aceptación**
-
-- Al seleccionar una cuenta e introducir datos válidos, se guardan los cambios.
-- Si se deja vacío un dato obligatorio, se informa del problema y se conserva la información anterior.
-- Al consultar de nuevo la cuenta, se muestran los datos actualizados.
-
-#### R.F.1.4. Eliminar cuentas de usuario
+#### R.F.7. Inserción de productos en diferentes tallas
 
 - **Como:** administrador.
-- **Quiero:** dar de baja cuentas de usuario.
-- **Para:** retirar el acceso a quienes ya no deban utilizar el sistema.
+- **Quiero:** poder insertar un producto ya existente, pero indicando otra talla, saltando una excepción si ya hay un producto con esa talla.
+- **Para:** agilizar la inserción de productos que solo difieren en tamaño.
 
-**Pruebas de aceptación**
+#### R.F.8. Encontrar producto más popular
 
-- Se solicita confirmación antes de dar de baja una cuenta.
-- Si se confirma la baja, la cuenta deja de permitir el acceso al sistema.
-- Si se cancela la operación, la cuenta permanece activa.
-- La baja conserva la información histórica de los pedidos asociados.
+- **Como:** jefe de Kumafu.
+- **Quiero:** saber el producto más enviado en el último mes de cada categoría, indicando las unidades que se vendieron, el precio actual del producto y la fecha de la última oferta que tuvo el producto ese mes, si tuviera alguna.
+- **Para:** controlar qué productos están gustando más entre los consumidores.
 
-#### R.F.2.1. Crear mi cuenta de cliente
+#### R.F.9. Color predominante del mes
+
+- **Como:** jefe de Kumafu.
+- **Quiero:** comprobar el color predominante en cantidad de unidades en los productos, en su respectivo mes y año.
+- **Para:** saber los colores que gustan más en determinadas fechas y la evolución de los gustos del consumidor.
+
+#### R.F.10. Borrado de pedidos incompletos
+
+- **Como:** administrador.
+- **Quiero:** borrar todas las líneas de pedido con su pedido correspondiente de todos los pedidos cuya fecha de realización sea anterior a una determinada fecha.
+- **Para:** eliminar datos que posiblemente sean de pedidos olvidados y que pueden llegar a ser confusos.
+
+#### R.F.11. Valoración media de los empleados
+
+- **Como:** administrador.
+- **Quiero:** conocer la valoración media de los pedidos gestionados por un empleado.
+- **Para:** estudiar el rendimiento de cada uno de mis empleados.
+
+
+#### R.F.12. Empleados en Sevilla
+
+- **Como:** administrador.
+- **Quiero:** saber todos los empleados, con su nombre, sueldo y valoración media que trabajan actualmente en locales de la ciudad Sevilla.
+- **Para:** conocer mejor a los empleados que están más cercanos a la central de la empresa.
+
+#### R.F.13. Empleados del mes
+
+- **Como:** jefe de Kumafu.
+- **Quiero:** encontrar al empleado que haya gestionado más pedidos a lo largo del anterior mes completo en cada local, con los ingresos que ha aportado, desempatando con la valoración media actual del empleado.
+- **Para:** poder felicitar e incluso recompensar los empleados de mayor rendimiento.
+
+#### R.F.14. Reseñas negativas
+
+- **Como:** jefe de Kumafu.
+- **Quiero:** poder localizar todas las valoraciones con una nota inferior a cinco, tanto sobre los comercios como de los pedidos, indicando el usuario que hace la valoración y el comentario.
+- **Para:** conocer los puntos débiles del negocio y poder mejorar en el futuro.
+
+#### R.F.14. Agilización sobre el pago de deudas
 
 - **Como:** cliente.
-- **Quiero:** registrarme introduciendo mis datos personales y de acceso.
-- **Para:** disponer de una cuenta con la que realizar y consultar mis compras.
+- **Quiero:** que exista una función que me permita pagar todas las deudas en un solo paso.
+- **Para:** tener una interfaz más amistosa con la aplicación.
 
-**Pruebas de aceptación**
+#### R.F.15. Promoción de temporada
 
-- Al introducir los datos obligatorios, se crea una cuenta de cliente.
-- Si faltan datos obligatorios, se informa del problema y no se completa el registro.
-- Una vez creada la cuenta, el cliente puede acceder a ella con sus credenciales.
+- **Como:** administrador.
+- **Quiero:** que dada una temporada, se cree una oferta de hasta un 20% para cada prenda que pertenezca a esa temporada, terminando cuando el empleado indique.
+- **Para:** poder ofertar más rápidamente las promociones estacionales.
 
-#### R.F.2.2. Consultar mi cuenta de cliente
+#### R.F.17. Pedidos devueltos más recientes
 
-- **Como:** cliente.
-- **Quiero:** consultar mis datos personales, mi dirección de envío y mi deuda acumulada.
-- **Para:** comprobar la información disponible en mi perfil para realizar mis pedidos.
+- **Como:** administrador.
+- **Quiero:** un listado de los pedidos con devolución, cuya fecha de solicitud sea de los anteriores 30 días, viendo el importe que se tendría que devolver, la descripción y ordenado por fecha de solicitud de la devolución de mayor a menor .
+- **Para:** poder consultar de forma eficiente todos los pedidos cancelados por clientes.
 
-**Pruebas de aceptación**
+#### R.F.18. Productos de lujo
 
-- El cliente puede consultar únicamente los datos de su propia cuenta.
-- Se muestran sus datos personales (`nombre`, `apellidos`, `email` y `telefono`), su `direccionEnvio` y su `/deuda` actual.
-- Si el cliente no tiene pagos pendientes, se muestra que su deuda acumulada es cero.
+- **Como:** encargado del almacén.
+- **Quiero:** consultar todo producto con precio superior a 50 euros (40 euros si es blanco o negro) indicando además su categoría, color y ordenado de forma ascendente por precio.
+- **Para:** tener un listado detallado de los productos de lujo de la empresa.
 
-#### R.F.2.3. Modificar mi cuenta de cliente
+#### R.F.19. Empleados desocupados
 
-- **Como:** cliente.
-- **Quiero:** modificar mis datos personales y mi dirección de envío.
-- **Para:** mantener actualizada la información utilizada en mis próximas compras.
+- **Como:** administrador.
+- **Quiero:** saber que empleados que trabajan en un almacén no están gestionando pedidos cuando mire la aplicación .
+- **Para:** poder organizar el envío de pedidos de forma más ágil.
 
-**Pruebas de aceptación**
+#### R.F.20. Subir sueldos
 
-- El cliente puede modificar únicamente los datos de su propia cuenta.
-- Al introducir datos válidos, los cambios se guardan y aparecen en las consultas posteriores.
-- Si se deja vacío un dato obligatorio, se informa del problema y se conserva la información anterior.
-- El cambio de dirección no modifica la dirección de entrega de los pedidos ya confirmados.
+- **Como:** jefe de Kumafu.
+- **Quiero:** que dado un porcentaje se incremente el sueldo de un empleado indicado siempre y cuando haya gestionado pedidos con un importe total entre todos superior a 5000€.
+- **Para:** que los empleados sientan que su esfuerzo por la empresa es valorado.
 
-#### R.F.2.4. Eliminar mi cuenta de cliente
-
-- **Como:** cliente.
-- **Quiero:** dar de baja mi cuenta.
-- **Para:** dejar de utilizar mi cuenta en la tienda.
-
-**Pruebas de aceptación**
-
-- El cliente puede solicitar la baja únicamente de su propia cuenta.
-- Se solicita confirmación antes de realizar la baja.
-- Al confirmar la operación, la cuenta deja de permitir el acceso al sistema.
-- Si se cancela la operación, la cuenta permanece activa.
-- Se conserva la información histórica de los pedidos asociados.
-
-#### R.F.3.1. Crear pedidos
-
-- **Como:** encargado de almacén.
-- **Quiero:** registrar un pedido asociado a un cliente, indicando sus productos y cantidades.
-- **Para:** disponer de la información necesaria para preparar su envío.
-
-**Pruebas de aceptación**
-
-- Al introducir datos válidos, se crea un pedido asociado al cliente seleccionado.
-- El pedido contiene al menos una línea con un producto y una cantidad entera positiva.
-- Si alguna cantidad solicitada supera el stock disponible, se informa del problema y no se registra el pedido.
-- Si el cliente tiene una deuda mayor o igual a 500 euros, se rechaza la creación del pedido conforme a R.N.001.
-- Si la asignación del pedido a un empleado incumple R.N.002, se rechaza dicha asignación.
-
-#### R.F.3.2. Consultar pedidos
-
-- **Como:** encargado de almacén.
-- **Quiero:** consultar los pedidos, sus detalles y el empleado encargado de gestionarlos, con filtros por empleado y estado.
-- **Para:** organizar la preparación de los envíos y realizar su seguimiento.
-
-**Pruebas de aceptación**
-
-- Para cada pedido se muestran su identificador, cliente, estado y empleado asignado.
-- Al consultar el detalle, se muestran los productos, sus cantidades, el importe total y las fechas de envío y entrega cuando existan.
-- La consulta permite conocer los pagos registrados y el importe pendiente del pedido.
-- Al filtrar por empleado y estado, se muestran únicamente los pedidos que cumplen ambos criterios.
-- Si ningún pedido cumple los filtros, se informa de que no hay resultados.
-
-#### R.F.3.3. Actualizar la gestión de pedidos
-
-- **Como:** encargado de almacén.
-- **Quiero:** actualizar el estado, las fechas de envío y entrega y el empleado asignado a un pedido, así como registrar sus pagos.
-- **Para:** reflejar el avance de su preparación y entrega.
-
-**Pruebas de aceptación**
-
-- Al modificar un pedido con datos válidos, los cambios quedan registrados.
-- Al registrar su envío o su entrega, se guardan las fechas correspondientes (`fechaEnvío` y `fechaEntrega`).
-- Si un cambio de empleado incumple R.N.002, se rechaza la reasignación y se conserva el empleado anterior.
-- Al consultar nuevamente el pedido, se muestra la información actualizada.
-- Al registrar un pago válido, queda asociado al pedido y se actualiza su importe pendiente.
-- Si el importe total del pedido es inferior a 500 €, se rechaza registrar un segundo pago, conforme a RN.004.
-
-#### R.F.3.4. Eliminar pedidos
-
-- **Como:** encargado de almacén.
-- **Quiero:** eliminar pedidos registrados por error que todavía no se hayan enviado ni tengan pagos asociados.
-- **Para:** corregir registros incorrectos antes de iniciar su envío.
-
-**Pruebas de aceptación**
-
-- Se solicita confirmación antes de eliminar un pedido.
-- Si el pedido no se ha enviado ni tiene pagos asociados, se elimina junto con sus líneas.
-- Si el pedido ya se ha enviado o tiene pagos asociados, se rechaza la eliminación y se informa del motivo.
-- Si se cancela la operación, el pedido permanece sin cambios.
-
-#### R.F.4.1. Crear productos
-
-- **Como:** gerente de la tienda.
-- **Quiero:** registrar nuevos productos con su nombre, descripción, precio y stock.
-- **Para:** incorporar nuevas prendas al catálogo.
-
-**Pruebas de aceptación**
-
-- Al introducir los datos obligatorios y válidos, se registra el producto y se calcula su disponibilidad.
-- El precio debe ser mayor que cero y el stock debe ser un número entero mayor o igual que cero.
-- Si faltan datos obligatorios o se introducen valores no válidos, se informa del problema y no se crea el producto.
-- El producto creado aparece en la consulta del catálogo.
-
-#### R.F.4.2. Consultar productos
-
-- **Como:** gerente de la tienda.
-- **Quiero:** consultar los productos y sus existencias, con filtros por nombre, rango de precio y disponibilidad.
-- **Para:** conocer el estado del catálogo y detectar los productos agotados.
-
-**Pruebas de aceptación**
-
-- Para cada producto se muestran su nombre, descripción, valoración, precio, stock y disponibilidad.
-- Al aplicar varios filtros, se muestran únicamente los productos que cumplen todos los criterios seleccionados.
-- Al consultar productos agotados (`/disponibilidad = false`), se muestran únicamente aquellos cuyo stock es cero.
-- Si ningún producto cumple los filtros, se informa de que no hay resultados.
-
-#### R.F.4.3. Modificar productos
-
-- **Como:** gerente de la tienda.
-- **Quiero:** modificar los datos y el stock de los productos.
-- **Para:** mantener actualizado el catálogo y la disponibilidad de las prendas.
-
-**Pruebas de aceptación**
-
-- Al seleccionar un producto e introducir datos válidos, se guardan los cambios.
-- Se rechazan los cambios que establezcan un precio menor o igual que cero o un stock negativo.
-- Se permite establecer el stock en cero para reflejar que el producto está agotado.
-- Al consultar nuevamente el producto, se muestran los datos actualizados.
-
-#### R.F.4.4. Eliminar productos
-
-- **Como:** gerente de la tienda.
-- **Quiero:** retirar productos del catálogo.
-- **Para:** dejar de ofrecer prendas que ya no se comercializan.
-
-**Pruebas de aceptación**
-
-- Se solicita confirmación antes de retirar un producto.
-- Una vez retirado, el producto deja de estar disponible para nuevos pedidos.
-- Los pedidos anteriores conservan la información del producto retirado.
-- Si se cancela la operación, el producto permanece disponible en las mismas condiciones.
-
-#### R.F.5.1. Crear solicitudes de devolución
-
-- **Como:** gerente de la tienda.
-- **Quiero:** registrar una solicitud de devolución asociada al pedido de un cliente.
-- **Para:** iniciar la gestión de las incidencias comunicadas por el cliente.
-
-**Pruebas de aceptación**
-
-- Al seleccionar un pedido válido, se registra la solicitud con su fecha, descripción si se proporciona y estado inicial.
-- La solicitud queda asociada al pedido seleccionado.
-- Se permite registrar la solicitud si han transcurrido menos de 30 días desde la fecha del pedido, conforme a R.N.003.
-- Si han transcurrido 30 días o más, se rechaza la solicitud y se informa del motivo.
-
-#### R.F.5.2. Consultar solicitudes de devolución
-
-- **Como:** gerente de la tienda.
-- **Quiero:** consultar las solicitudes de devolución y filtrarlas por estado.
-- **Para:** conocer las incidencias pendientes y realizar su seguimiento.
-
-**Pruebas de aceptación**
-
-- Para cada solicitud se muestran el pedido asociado, el cliente, la fecha de solicitud y el estado.
-- Al seleccionar una solicitud, se muestra su descripción si se ha proporcionado.
-- Al filtrar por estado, se muestran únicamente las solicitudes que coinciden con el estado seleccionado.
-- Si no existen solicitudes que cumplan los criterios, se informa de que no hay resultados.
-
-#### R.F.5.3. Modificar solicitudes de devolución
-
-- **Como:** gerente de la tienda.
-- **Quiero:** actualizar el estado y la descripción de las solicitudes de devolución.
-- **Para:** reflejar el avance de su gestión y completar la información de las incidencias.
-
-**Pruebas de aceptación**
-
-- Al seleccionar una solicitud e introducir cambios válidos, se guarda la información actualizada.
-- La modificación conserva el pedido asociado y la fecha original de solicitud.
-- Al consultar nuevamente la solicitud, se muestran los cambios realizados.
-- Si se cancela la modificación, se conserva la información anterior.
-
-#### R.F.5.4. Eliminar solicitudes de devolución
-
-- **Como:** gerente de la tienda.
-- **Quiero:** eliminar solicitudes registradas por error cuya tramitación todavía no haya comenzado.
-- **Para:** evitar la gestión de solicitudes incorrectas o duplicadas.
-
-**Pruebas de aceptación**
-
-- Se solicita confirmación antes de eliminar una solicitud.
-- Si su tramitación no ha comenzado, la solicitud se elimina y deja de aparecer en las consultas.
-- Si su tramitación ya ha comenzado, se rechaza la eliminación y se informa del motivo.
-- La eliminación de la solicitud no elimina el pedido asociado.
-
-#### R.F.6.1. Crear valoraciones
-
-- **Como:** cliente.
-- **Quiero:** registrar una puntuación y un comentario sobre un pedido recibido.
-- **Para:** expresar mi satisfacción con los productos y el servicio de entrega.
-
-**Pruebas de aceptación**
-
-- El cliente puede valorar únicamente sus propios pedidos recibidos.
-- Se permite registrar una puntuación entera entre 1 y 5 y un comentario.
-- Si la puntuación está fuera del rango permitido, se rechaza la valoración y se informa del problema.
-- Si el pedido ya tiene una valoración, se indica que debe modificar la existente.
-
-#### R.F.6.2. Consultar valoraciones
-
-- **Como:** cliente.
-- **Quiero:** consultar las valoraciones que he realizado sobre mis pedidos.
-- **Para:** revisar las opiniones que he registrado sobre mis compras.
-
-**Pruebas de aceptación**
-
-- La consulta muestra únicamente las valoraciones realizadas por el cliente.
-- Para cada valoración se muestran el pedido asociado, la puntuación y el comentario.
-- Al consultar un pedido sin valoración, se informa de que todavía no se ha valorado.
-- Si el cliente no ha realizado ninguna valoración, se informa de ello.
-
-#### R.F.6.3. Modificar valoraciones
-
-- **Como:** cliente.
-- **Quiero:** modificar la puntuación y el comentario de mis valoraciones.
-- **Para:** corregir o actualizar mi opinión sobre una compra.
-
-**Pruebas de aceptación**
-
-- El cliente puede modificar únicamente sus propias valoraciones.
-- Al introducir una puntuación entera entre 1 y 5, se guardan los cambios.
-- Si la puntuación no es válida, se rechaza la modificación y se conserva la valoración anterior.
-- Al consultar nuevamente la valoración, se muestran la puntuación y el comentario actualizados.
-
-#### R.F.6.4. Eliminar valoraciones
-
-- **Como:** cliente.
-- **Quiero:** eliminar las valoraciones que he realizado.
-- **Para:** retirar una opinión que ya no deseo mantener registrada.
-
-**Pruebas de aceptación**
-
-- El cliente puede eliminar únicamente sus propias valoraciones.
-- Se solicita confirmación antes de eliminar una valoración.
-- Al confirmar la eliminación, el pedido deja de tener la puntuación y el comentario asociados.
-- La eliminación de la valoración no elimina ni modifica el resto de los datos del pedido.
-- Si se cancela la operación, la valoración permanece sin cambios.
 
 #### 4.1.1. Requisitos de información
 
@@ -564,7 +373,7 @@ quiero disponer de la siguiente información sobre los productos:
 - Para cada calzado:
   - La talla numérica del calzado
 - Para cada prenda:
-  - La temporada (verano o invierno)
+  - La temporada (primavera, verano, otoño o invierno)
   - La talla de prenda que posee
 - Para cada accesorio:
   - Si es electrónico o no
@@ -737,7 +546,7 @@ quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_6.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_6_1.svg)
 
 ### 5.2. Escenarios de prueba
 
