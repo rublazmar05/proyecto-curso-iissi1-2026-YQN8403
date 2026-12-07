@@ -18,6 +18,8 @@ DROP TABLE IF EXISTS Calzados;
 
 DROP TABLE IF EXISTS Productos;
 
+DROP TABLE IF EXISTS ProductoColores;
+
 DROP TABLE IF EXISTS Colores;
 
 DROP TABLE IF EXISTS Resenas;
@@ -117,13 +119,12 @@ CREATE TABLE
 CREATE TABLE
     Colores (
         id INT PRIMARY KEY AUTO_INCREMENT,
-        nombre VARCHAR(255) NOT NULL
+        nombre VARCHAR(255) UNIQUE NOT NULL
     );
 
 CREATE TABLE
     Productos (
         id INT PRIMARY KEY AUTO_INCREMENT,
-        colorId INT NOT NULL,
         nombre VARCHAR(255) NOT NULL,
         descripcion TEXT,
         precioUnitario DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
@@ -131,10 +132,20 @@ CREATE TABLE
         valoracion INT (2) CHECK (
             valoracion >= 1
             AND valoracion <= 10
-        ),
-        FOREIGN KEY (colorId) REFERENCES colores (id) 
-            ON UPDATE CASCADE
+        )
     );
+
+REATE TABLE ProductoColores (
+    productoId INT NOT NULL,
+    colorId INT NOT NULL,
+    PRIMARY KEY (productoId, colorId),
+    FOREIGN KEY (productoId) REFERENCES Productos(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (colorId) REFERENCES Colores(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
 
 CREATE TABLE
     Calzados (
