@@ -546,7 +546,7 @@ quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_6_1.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_6_2.svg)
 
 ### 5.2. Escenarios de prueba
 
@@ -683,15 +683,15 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 - **Reseñas**(!id, @clienteId, @localId, asunto, comentario, valoracion)
 - **Empleados**(!id, @usuarioId, @localId, fechaIncorporación, salario)
 - **Pedidos**(!id, @clienteId, @empleadoId, @localId fechaEnvio, fechaEntrega, valoración, comentario)
-- **LineasPedido**(!id, #(@pedidoId, @productoId), precioUnitario, cantidadProducto)
-- **Productos**(!id, nombre, descripción, valoración, precioUnitario)
+- **Colores**(!id, #nombre)
+- **Productos**(!id, @colorId nombre, descripción, valoración, precioUnitario)
 - **Calzados**(!id, @productoId, talla)
 - **Prendas**(!id, @productoId, temporada)
 - **Accesorio**(!id, @productoId, esElectronico)
+- **LineasPedido**(!id, #(@pedidoId, @productoId), precioUnitario, cantidadProducto)
 - **Pagos**(!id, @pedidoId, cantidad)
 - **Devoluciones**(!id, @pedidoId, fechaSolicitud, descripción)
-- **Ofertas**(!id, @productoId, fechaInicio, fechaFin)
-- **Colores**(!id, #nombre)
+- **Ofertas**(!id, @productoId, descuento, fechaInicio, fechaFin)
   
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
