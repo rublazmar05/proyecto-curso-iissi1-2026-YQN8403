@@ -9,12 +9,9 @@ DROP TABLE IF EXISTS tallasPrenda;
 DROP TABLE IF EXISTS Calzados;
 DROP TABLE IF EXISTS Productos;
 DROP TABLE IF EXISTS Colores;
-DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Resenas;
-DROP TABLE IF EXISTS Locales;
-DROP TABLE IF EXISTS Ciudades;
-DROP TABLE IF EXISTS ComunidadesAutonomas;
-DROP TABLE IF EXISTS Clientes;
+DROP TABLE IF EXISTS clientes;
+DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Usuarios;
 DROP TABLE IF EXISTS Locales;
 DROP TABLE IF EXISTS Ciudades;
@@ -24,65 +21,6 @@ DROP TABLE IF EXISTS ComunidadesAutonomas;
 CREATE TABLE ComunidadesAutonomas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL UNIQUE
-);
-
-CREATE TABLE Ciudades (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR(255) NOT NULL,
-    comunidadAutonomaId INT NOT NULL,
-    FOREIGN KEY (comunidadAutonomaId) REFERENCES ComunidadesAutonomas(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
-);
-
-CREATE TABLE Locales (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    calle VARCHAR(255) NOT NULL,
-    tipo VARCHAR(50) NOT NULL,
-    ciudadId INT NOT NULL,
-    FOREIGN KEY (ciudadId) REFERENCES Ciudades(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
-);
-
-CREATE TABLE Usuarios (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    email VARCHAR(255) UNIQUE NOT NULL,
-    contraseña VARCHAR(255) NOT NULL,
-    nombre VARCHAR(255) NOT NULL,
-    apellido VARCHAR(255) NOT NULL,
-    telefono VARCHAR(255) NOT NULL
-);
-
-<<<<<<< HEAD
-CREATE TABLE Empleados (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    fechaIncorporacion DATE NOT NULL,
-    usuarioId INT UNIQUE NOT NULL,
-    localId INT,
-    salario DECIMAL(10, 2) NOT NULL CHECK (salario > 0),
-    FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    FOREIGN KEY (localId) REFERENCES Locales(id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE
-);
-
-=======
->>>>>>> d183620549e59bfce02fd6f4a87d88d0bfcf1451
-CREATE TABLE Clientes (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    usuarioId INT UNIQUE NOT NULL,
-    direccionEnvio VARCHAR(255) NOT NULL,
-    FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
-);
-
-CREATE TABLE ComunidadesAutonomas (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR (255) NOT NULL
 );
 
 CREATE TABLE Ciudades (
@@ -104,19 +42,13 @@ CREATE TABLE Locales (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE Resenas (
+CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    clienteId INT,
-    localId INT NOT NULL,
-    asunto VARCHAR (63) NOT NULL,
-    comentario TEXT,
-    valoracion INT (2) CHECK (valoracion >= 1 AND valoracion <= 10) ,
-    FOREIGN KEY (clienteId) REFERENCES clientes(id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE,
-   FOREIGN KEY (localId) REFERENCES locales(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+    email VARCHAR(255) UNIQUE NOT NULL,
+    contraseña VARCHAR(255) NOT NULL,
+    nombre VARCHAR(255) NOT NULL,
+    apellido VARCHAR(255) NOT NULL,
+    telefono VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE Empleados (
@@ -132,6 +64,32 @@ CREATE TABLE Empleados (
         ON DELETE SET NULL
         ON UPDATE CASCADE
 );
+
+
+CREATE TABLE Clientes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    usuarioId INT UNIQUE NOT NULL,
+    direccionEnvio VARCHAR(255) NOT NULL,
+    FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE Resenas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    clienteId INT,
+    localId INT NOT NULL,
+    asunto VARCHAR (63) NOT NULL,
+    comentario TEXT,
+    valoracion INT (2) CHECK (valoracion >= 1 AND valoracion <= 10) ,
+    FOREIGN KEY (clienteId) REFERENCES clientes(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE,
+   FOREIGN KEY (localId) REFERENCES locales(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
 
 CREATE TABLE Colores (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -187,33 +145,23 @@ CREATE TABLE Accesorios (
 
 CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-	 clienteId INT NOT NULL,
-    empleadoId INT,
-    localId INT,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
     direccionEntrega VARCHAR(255) NOT NULL,
     comentario TEXT,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
-<<<<<<< HEAD
     clienteId INT NOT NULL,
     empleadoId INT,
     localId INT NOT NULL, 
-=======
->>>>>>> d183620549e59bfce02fd6f4a87d88d0bfcf1451
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
-        ON UPDATE CASCADE,
+        ON DELETE RESTRICT
+		  ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
-<<<<<<< HEAD
-    FOREIGN KEY (localId) REFERENCES Locales(id)
+    FOREIGN KEY (localId) REFERENCES locales(id)
         ON DELETE RESTRICT
-=======
-   FOREIGN KEY (localId) REFERENCES locales(id)
-        ON DELETE SET NULL
->>>>>>> d183620549e59bfce02fd6f4a87d88d0bfcf1451
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (
         (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion) AND
@@ -255,8 +203,6 @@ CREATE TABLE Devoluciones (
         ON UPDATE CASCADE
 );
 
-<<<<<<< HEAD
-=======
 CREATE TABLE Ofertas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     productoId INT NOT NULL,
@@ -270,4 +216,3 @@ CREATE TABLE Ofertas (
         fechaFin IS NULL OR fechaInicio < fechaFin
     )
 );
->>>>>>> d183620549e59bfce02fd6f4a87d88d0bfcf1451
