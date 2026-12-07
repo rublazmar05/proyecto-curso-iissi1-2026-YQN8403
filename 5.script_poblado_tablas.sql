@@ -70,26 +70,56 @@ VALUES
 (NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, 1, '2026-11-22'),
 ('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1, '2026-11-24');
 
-INSERT INTO productos (nombre, descripcion, precioUnitario, valoracion)
+INSERT INTO colores (nombre)
 VALUES
-('Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 8),
-('Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 7),
-('Chaqueta Kumafu', 'Chaqueta con el logo de Kumafu', 45.49, 9),
-('Sudadera Kumafu', 'Sudadera con capucha y logo de Kumafu', 32.99, 9),
-('Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50, 8),
-('Mochila Kumafu', 'Mochila urbana con varios compartimentos', 28.99, 9),
-('Zapatillas Kumafu', 'Zapatillas deportivas de diseño exclusivo', 54.99, 9),
-('Calcetines Kumafu', 'Pack de tres pares de calcetines Kumafu', 8.99, 7),
-('Bufanda Kumafu', 'Bufanda de invierno con diseño Kumafu', 14.99, 8),
-('Guantes Kumafu', 'Guantes cómodos para días de frío', 11.99, 7),
-('Camiseta básica Kumafu', 'Camiseta básica de algodón', 13.99, 8),
-('Pantalón deportivo Kumafu', 'Pantalón deportivo cómodo para uso diario', 26.99, 9),
-('Chaleco Kumafu', 'Chaleco ligero con el logotipo de la marca', 35.99, 8),
-('Abrigo Kumafu', 'Abrigo de invierno con diseño moderno', 69.99, 9),
-('Bolso Kumafu', 'Bolso de uso diario con acabado elegante', 24.99, 8),
-('Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99, 7),
-('Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99, 8),
-('Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99, 9);
+('Rojo'),
+('Blanco'),
+('Verde'),
+('Azul'),
+('Negro'),
+('Amarillo');
+
+INSERT INTO productos (nombre, descripcion, precioUnitario, stock, valoracion)
+VALUES
+('Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 200, 8),
+('Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 350, 7),
+('Chaqueta Kumafu', 'Chaqueta con el logo de Kumafu', 45.49, 200, 9),
+('Sudadera Kumafu', 'Sudadera con capucha y logo de Kumafu', 32.99, 150, 9),
+('Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50, 80, 8),
+('Mochila Kumafu', 'Mochila urbana con varios compartimentos', 28.99, 45, 9),
+('Zapatillas Kumafu', 'Zapatillas deportivas de diseño exclusivo', 54.99, 60, 9),
+('Calcetines Kumafu', 'Pack de tres pares de calcetines Kumafu', 8.99, 90, 7),
+('Bufanda Kumafu', 'Bufanda de invierno con diseño Kumafu', 14.99, 15, 8),
+('Guantes Kumafu', 'Guantes cómodos para días de frío', 11.99, 25, 7),
+('Camiseta básica Kumafu', 'Camiseta básica de algodón', 13.99, 400, 8),
+('Pantalón deportivo Kumafu', 'Pantalón deportivo cómodo para uso diario', 26.99, 120, 9),
+('Chaleco Kumafu', 'Chaleco ligero con el logotipo de la marca', 35.99, 90, 8),
+('Abrigo Kumafu', 'Abrigo de invierno con diseño moderno', 69.99, 75, 9),
+('Bolso Kumafu', 'Bolso de uso diario con acabado elegante', 24.99, 60, 8),
+('Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99, 80, 7),
+('Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99, 50, 8),
+('Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99, 60, 9);
+
+INSERT INTO ProductoColores (productoId, colorId)
+VALUES
+(1, 5),(1, 2),
+(2, 5),
+(3, 3),(3, 4),
+(4, 5),
+(5, 6),(5, 3),
+(6, 3),(6, 6),
+(7, 4),(7, 5),
+(8, 2),
+(9, 5).
+(10, 5),(10, 2),
+(11, 2),(11, 3),(11, 4),
+(12, 5),(12, 3),
+(13, 5),(13, 6),
+(14, 5),(14, 1),
+(15, 1),(15, 6),
+(16, 5),
+(17, 4),(17, 2),(17, 5),
+(18, 3),(18, 1);
 
 INSERT INTO lineaspedido(pedidoId, productoId, cantidadProducto, precioUnitario)
 VALUES
