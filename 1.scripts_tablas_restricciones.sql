@@ -135,7 +135,7 @@ CREATE TABLE
         )
     );
 
-REATE TABLE ProductoColores (
+CREATE TABLE ProductoColores (
     productoId INT NOT NULL,
     colorId INT NOT NULL,
     PRIMARY KEY (productoId, colorId),
