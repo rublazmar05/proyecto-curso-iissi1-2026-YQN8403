@@ -1,3 +1,38 @@
+INSERT INTO ComunidadesAutonomas (nombre)
+VALUES
+('Andalucía'),
+('Madrid'),
+('Cataluña'),
+('Asturias'),
+('Extremadura');
+
+INSERT INTO Ciudades (nombre, comunidadAutonomaId)
+VALUES
+('Sevilla', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Andalucía' LIMIT 1)),
+('Málaga', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Andalucía' LIMIT 1)),
+('Cádiz', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Andalucía' LIMIT 1)),
+('Almería', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Andalucía' LIMIT 1)),
+('Madrid', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Madrid' LIMIT 1)),
+('Barcelona', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Cataluña' LIMIT 1)),
+('Lérida', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Cataluña' LIMIT 1)),
+('Oviedo', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Asturias' LIMIT 1)),
+('Gijón', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Asturias' LIMIT 1)),
+('Mérida', (SELECT id FROM ComunidadesAutonomas WHERE nombre = 'Extremadura' LIMIT 1));
+
+INSERT INTO Locales (calle, tipo, ciudadId)
+VALUES
+('Calle Luis Montoto, nº122-128, Planta 3', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Sevilla' LIMIT 1)),
+('Calle Emilio Hurtado, nº17', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Málaga' LIMIT 1)),
+('Calle Doctor Marañón, nº4', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Cádiz' LIMIT 1)),
+('Avenida de Pablo Iglesias, nº48', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Almería' LIMIT 1)),
+('Gran Vía, nº56', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Madrid' LIMIT 1)),
+('Rambla de los Capuchinos, nº42', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Barcelona' LIMIT 1)),
+('Polígon Industrial Camí dels Frares, Carrer J', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Lérida' LIMIT 1)),
+('Calle Posada Herrera, nº6', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Oviedo' LIMIT 1)),
+('Calle W-5, nº17', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Gijón' LIMIT 1)),
+('Calle Miguel de Cervantes, nº14', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Mérida' LIMIT 1));
+
+
 INSERT INTO usuarios(email, contraseña, nombre, apellido, telefono)
 VALUES
 ('elsapogeneroso@gmail.com', 'Juan1308', 'Juan', 'Hernández', '376493180'),
@@ -20,20 +55,20 @@ VALUES
 (8, 'Calle Pagés del Corro nº98, 2ºA'),
 (10, 'Avenida Virgen de la Esperanza, nº18');
 
-INSERT INTO empleados(fechaIncorporacion, usuarioId, salario)
+INSERT INTO empleados(fechaIncorporacion, usuarioId,localId, salario)
 VALUES
-('2020-10-02', 2, 19800),
-('2020-09-01', 6, 20100),
-('2022-08-15', 7, 19000),
-('2018-03-27', 9, 22800);
+('2020-10-02', 2, 1, 19800),
+('2020-09-01', 6, 4, 20100),
+('2022-08-15', 7, 5, 19000),
+('2018-03-27', 9, 8, 22800);
 
-INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, fechaRealizacion)
+INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
 VALUES
-('2026-11-13', '2026-11-14', 'Calle Miguel de Cervantes nº1', 'Muy buen trato', 9, 1, 3, '2026-11-13'),
-('2026-11-16', NULL, 'Calle Alonso de Cepeda nº7', 'Pendiente de entrega', NULL, 2, 2, '2026-11-15'),
-('2026-11-20', NULL, 'Calle Marqués de Nervión nº17, 6ºA', 'Pendiente de entrega', NULL, 3, 3, '2026-11-18'),
-(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 4, '2026-11-22'),
-('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, '2026-11-24');
+('2026-11-13', '2026-11-14', 'Calle Delicias, nº120, Almería', 'Muy buen trato', 9, 1, 2, 4, '2026-11-13'),
+('2026-11-16', NULL, 'Avenida de Alfonso XIII, nº198', 'Pendiente de entrega', NULL, 2, 3, 5, '2026-11-15'),
+('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8, '2026-11-18'),
+(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, 1, '2026-11-22'),
+('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1, '2026-11-24');
 
 INSERT INTO productos (nombre, descripcion, precioUnitario, valoracion)
 VALUES

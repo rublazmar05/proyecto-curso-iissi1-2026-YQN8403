@@ -6,6 +6,34 @@ DROP TABLE IF EXISTS Productos;
 DROP TABLE IF EXISTS Clientes;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Usuarios;
+DROP TABLE IF EXISTS Locales;
+DROP TABLE IF EXISTS Ciudades;
+DROP TABLE IF EXISTS ComunidadesAutonomas;
+
+
+CREATE TABLE ComunidadesAutonomas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE Ciudades (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(255) NOT NULL,
+    comunidadAutonomaId INT NOT NULL,
+    FOREIGN KEY (comunidadAutonomaId) REFERENCES ComunidadesAutonomas(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE Locales (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    calle VARCHAR(255) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    ciudadId INT NOT NULL,
+    FOREIGN KEY (ciudadId) REFERENCES Ciudades(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
 
 CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -20,9 +48,13 @@ CREATE TABLE Empleados (
     id INT PRIMARY KEY AUTO_INCREMENT,
     fechaIncorporacion DATE NOT NULL,
     usuarioId INT UNIQUE NOT NULL,
+    localId INT,
     salario DECIMAL(10, 2) NOT NULL CHECK (salario > 0),
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (localId) REFERENCES Locales(id)
+        ON DELETE SET NULL
         ON UPDATE CASCADE
 );
 
@@ -54,11 +86,15 @@ CREATE TABLE pedidos (
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     clienteId INT NOT NULL,
     empleadoId INT,
+    localId INT NOT NULL, 
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
         ON DELETE SET NULL
+        ON UPDATE CASCADE,
+    FOREIGN KEY (localId) REFERENCES Locales(id)
+        ON DELETE RESTRICT
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (
         (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion) AND
@@ -99,3 +135,4 @@ CREATE TABLE Devoluciones (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
+
