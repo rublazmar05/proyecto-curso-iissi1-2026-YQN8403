@@ -96,24 +96,24 @@ CREATE TABLE Colores (
 
 CREATE TABLE Productos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    colorId INT NOT NULL,
+    colorPrimarioId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
     precioUnitario DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
     stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
-    FOREIGN KEY (colorId) REFERENCES colores(id)
+    FOREIGN KEY (colorPrimarioId) REFERENCES colores(id)
     		 ON UPDATE CASCADE
 );
 
 CREATE TABLE coloresSecundarios (
 	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 productoId INT NOT NULL,
     colorId INT NOT NULL,
-    productoId INT NOT NULL,
-    FOREIGN KEY (colorId) REFERENCES colores(id)
-    	ON UPDATE CASCADE,
-   FOREIGN KEY (productoId) REFERENCES productos(id)
+    FOREIGN KEY (productoId) REFERENCES productos(id)
     	ON DELETE CASCADE
+    	ON UPDATE CASCADE,
+    FOREIGN KEY (colorId) REFERENCES colores(id)
     	ON UPDATE CASCADE
 );
 
