@@ -231,7 +231,7 @@ Este glosario recoge los términos del dominio de KUMAFU necesarios para compren
 #### R.F.18. Productos de lujo
 
 - **Como:** encargado del almacén.
-- **Quiero:** consultar todo producto con precio superior a 50 euros (40 euros si es blanco o negro) indicando además su categoría, color y ordenado de forma ascendente por precio.
+- **Quiero:** consultar todo producto con precio superior a 50 euros (40 euros si es blanco o negro su color primario) indicando además su categoría, color y ordenado de forma ascendente por precio.
 - **Para:** tener un listado detallado de los productos de lujo de la empresa.
 
 #### R.F.19. Empleados desocupados
@@ -577,7 +577,7 @@ quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_6_2.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_7.svg)
 
 ### 5.2. Escenarios de prueba
 
@@ -715,7 +715,9 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 - **Empleados**(!id, @usuarioId, @localId, fechaIncorporación, salario)
 - **Pedidos**(!id, @clienteId, @empleadoId, @localId fechaEnvio, fechaEntrega, valoración, comentario)
 - **Colores**(!id, #nombre)
-- **Productos**(!id, @colorId nombre, descripción, valoración, precioUnitario)
+- **Productos**(!id, @colorPrimarioId nombre, descripción, valoración, precioUnitario)
+- **Colores**(!id, #nombre)
+- **ColoresSecundarios**(!id, @productoId, @colorId)
 - **Calzados**(!id, @productoId, talla)
 - **Prendas**(!id, @productoId, temporada)
 - **Accesorio**(!id, @productoId, esElectronico)
