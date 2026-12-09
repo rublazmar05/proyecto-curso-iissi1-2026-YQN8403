@@ -147,7 +147,7 @@ RETURNS DECIMAL(10, 2)
 	DECLARE precioBase DECIMAL(10, 2);
 	DECLARE descActivo DECIMAL(3, 2);
 
-	SELECT precioUnitario INTO precioBase
+	SELECT precio INTO precioBase
 	FROM Productos
 	WHERE id = prodId;
 
