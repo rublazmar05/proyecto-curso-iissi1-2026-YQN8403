@@ -99,7 +99,7 @@ CREATE TABLE Productos (
     colorPrimarioId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
-    precioUnitario DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
+    precio DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
     stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     FOREIGN KEY (colorPrimarioId) REFERENCES colores(id)
