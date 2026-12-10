@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS Prendas;
 DROP TABLE IF EXISTS tallasPrenda;
 DROP TABLE IF EXISTS calzados;
 DROP TABLE IF EXISTS coloresSecundarios;
-DROP TABLE IF EXISTS Productos;
+DROP TABLE IF EXISTS productos;
 DROP TABLE IF EXISTS colores;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Resenas;
@@ -96,14 +96,15 @@ CREATE TABLE Colores (
 
 CREATE TABLE Productos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    colorPrimarioId INT NOT NULL,
+    colorId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
-    precio DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
+    precio DECIMAL(10, 2) NOT NULL CHECK (precio >= 0),
     stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
-    FOREIGN KEY (colorPrimarioId) REFERENCES colores(id)
-    		 ON UPDATE CASCADE
+    FOREIGN KEY (colorId) REFERENCES colores(id)
+    	ON DELETE CASCADE
+		ON UPDATE CASCADE
 );
 
 CREATE TABLE coloresSecundarios (
@@ -114,6 +115,7 @@ CREATE TABLE coloresSecundarios (
     	ON DELETE CASCADE
     	ON UPDATE CASCADE,
     FOREIGN KEY (colorId) REFERENCES colores(id)
+    	ON DELETE CASCADE
     	ON UPDATE CASCADE
 );
 
@@ -156,7 +158,6 @@ CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
 	 clienteId INT NOT NULL,
     empleadoId INT,
-    localId INT,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
@@ -166,9 +167,6 @@ CREATE TABLE Pedidos (
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE,
-   FOREIGN KEY (localId) REFERENCES locales(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (

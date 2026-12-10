@@ -43,32 +43,48 @@ VALUES
 ('palvilkumafu@hotmail.com', 'J1rafeit0r', 'Paloma', 'Vílchez', '396426485'),
 ('aleparkumafu@hotmail.com', '_4lel1rics_', 'Alejandro', 'Pardo', '454852575'),
 ('mariavazq@gmail.com', 'Mari_quilla95', 'María', 'Vázquez', '661283038'),
-('killidekumafu@hotmail.com', 'Ki11i.can', 'Killian', 'Deco', '66442332'),
+('alemankumafu@hotmail.com', 'M4nt3ca.', 'Alejandro', 'Manzana', '665123489'),
+('cyntjuakumafu@hotmail.com', 'Cic1.ju4n', 'Cynthia', 'Juárez', '689542132'),
+('maricampkumafu@hotmail.com', 'De_C4mp0s', 'María', 'Campos', '666852365'),
+('ignamonkumafu@hotmail.com', 'T0p_Mont1', 'Ignacio', 'Montoro', '619543662'),
+('damikumafu@hotmail.com', 'D4mi._54', 'Damián', 'Miranda', '663384505'),
+('analeonkumafu@hotmail.com', 'Ana_L10n', 'Ana', 'León', '698563483'),
+('carlopezkumafu@hotmail.com', 'C4rmEn.01', 'Carmen', 'López', '675235489'),
+('manconkumafu@hotmail.com', 'Ch0nch1_', 'Manuel', 'Conchillo', '674649882'),
+('pauamoreskumafu@hotmail.com', 'P4u_lov3', 'Pau', 'Amores', '659235967'),
 ('vicmonfer@gmail.com', '_V1cM0n', 'Victor', 'Mongil', '666320023');
 
 INSERT INTO clientes(usuarioId, direccionEnvio)
 VALUES
-(1, 'Calle Miguel de Cervantes, nº1'),
-(3, 'Calle Alonso de Cepeda, nº7'),
-(4, 'Calle Marqués de Nervión, nº17, 6ºA'),
-(5, 'Avenida Los Teatinos, nº7'),
-(8, 'Calle Pagés del Corro nº98, 2ºA'),
-(10, 'Avenida Virgen de la Esperanza, nº18');
+(1, 'C. de Hernani, nº19, Madrid'),
+(3, 'Carrer de Josep Torres, nº27, Barcelona'),
+(4, 'Calle Marqués de Nervión, nº17, 6ºA, Sevilla'),
+(5, 'Calle de las Maestras de la República, 13A, Oviedo'),
+(8, 'Avenida Portugal, nº11, Cádiz'),
+(18, 'Calle Adriano, nº30, Mérida');
 
 INSERT INTO empleados(fechaIncorporacion, usuarioId,localId, salario)
 VALUES
 ('2020-10-02', 2, 1, 19800),
 ('2020-09-01', 6, 4, 20100),
 ('2022-08-15', 7, 5, 19000),
-('2018-03-27', 9, 8, 22800);
+('2018-03-27', 9, 8, 22800),
+('2020-10-02', 10, 2, 23500),
+('2020-10-02', 11, 3, 20000),
+('2020-10-02', 12, 5, 19500),
+('2020-10-02', 13, 6, 20800),
+('2020-10-02', 14, 7, 19350),
+('2020-10-02', 15, 10, 19850),
+('2020-10-02', 16, 9, 20360),
+('2020-10-02', 17, 6, 22100);
 
-INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
+INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, fechaRealizacion)
 VALUES
-('2026-11-13', '2026-11-14', 'Calle Delicias, nº120, Almería', 'Muy buen trato', 9, 1, 2, 4, '2026-11-13'),
-('2026-11-16', NULL, 'Avenida de Alfonso XIII, nº198', 'Pendiente de entrega', NULL, 2, 3, 5, '2026-11-15'),
-('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8, '2026-11-18'),
-(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, 1, '2026-11-22'),
-('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1, '2026-11-24');
+('2026-11-13', '2026-11-14', 'Calle Delicias, nº120, Almería', 'Muy buen trato', 9, 1, 3, '2026-11-13'),
+('2026-11-16', NULL, 'Avenida de Alfonso XIII, nº198', 'Pendiente de entrega', NULL, 2, 11, '2026-11-15'),
+('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 1, '2026-11-18'),
+(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, '2026-11-22'),
+('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, '2026-11-24');
 
 INSERT INTO colores (nombre)
 VALUES
@@ -79,7 +95,7 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO productos (colorPrimarioId, nombre, descripcion, precioUnitario, stock, valoracion)
+INSERT INTO productos (colorPrimarioId, nombre, descripcion, precio, stock, valoracion)
 VALUES
 (2, 'Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 200, 8),
 (4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 350, 7),
