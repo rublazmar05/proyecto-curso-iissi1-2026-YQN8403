@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS Prendas;
 DROP TABLE IF EXISTS tallasPrenda;
 DROP TABLE IF EXISTS calzados;
 DROP TABLE IF EXISTS coloresSecundarios;
-DROP TABLE IF EXISTS productos;
+DROP TABLE if EXISTS Productos;
 DROP TABLE IF EXISTS colores;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Resenas;
@@ -142,6 +142,7 @@ CREATE TABLE Prendas (
         ON DELETE CASCADE
         ON UPDATE CASCADE,
       FOREIGN KEY (tallaId) REFERENCES tallasPrenda(id)
+        ON DELETE CASCADE 
         ON UPDATE CASCADE
 );
 
@@ -215,7 +216,7 @@ CREATE TABLE Ofertas (
     descuento DECIMAL(3, 2) NOT NULL,
     fechaInicio DATE NOT NULL,
     fechaFin DATE,
-    FOREIGN KEY (productoId) REFERENCES Pedidos(id)
+    FOREIGN KEY (productoId) REFERENCES Productos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
    CONSTRAINT chk_fechas_oferta CHECK (

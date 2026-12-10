@@ -95,7 +95,7 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO productos (colorPrimarioId, nombre, descripcion, precio, stock, valoracion)
+INSERT INTO productos (colorId, nombre, descripcion, precio, stock, valoracion)
 VALUES
 (2, 'Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 200, 8),
 (4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 350, 7),
