@@ -577,7 +577,7 @@ quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_7.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_8.svg)
 
 ### 5.2. Escenarios de prueba
 
