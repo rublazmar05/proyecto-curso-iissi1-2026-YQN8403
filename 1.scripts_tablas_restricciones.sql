@@ -109,8 +109,8 @@ CREATE TABLE Productos (
 
 CREATE TABLE ColoresSecundarios (
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 productoId INT UNIQUE NOT NULL,
-    colorId INT UNIQUE NOT NULL,
+	 productoId INT NOT NULL,
+    colorId INT NOT NULL,
     FOREIGN KEY (productoId) REFERENCES productos(id)
     	ON DELETE CASCADE
     	ON UPDATE CASCADE,
@@ -177,6 +177,11 @@ CREATE TABLE Pedidos (
     CONSTRAINT chk_fechas_pedido CHECK (
         (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion) AND
         (fechaEntrega IS NULL OR (fechaEnvio IS NOT NULL AND fechaEntrega >= fechaEnvio))
+    ),
+    CONSTRAINT chk_margen_entrega_2dias CHECK (
+		  (fechaEntrega IS NULL OR fechaEnvio IS NOT NULL) AND
+        (fechaEntrega >= fechaEnvio) AND
+        (fechaEntrega <= DATE_ADD(fechaEnvio, INTERVAL 2 DAY))
     )
 );
 

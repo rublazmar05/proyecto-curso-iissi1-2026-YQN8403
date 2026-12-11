@@ -163,3 +163,28 @@ RETURNS DECIMAL(10, 2)
 	END;
 //
 DELIMITER ;
+
+DELIMITER //
+CREATE OR REPLACE TRIGGER t_asignarFechaEnvio40
+AFTER INSERT ON Pagos FOR EACH ROW
+BEGIN
+    DECLARE v_precioTotal DECIMAL(10, 2);
+    DECLARE v_totalPagado DECIMAL(10, 2);
+    DECLARE v_fechaEnvio DATE;
+    DECLARE v_fechaRealizacion DATE;
+
+    SET v_precioTotal = f_precioTotal(NEW.pedidoId);
+    SET v_totalPagado = f_totalPagado(NEW.pedidoId);
+
+    SELECT fechaEnvio, fechaRealizacion
+    INTO v_fechaEnvio, v_fechaRealizacion
+    FROM Pedidos
+    WHERE id = NEW.pedidoId;
+
+    IF (v_fechaEnvio IS NULL AND v_precioTotal > 0 AND v_totalPagado >= 0.40 * v_precioTotal) THEN
+        UPDATE Pedidos
+        SET fechaEnvio = COALESCE(v_fechaRealizacion, CURDATE())
+        WHERE id = NEW.pedidoId;
+    END IF;
+END //
+DELIMITER ;

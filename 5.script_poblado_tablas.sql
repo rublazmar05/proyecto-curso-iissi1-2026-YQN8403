@@ -39,7 +39,7 @@ VALUES
 ('vicguerodkumafu@hotmail.com', 'Chi90dor_43', 'Víctor','Guerra', '376493197'),
 ('manolram@gmail.com', 'Manu_74', 'Manuel', 'Ramírez', '618573998'),
 ('lavigilante@gmail.com', 'Vickyvig', 'Victoria', 'Fernández', '668493540'),
-('pabloperezgmail.com', 'PabloPer_', 'Pablo', 'Pérez', '665748226'),
+('pabloperez@gmail.com', 'PabloPer_', 'Pablo', 'Pérez', '665748226'),
 ('palvilkumafu@hotmail.com', 'J1rafeit0r', 'Paloma', 'Vílchez', '396426485'),
 ('aleparkumafu@hotmail.com', '_4lel1rics_', 'Alejandro', 'Pardo', '454852575'),
 ('mariavazq@gmail.com', 'Mari_quilla95', 'María', 'Vázquez', '661283038'),
@@ -80,11 +80,11 @@ VALUES
 
 INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
 VALUES
-('2026-11-13', '2026-11-14', 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
-('2026-11-16', NULL, 'Carrer de Sant Joan de Malta, nº72', 'Pendiente de entrega', NULL, 2, 8, 6,'2026-11-15'),
-('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8,'2026-11-18'),
-(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, 1,'2026-11-22'),
-('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1,'2026-11-24');
+(NULL, NULL, 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
+(NULL, NULL, 'Carrer de Sant Joan de Malta, nº72', 'Pendiente de entrega', NULL, 2, 8, 6,'2026-11-15'),
+(NULL, NUll, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8,'2026-11-14'),
+(NULL, NULL, 'Avenida Los Teatinos nº7', 'Envío pendiente de pago', NULL, 4, 1, 1,'2026-11-22'),
+(NULL, NULL, 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1,'2026-11-24');
 
 INSERT INTO colores (nombre)
 VALUES
@@ -148,4 +148,10 @@ VALUES
 (5, 10, 1, 35.99),
 (5, 11, 1, 69.99);
 
+INSERT INTO Pagos (pedidoId, importe)
+VALUES
+(1, f_precioTotal(1)),              -- Paga el 100% calculado automáticamente
+(2, ROUND(f_precioTotal(2) * 0.50, 2)), -- Paga el 50% (cumple >= 40%)
+(3, ROUND(f_precioTotal(3) * 0.60, 2)), -- Paga el 60% (cumple >= 40%)
+(5, f_precioTotal(5));              -- Paga el 100% calculado automáticamente
 
