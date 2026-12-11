@@ -170,11 +170,11 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 - **Quiero:** conocer la disponibilidad de los productos de forma visual.
 - **Para:** gestionar las caídas de existencias más ágilmente.
 
-#### R.F.7. Inserción de productos en diferentes tallas
+#### R.F.7. Inserción de productos en diferentes colores
 
 - **Como:** administrador.
-- **Quiero:** poder insertar un producto ya existente, pero indicando otra talla, saltando una excepción si ya hay un producto con esa talla.
-- **Para:** agilizar la inserción de productos que solo difieren en tamaño.
+- **Quiero:** poder insertar un producto ya existente, pero indicando otra gama de colores (el primario y hasta otros tres secundarios), teniendo las mismas características que su otro color, exceptuando el stock que debe estar a cero en todas sus tallas y que al final del nombre del producto nuevo las 3 primeras letras del nuevo color primario.
+- **Para:** agilizar la inserción de productos que solo difieren en color.
 
 #### R.F.8. Encontrar producto más popular
 
@@ -603,7 +603,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_8.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_8_1.svg)
 
 ### 5.2. Escenarios de prueba
 
