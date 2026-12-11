@@ -39,39 +39,48 @@ Para resolver estas carencias, se desarrollará un sistema integral que cubra el
 
 ## 2. Glosario de términos
 
-Este glosario recoge los términos del dominio de KUMAFU necesarios para comprender la lógica del negocio y las entidades del modelo:
+Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados alfabéticamente, necesarios para comprender la lógica del negocio y las entidades del modelo:
 
-- **Carrito de compra:** Contenedor temporal que agrupa los productos que un usuario desea adquirir. Puede estar activo, abandonado o convertido en un pedido.
-- **Devolución:** Proceso iniciado por el usuario para devolver un pedido y solicitar un reembolso. La solicitud debe realizarse durante los 30 días posteriores a la compra.
-- **Ítem de carrito:** Línea del carrito que indica un producto y la cantidad que el usuario desea adquirir. Todo carrito debe contener al menos un ítem.
-- **Oferta:** Promoción con fechas de inicio y fin que aplica un descuento superior a cero a determinados productos del catálogo.
-- **Pago:** Transacción económica asociada a un pedido. Incluye un identificador de transacción y se realiza mediante alguno de los métodos de pago admitidos.
-- **Pedido:** Registro que confirma la intención de compra del usuario. Agrupa los productos seleccionados y calcula el total a partir de sus precios en el momento de la compra.
-- **Valoración:** Opinión de un usuario sobre un producto adquirido, compuesta por una puntuación del 1 al 5 y un comentario. Debe aprobarse antes de hacerse pública.
-- **Gastos de envío:** Coste adicional que se abonará al realizar un pedido a domicilio.
-- **Marketing:** Publicidad o técnicas que utiliza la marca para promocionarse.
-- **Talla:** Tamaño o medida de una prenda o accesorio.
-- **Producto o prenda:** Artículo de ropa que vende KUMAFU. Tiene una talla de XS a XL o talla única, un color, un precio actual y una cantidad disponible en el almacén, que no puede ser negativa.
-
-![Ejemplo camiseta logo](imagenes/camiseta%20logo.jpeg)
 - **Baggy:** Tallaje de la prenda más holgada de lo normal.
 
 ![Ejemplo baggy](imagenes/baggy.jpg)
-- **Denim:** Tono del color de un pantalón vaquero.
 
-![Ejemplo denim](imagenes/denim.jpg)
-- **Oversize:** Tallaje de una prenda más larga o grande de lo normal.
-
-![Ejemplo oversize](imagenes/oversize.jpg)
 - **Cargo:** Tipo de pantalón con varios bolsillos. Tienen más volumen de tamaño.
 
 ![Ejemplo cargo](imagenes/cargo.png)
-- **Hoodie:** Término con el cual podemos referir a una sudadera con capucha.
+
+- **Cliente:** Usuario registrado que realiza pedidos y escribe reseñas sobre los comercios de KUMAFU. Dispone de una dirección de envío y de una deuda acumulada derivada.
+- **Color:** Tonalidad asignada a un producto como color principal o como color secundario.
+- **Denim:** Tono del color de un pantalón vaquero.
+
+![Ejemplo denim](imagenes/denim.jpg)
+
+- **Devolución:** Proceso iniciado por el cliente para devolver un pedido y cancelar la compra. La solicitud debe realizarse durante los 30 días posteriores a la compra.
+- **Empleado:** Usuario contratado por KUMAFU que trabaja en un local y gestiona los pedidos de los clientes, con un límite máximo de 5 pedidos en camino simultáneamente.
+- **Hoodie:** Término con el cual nos referimos a una sudadera con capucha.
 
 ![Ejemplo hoodie](imagenes/hoodie.jpg)
-- **Joggers:** Tipo de pantalón largo el cual está ajustado en la zona de los tobillos.
+
+- **Joggers:** Tipo de pantalón largo ajustado en la zona de los tobillos.
 
 ![Ejemplo joggers](imagenes/joggers.jpg)
+
+- **Línea de pedido:** Registro de detalle que vincula un pedido con un producto con talla concreta, indicando la cantidad solicitada y el precio unitario aplicado.
+- **Local:** Establecimiento físico de KUMAFU ubicado en una ciudad, que puede ser de tipo comercio o almacén.
+- **Oferta:** Promoción con fecha de inicio y fecha de fin opcional que aplica un porcentaje de descuento a un producto del catálogo.
+- **Oversize:** Tallaje de una prenda más larga o grande de lo normal.
+
+![Ejemplo oversize](imagenes/oversize.jpg)
+
+- **Pago:** Transacción económica asociada a un pedido por una cantidad determinada. Los pedidos inferiores a 500 € solo admiten un único pago.
+- **Pedido:** Registro que confirma la compra de un cliente. Agrupa los productos con talla seleccionados y calcula de forma derivada el precio total, el estado del pedido, el importe por pagar y el estado del pago.
+- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda, calzado o disfraz), con temporada, precio, stock derivado, disponibilidad, color principal, colores secundarios y tallas disponibles.
+
+![Ejemplo camiseta logo](imagenes/camiseta%20logo.jpeg)
+
+- **Reseña:** Opinión escrita por un cliente sobre un comercio físico de KUMAFU, compuesta por un asunto, un comentario y una valoración.
+- **Talla:** Tamaño o medida aplicable a un producto, diferenciando entre tallas de calzado y tallas de prenda/disfraz.
+- **Valoración:** Puntuación numérica (del 1 al 10) que un cliente otorga a un pedido recibido o a un comercio en una reseña.
 
 
 ## 3. Visión general del sistema
@@ -210,13 +219,13 @@ Este glosario recoge los términos del dominio de KUMAFU necesarios para compren
 - **Quiero:** poder localizar todas las valoraciones con una nota inferior a cinco, tanto sobre los comercios como de los pedidos, indicando el usuario que hace la valoración y el comentario.
 - **Para:** conocer los puntos débiles del negocio y poder mejorar en el futuro.
 
-#### R.F.14. Agilización sobre el pago de deudas
+#### R.F.15. Agilización sobre el pago de deudas
 
 - **Como:** cliente.
 - **Quiero:** que exista una función que me permita pagar todas las deudas en un solo paso.
 - **Para:** tener una interfaz más amistosa con la aplicación.
 
-#### R.F.15. Promoción de temporada
+#### R.F.16. Promoción de temporada
 
 - **Como:** administrador.
 - **Quiero:** que dada una temporada, se cree una oferta de hasta un 20% para cada prenda que pertenezca a esa temporada, terminando cuando el empleado indique.
@@ -366,25 +375,20 @@ quiero disponer de la siguiente información sobre los productos:
 - El nombre del producto
 - La descripción, si se proporciona
 - La valoración, si dispone de ella
-- El precio y el stock disponible en almacén
-- La disponibilidad del producto
-- El color del producto
+- El precio del producto
+- La temporada (primavera, verano, otoño o invierno)
+- La categoría del producto (prenda, calzado o disfraz)
+- El stock total disponible y la disponibilidad del producto
+- El color principal y los colores secundarios del producto
+- Las tallas que posee el producto (y para cada combinación de producto con talla, su identificación y los pedidos en los que se solicita)
 - Las ofertas aplicadas al producto
-- Los pedidos en los que aparece incluido el producto
-- Para cada calzado:
-  - La talla numérica del calzado
-- Para cada prenda:
-  - La temporada (primavera, verano, otoño o invierno)
-  - La talla de prenda que posee
-- Para cada accesorio:
-  - Si es electrónico o no
 
 **Pruebas de aceptación**
 
-- Se registra un producto nuevo (calzado, prenda o accesorio), se pide un listado de productos y aparece el producto nuevo con su disponibilidad.
+- Se registra un producto nuevo indicando su nombre, precio, temporada, categoría y color principal, se pide un listado de productos y aparece el producto nuevo con su disponibilidad.
 - Se modifican los datos de un producto, se pide un listado de productos y aparece el producto con los datos modificados.
 - Se elimina un producto, se pide un listado de productos y aparece como eliminado.
-- No se permiten registros de productos nuevos ni modificaciones que dejen sin valor el nombre, el precio, el stock, el color o el dato específico de su categoría; sí se permite dejar vacías la descripción y la valoración.
+- No se permiten registros de productos nuevos ni modificaciones que dejen sin valor el nombre, el precio, la temporada, la categoría o el color principal; sí se permite dejar vacías la descripción y la valoración.
 
 ##### R.I.08. Información sobre devoluciones
 
@@ -422,7 +426,8 @@ quiero disponer de la siguiente información sobre las ofertas:
 Como gerente de la tienda,
 quiero disponer de la siguiente información sobre los colores:
 - El nombre del color
-- Los productos que son de dicho color
+- Los productos que tienen dicho color como color principal
+- Los productos que tienen dicho color como color secundario
 
 **Pruebas de aceptación**
 
@@ -431,19 +436,20 @@ quiero disponer de la siguiente información sobre los colores:
 - Se elimina un color sin productos asociados, se pide un listado de colores y aparece como eliminado.
 - No se permiten registros de colores nuevos ni modificaciones que dejen sin valor el nombre.
 
-##### R.I.11. Información sobre tallas de prenda
+##### R.I.11. Información sobre tallas
 
 Como gerente de la tienda,
-quiero disponer de la siguiente información sobre las tallas de prenda:
+quiero disponer de la siguiente información sobre las tallas:
 - El nombre de la talla
-- Las prendas que poseen dicha talla
+- Si corresponde a una talla de calzado o no
+- Los productos que poseen dicha talla
 
 **Pruebas de aceptación**
 
-- Se registra una talla de prenda nueva, se pide un listado de tallas y aparece la talla nueva.
-- Se modifica el nombre de una talla de prenda, se pide un listado de tallas y aparece con el nombre modificado.
-- Se elimina una talla de prenda sin prendas asociadas, se pide un listado de tallas y aparece como eliminada.
-- Se intenta registrar una talla de prenda con un nombre ya registrado o dejando sin valor el nombre y se recibe un mensaje de error.
+- Se registra una talla nueva indicando su nombre y si es de calzado, se pide un listado de tallas y aparece la talla nueva.
+- Se modifican los datos de una talla, se pide un listado de tallas y aparece con los datos modificados.
+- Se elimina una talla sin productos asociados, se pide un listado de tallas y aparece como eliminada.
+- Se intenta registrar una talla con un nombre ya registrado o dejando sin valor el nombre o si es de calzado y se recibe un mensaje de error.
 
 ##### R.I.12. Información sobre locales
 
@@ -537,6 +543,26 @@ quiero prohibir que los pedidos de importe total inferior a 500 euros se hagan c
 Como jefe de Kumafu,
 quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40% del valor de este, para afianzar la compra con el cliente.
 
+##### R.N.006. Cálculo del precio unitario con descuento
+
+Como gerente de la tienda,
+quiero que el precio unitario de cada línea de pedido se calcule multiplicando el precio del producto por el porcentaje de descuento de su oferta activa, para aplicar automáticamente las promociones vigentes.
+
+##### R.N.007. Correspondencia entre categoría de producto y tipo de talla
+
+Como gerente de la tienda,
+quiero que los productos que no son de categoría calzado no puedan poseer tallas de calzado y viceversa, para evitar incoherencias en el tallaje del catálogo.
+
+##### R.N.008. Prohibición de reseñas en almacenes
+
+Como administrador,
+quiero que las reseñas no puedan realizarse nunca a un local de tipo almacén, para que los clientes valoren únicamente los comercios abiertos al público.
+
+##### R.N.009. Distinción entre color principal y color secundario
+
+Como gerente de la tienda,
+quiero que el color secundario de un producto no pueda ser igual al color principal del mismo producto, para evitar información redundante en el catálogo.
+
 ### 4.2. Mapa de historias de usuario (opcional)
 
 ### 4.3. Requisitos no funcionales (opcional)
@@ -605,7 +631,7 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos negativos**
 
-- Salta una excepcion esperada cuando un empleado está a cargo de 2 pedidos y llega una petición para encargarse de 3 pedidos más.
+- Salta una excepción esperada cuando un empleado está a cargo de 5 pedidos en camino y llega una petición para encargarse de 1 pedido más.
 
 #### Escenarios de prueba de la RN-003
 
@@ -640,6 +666,49 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 - Salta una excepción esperada si un empleado envía un pedido de 160.00 euros después de que el cliente pague solo 20.00 euros del mismo.
 
+#### Escenarios de prueba de la RN-006
+
+**Casos positivos**
+
+- Se inserta una línea de pedido para un producto con precio base de 50.00 euros que tiene una oferta activa del 20% de descuento, y el `precioUnitario` registrado en la línea es de 40.00 euros.
+- Se inserta una línea de pedido para un producto con precio base de 30.00 euros sin ofertas activas en esa fecha, y el `precioUnitario` registrado en la línea es de 30.00 euros.
+
+**Casos negativos**
+
+- Salta un error o inconsistencia si al aplicar una oferta activa del 20% sobre un producto de 50.00 euros el precio unitario de la línea no refleja el descuento correspondiente.
+
+#### Escenarios de prueba de la RN-007
+
+**Casos positivos**
+
+- Se asocia un producto de categoría `CALZADO` con una talla marcada con `esDeCalzado = true` (por ejemplo, talla `42`).
+- Se asocia un producto de categoría `PRENDA` o `DISFRAZ` con una talla marcada con `esDeCalzado = false` (por ejemplo, talla `M`).
+
+**Casos negativos**
+
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `PRENDA` con una talla de calzado (`esDeCalzado = true`).
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `CALZADO` con una talla de prenda (`esDeCalzado = false`).
+
+#### Escenarios de prueba de la RN-008
+
+**Casos positivos**
+
+- Un cliente registra una reseña sobre un local cuyo tipo es `COMERCIO`.
+
+**Casos negativos**
+
+- Salta una excepción esperada cuando un cliente intenta registrar una reseña dirigida a un local cuyo tipo es `ALMACÉN`.
+
+#### Escenarios de prueba de la RN-009
+
+**Casos positivos**
+
+- A un producto cuyo color principal es `Blanco` se le añade como color secundario `Negro`.
+
+**Casos negativos**
+
+- Salta una excepción esperada cuando a un producto cuyo color principal es `Blanco` se intenta añadir como color secundario el mismo color `Blanco`.
+
 ---
 
 ## 6. Matrices de trazabilidad
@@ -648,115 +717,158 @@ Matriz de trazabilidad entre los objetivos generales y los requisitos de informa
 
 |            | OBJ-001 | OBJ-002 | OBJ-003 | OBJ-004 | OBJ-005 | OBJ-006 |
 | :--------- | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: |
-| **RI-01**  |    X    |    X    |    X    |         |         |         |
-| **RI-02**  |         |    X    |    X    |         |    X    |    X    |
-| **RI-03**  |         |         |    X    |    X    |         |         |
-| **RI-04**  |         |    X    |    X    |         |         |         |
-| **RI-05**  |         |         |         |    X    |         |    X    |
-| **RI-06**  |         |    X    |    X    |         |    X    |         |
-| **RN-001** |         |         |    X    |         |         |         |
+| **RI-01**  |    X    |    X    |         |         |         |         |
+| **RI-02**  |    X    |    X    |    X    |         |         |    X    |
+| **RI-03**  |    X    |         |    X    |         |         |         |
+| **RI-04**  |         |    X    |    X    |         |    X    |    X    |
+| **RI-05**  |         |         |    X    |    X    |         |         |
+| **RI-06**  |         |    X    |    X    |         |         |         |
+| **RI-07**  |         |         |         |    X    |         |    X    |
+| **RI-08**  |         |    X    |    X    |         |    X    |         |
+| **RI-09**  |         |         |         |    X    |         |         |
+| **RI-10**  |         |         |         |    X    |         |         |
+| **RI-11**  |         |         |         |    X    |         |         |
+| **RI-12**  |    X    |         |    X    |         |         |    X    |
+| **RI-13**  |         |    X    |         |         |         |    X    |
+| **RI-14**  |    X    |         |    X    |         |         |         |
+| **RI-15**  |    X    |         |    X    |         |         |         |
+| **RN-001** |         |    X    |    X    |         |         |         |
 | **RN-002** |         |         |    X    |         |         |         |
 | **RN-003** |         |         |         |         |    X    |         |
 | **RN-004** |         |         |    X    |         |         |         |
+| **RN-005** |         |         |    X    |         |         |         |
+| **RN-006** |         |         |    X    |    X    |         |         |
+| **RN-007** |         |         |         |    X    |         |         |
+| **RN-008** |         |         |         |         |         |    X    |
+| **RN-009** |         |         |         |    X    |         |         |
 
 Matriz de trazabilidad entre los requisitos funcionales y los requisitos de información y reglas de negocio:
 
-|            | RI-01 | RI-02 | RI-03 | RI-04 | RI-05 | RI-06 | RN-001 | RN-002 | RN-003 | RN-004 |
-| :--------- | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: |
-| **RF-1.1** |   X   |       |       |       |       |       |        |        |        |        |
-| **RF-1.2** |   X   |       |       |       |       |       |        |        |        |        |
-| **RF-1.3** |   X   |       |       |       |       |       |        |        |        |        |
-| **RF-1.4** |   X   |   X   |       |       |       |       |        |        |        |        |
-| **RF-2.1** |   X   |       |       |       |       |       |        |        |        |        |
-| **RF-2.2** |   X   |       |       |   X   |       |       |        |        |        |        |
-| **RF-2.3** |   X   |       |       |       |       |       |        |        |        |        |
-| **RF-2.4** |   X   |   X   |       |       |       |       |        |        |        |        |
-| **RF-3.1** |   X   |   X   |   X   |       |   X   |       |   X    |   X    |        |        |
-| **RF-3.2** |   X   |   X   |   X   |   X   |   X   |       |        |        |        |        |
-| **RF-3.3** |   X   |   X   |       |   X   |       |       |        |   X    |        |   X    |
-| **RF-3.4** |       |   X   |   X   |   X   |       |       |        |        |        |        |
-| **RF-4.1** |       |       |       |       |   X   |       |        |        |        |        |
-| **RF-4.2** |       |       |       |       |   X   |       |        |        |        |        |
-| **RF-4.3** |       |       |       |       |   X   |       |        |        |        |        |
-| **RF-4.4** |       |       |   X   |       |   X   |       |        |        |        |        |
-| **RF-5.1** |   X   |   X   |       |       |       |   X   |        |        |   X    |        |
-| **RF-5.2** |   X   |   X   |       |       |       |   X   |        |        |        |        |
-| **RF-5.3** |       |   X   |       |       |       |   X   |        |        |        |        |
-| **RF-5.4** |       |   X   |       |       |       |   X   |        |        |        |        |
-| **RF-6.1** |   X   |   X   |       |       |       |       |        |        |        |        |
-| **RF-6.2** |   X   |   X   |       |       |       |       |        |        |        |        |
-| **RF-6.3** |   X   |   X   |       |       |       |       |        |        |        |        |
-| **RF-6.4** |   X   |   X   |       |       |       |       |        |        |        |        |
+|           | RI-01 | RI-02 | RI-03 | RI-04 | RI-05 | RI-06 | RI-07 | RI-08 | RI-09 | RI-10 | RI-11 | RI-12 | RI-13 | RI-14 | RI-15 | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
+| :-------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| **RF-1**  |       |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |        |        |        |        |        |        |
+| **RF-2**  |       |       |       |   X   |   X   |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |   X    |        |        |        |
+| **RF-3**  |       |       |       |   X   |       |       |       |   X   |       |       |       |       |       |       |       |        |   X    |        |        |   X    |        |        |        |        |
+| **RF-4**  |       |       |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |        |        |        |   X    |   X    |        |        |        |        |
+| **RF-5**  |       |       |   X   |   X   |   X   |   X   |       |       |       |       |       |   X   |       |   X   |   X   |        |        |        |        |        |        |        |        |        |
+| **RF-6**  |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-7**  |       |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |       |        |        |        |        |        |        |   X    |        |        |
+| **RF-8**  |       |       |       |   X   |   X   |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-9**  |       |       |       |   X   |   X   |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |   X    |
+| **RF-10** |       |       |       |   X   |   X   |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-11** |   X   |       |   X   |   X   |       |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-12** |   X   |       |   X   |   X   |       |       |       |       |       |       |       |   X   |       |   X   |       |        |        |        |        |        |        |        |        |        |
+| **RF-13** |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |   X   |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-14** |   X   |   X   |       |   X   |       |       |       |       |       |       |       |   X   |   X   |       |       |        |        |        |        |        |        |        |   X    |        |
+| **RF-15** |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |   X    |        |        |        |        |        |
+| **RF-16** |       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |   X    |        |        |        |
+| **RF-17** |       |       |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |        |        |   X    |        |        |        |        |        |        |
+| **RF-18** |       |       |       |       |       |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-19** |   X   |       |   X   |   X   |       |       |       |       |       |       |       |   X   |       |       |       |        |   X    |        |        |        |        |        |        |        |
+| **RF-20** |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
 
 Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos de información y reglas de negocio:
 
-|            | Usuario | Cliente | Empleado | Pedido | LineaPedido | Producto | Pago  | Devolucion | Asoc. solicita (Pedido) | Asoc. gestiona | Asoc. Contiene | Asoc. tiene (Pago) | Asoc. solicita (Devolucion) | Restr. RN-001 | Restr. RN-002 | Restr. RN-003 | Restr. RN-004 |
-| :--------- | :-----: | :-----: | :------: | :----: | :---------: | :------: | :---: | :--------: | :---------------------: | :------------: | :------------: | :----------------: | :-------------------------: | :-----------: | :-----------: | :-----------: | :-----------: |
-| **RI-01**  |    X    |    X    |    X     |   X    |             |          |       |            |            X            |       X        |                |                    |                             |       X       |       X       |               |               |
-| **RI-02**  |         |    X    |    X     |   X    |      X      |          |   X   |     X      |            X            |       X        |       X        |         X          |              X              |       X       |       X       |       X       |       X       |
-| **RI-03**  |         |         |          |   X    |      X      |    X     |       |            |                         |                |       X        |                    |                             |               |               |               |               |
-| **RI-04**  |         |         |          |   X    |             |          |   X   |            |                         |                |                |         X          |                             |               |               |               |       X       |
-| **RI-05**  |         |         |          |        |      X      |    X     |       |            |                         |                |       X        |                    |                             |               |               |               |               |
-| **RI-06**  |         |         |          |   X    |             |          |       |     X      |                         |                |                |                    |              X              |               |               |       X       |               |
-| **RN-001** |         |    X    |          |   X    |             |          |   X   |            |            X            |                |                |         X          |                             |       X       |               |               |               |
-| **RN-002** |         |         |    X     |   X    |             |          |       |            |                         |       X        |                |                    |                             |               |       X       |               |               |
-| **RN-003** |         |         |          |   X    |             |          |       |     X      |                         |                |                |                    |              X              |               |               |       X       |               |
-| **RN-004** |         |         |          |   X    |             |          |   X   |            |                         |                |                |         X          |                             |               |               |               |       X       |
+|            | Usuario | Cliente | Empleado | Pedido | LíneaPedido | Pago  | Producto | ProductoconTalla | Talla | Color | ColorSecundario | Oferta | Devolucion | Local | Reseña | Ciudad | ComunidadAutonoma | Restr. RN-001..009 |
+| :--------- | :-----: | :-----: | :------: | :----: | :---------: | :---: | :------: | :--------------: | :---: | :---: | :-------------: | :----: | :--------: | :---: | :----: | :----: | :---------------: | :----------------: |
+| **RI-01**  |    X    |    X    |    X     |        |             |       |          |                  |       |       |                 |        |            |       |        |        |                   |                    |
+| **RI-02**  |    X    |    X    |          |   X    |             |       |          |                  |       |       |                 |        |            |       |   X    |        |                   |       RN-001       |
+| **RI-03**  |    X    |         |    X     |   X    |             |       |          |                  |       |       |                 |        |            |   X   |        |        |                   |       RN-002       |
+| **RI-04**  |         |    X    |    X     |   X    |      X      |   X   |          |        X         |       |       |                 |        |     X      |       |        |        |                   | RN-001..RN-005     |
+| **RI-05**  |         |         |          |   X    |      X      |       |          |        X         |       |       |                 |        |            |       |        |        |                   |       RN-006       |
+| **RI-06**  |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |   RN-004, RN-005   |
+| **RI-07**  |         |         |          |        |             |       |    X     |        X         |   X   |   X   |        X        |   X    |            |       |        |        |                   |   RN-007, RN-009   |
+| **RI-08**  |         |         |          |   X    |             |       |          |                  |       |       |                 |        |     X      |       |        |        |                   |       RN-003       |
+| **RI-09**  |         |         |          |        |             |       |    X     |                  |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
+| **RI-10**  |         |         |          |        |             |       |    X     |                  |       |   X   |        X        |        |            |       |        |        |                   |       RN-009       |
+| **RI-11**  |         |         |          |        |             |       |    X     |        X         |   X   |       |                 |        |            |       |        |        |                   |       RN-007       |
+| **RI-12**  |         |         |    X     |        |             |       |          |                  |       |       |                 |        |            |   X   |   X    |   X    |                   |       RN-008       |
+| **RI-13**  |         |    X    |          |        |             |       |          |                  |       |       |                 |        |            |   X   |   X    |        |                   |       RN-008       |
+| **RI-14**  |         |         |          |        |             |       |          |                  |       |       |                 |        |            |   X   |        |   X    |         X         |                    |
+| **RI-15**  |         |         |          |        |             |       |          |                  |       |       |                 |        |            |       |        |   X    |         X         |                    |
+| **RN-001** |         |    X    |          |   X    |      X      |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-001       |
+| **RN-002** |         |         |    X     |   X    |             |       |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-002       |
+| **RN-003** |         |         |          |   X    |             |       |          |                  |       |       |                 |        |     X      |       |        |        |                   |       RN-003       |
+| **RN-004** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-004       |
+| **RN-005** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-005       |
+| **RN-006** |         |         |          |        |      X      |       |    X     |                  |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
+| **RN-007** |         |         |          |        |             |       |    X     |        X         |   X   |       |                 |        |            |       |        |        |                   |       RN-007       |
+| **RN-008** |         |         |          |        |             |       |          |                  |       |       |                 |        |            |   X   |   X    |        |                   |       RN-008       |
+| **RN-009** |         |         |          |        |             |       |    X     |                  |       |   X   |        X        |        |            |       |        |        |                   |       RN-009       |
 
 ---
 
 ## 7. Modelo relacional en 3FN
-- **Usuarios**(!id, #email, nombre, password, telefono)
-- **Clientes**(!id, @usuarioId, direccionEnvio)
-- **ComunidadesAutonomas**(!id, nombre)
-- **Ciudades**(!id, @comunidadAutonomaId, nombre)
-- **Locales**(!id, @ciudadId, calle, tipo)
-- **Reseñas**(!id, @clienteId, @localId, asunto, comentario, valoracion)
-- **Empleados**(!id, @usuarioId, @localId, fechaIncorporación, salario)
-- **Pedidos**(!id, @clienteId, @empleadoId, @localId fechaEnvio, fechaEntrega, valoración, comentario)
-- **Colores**(!id, #nombre)
-- **Productos**(!id, @colorPrimarioId nombre, descripción, valoración, precioUnitario)
-- **Colores**(!id, #nombre)
-- **ColoresSecundarios**(!id, @productoId, @colorId)
-- **Calzados**(!id, @productoId, talla)
-- **Prendas**(!id, @productoId, temporada)
-- **Accesorio**(!id, @productoId, esElectronico)
-- **LineasPedido**(!id, #(@pedidoId, @productoId), precioUnitario, cantidadProducto)
-- **Pagos**(!id, @pedidoId, cantidad)
-- **Devoluciones**(!id, @pedidoId, fechaSolicitud, descripción)
-- **Ofertas**(!id, @productoId, descuento, fechaInicio, fechaFin)
-  
+
+A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_8.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
+
+- **Usuarios**(`!id`, `#email`, `contraseña`, `nombre`, `apellidos`, `telefono`)
+- **Clientes**(`!id`, `#@usuarioId`, `direccionEnvio`)
+- **ComunidadesAutonomas**(`!id`, `#nombre`)
+- **Ciudades**(`!id`, `@comunidadAutonomaId`, `nombre`)
+- **Locales**(`!id`, `@ciudadId`, `calle`, `tipo`)
+- **Empleados**(`!id`, `#@usuarioId`, `@localId`, `fechaIncorporacion`, `salario`)
+- **Resenas**(`!id`, `@clienteId`, `@localId`, `asunto`, `comentario`, `valoracion`)
+- **Colores**(`!id`, `#nombre`)
+- **Productos**(`!id`, `@colorPrincipalId`, `nombre`, `descripcion`, `precio`, `temporada`, `categoria`, `valoracion`)
+- **ColoresSecundarios**(`!id`, `#(@productoId, @colorId)`)
+- **Tallas**(`!id`, `#nombre`, `esDeCalzado`)
+- **ProductosConTalla**(`!id`, `#(@productoId, @tallaId)`, `stock`)
+- **Ofertas**(`!id`, `@productoId`, `porcentajeDescuento`, `fechaInicio`, `fechaFin`)
+- **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `direccionEntrega`, `valoracion`, `comentario`)
+- **LineasPedido**(`!id`, `#(@pedidoId, @productoConTallaId)`, `precioUnitario`, `cantidadProducto`)
+- **Pagos**(`!id`, `@pedidoId`, `importe`)
+- **Devoluciones**(`!id`, `#@pedidoId`, `fechaSolicitud`, `descripcion`)
+
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-Si se identificaron jerarquías en el modelo conceptual, se debe justificar la estrategia utilizada para transformarlas.
+En el modelo conceptual definitivo (`imagenes/kumafu_UML_8.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
+
+Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creación de una relación para la superclase y una relación independiente para cada subclase** (**Usuarios**, **Clientes** y **Empleados**), por los siguientes motivos:
+
+1. **Evita valores nulos (`NULL`) sistemáticos:** A diferencia de la estrategia de una única tabla para toda la jerarquía, esta solución evita almacenar columnas vacías para cada subtipo (como `direccionEnvio` en todos los empleados, o `fechaIncorporacion`, `salario` y `@localId` en todos los clientes), permitiendo declarar dichos atributos como `NOT NULL` en su tabla correspondiente.
+2. **Centraliza credenciales y garantiza la unicidad global de `#email`:** Frente a la estrategia de crear únicamente tablas para las subclases (eliminando **Usuarios**), conservar la tabla **Usuarios** centraliza los datos comunes de acceso y contacto (`#email`, `contraseña`, `nombre`, `apellidos`, `telefono`) y asegura de forma declarativa mediante `UNIQUE (email)` que no puedan existir un cliente y un empleado con el mismo correo electrónico.
+3. **Mantiene la integridad referencial de las asociaciones específicas:** Al existir las tablas **Clientes** y **Empleados** con clave ajena única (`#@usuarioId`), las relaciones específicas **solicita** (`Clientes` — `Pedidos`), **escribe** (`Clientes` — `Resenas`), **gestiona** (`Empleados` — `Pedidos`) y **trabaja** (`Empleados` — `Locales`) se implementan directamente con claves ajenas tipadas. La disyunción (`disjunta`) se garantiza mediante disparadores (*triggers*) en SQL que impiden registrar un mismo `usuarioId` simultáneamente en **Clientes** y **Empleados**.
+
+*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_8.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
 
 ## 8. Matriz de trazabilidad entre el modelo conceptual y SQL (opcional)
 
-La matriz debe relacionar las restricciones del modelo conceptual con los elementos del modelo tecnológico en SQL, como disparadores y restricciones declarativas. Para el entregable 3, se deben incluir las reglas de negocio y su implementación mediante restricciones o disparadores.
+La matriz relaciona las restricciones del modelo conceptual (`RN-001` a `RN-009` y restricciones de dominio) con los elementos del modelo tecnológico en SQL (tablas, restricciones declarativas y disparadores):
 
-|                          | Restricción 1 | Restricción 2 | Restricción 3 | Restricción 4 | Restricción 5 |
-| :----------------------- | :------------ | :------------ | :------------ | :------------ | :------------ |
-| Usuarios                 | X             | X             |               |               |               |
-| Clientes                 | X             |               |               |               |               |
-| Empleados                |               | X             |               |               |               |
-| Productos                |               | X             |               |               |               |
-| Pedidos                  | X             |               | X             | X             | X             |
-| LineasPedido             | X             |               |               | X             | X             |
-| Pagos                    | X             |               |               | X             | X             |
-| Devoluciones             |               |               | X             |               |               |
-| Valoración 1-10          |               |               |               |               |               |
-| Salario>0                |               |               |               |               |               |
-| PrecioUnitario>=0        | X             |               |               | X             | X             |
-| cantidadProducto>0       | X             |               |               | X             | X             |
-| importe>0                | X             |               |               | X             | X             |
-| t_limiteDeudaCliente     | X             |               |               |               |               |
-| t_limitePedidosEmpleado  |               | X             |               |               |               |
-| TRIG-3                   |               |               | X             |               |               |
-| TRIG-4                   |               |               |               | X             |               |
-| TRIG-5                   |               |               |               |               | X             |
+| Elemento SQL / Restricción       | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
+| :------------------------------- | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| **Tabla `Clientes`**             |   X    |        |        |        |        |        |        |        |        |
+| **Tabla `Empleados`**            |        |   X    |        |        |        |        |        |        |        |
+| **Tabla `Locales`**              |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Resenas`**              |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Productos`**            |        |        |        |        |        |   X    |   X    |        |   X    |
+| **Tabla `ColoresSecundarios`**   |        |        |        |        |        |        |        |        |   X    |
+| **Tabla `Tallas` / `ProdTalla`** |        |        |        |        |        |        |   X    |        |        |
+| **Tabla `Ofertas`**              |        |        |        |        |        |   X    |        |        |        |
+| **Tabla `Pedidos`**              |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
+| **Tabla `LineasPedido`**         |   X    |        |        |   X    |   X    |   X    |        |        |        |
+| **Tabla `Pagos`**                |   X    |        |        |   X    |   X    |        |        |        |        |
+| **Tabla `Devoluciones`**         |        |        |   X    |        |        |        |        |        |        |
+| **CHECK `chk_fechas_pedido`**    |        |        |   X    |        |   X    |        |        |        |        |
+| **CHECK `chk_fechas_oferta`**    |        |        |        |        |        |   X    |        |        |        |
+| **`t_limiteDeudaCliente`**       |   X    |        |        |        |        |        |        |        |        |
+| **`t_limitePedidosEmpleado`**    |        |   X    |        |        |        |        |        |        |        |
+| **`t_plazoDevolucion`**          |        |        |   X    |        |        |        |        |        |        |
+| **`t_limitePagosMultiples`**     |        |        |        |   X    |        |        |        |        |        |
+| **`t_pagoInicialEnvio`**         |        |        |        |        |   X    |        |        |        |        |
+| **`t_precioUnitarioOferta`**     |        |        |        |        |        |   X    |        |        |        |
+| **`t_tallaCategoriaProducto`**   |        |        |        |        |        |        |   X    |        |        |
+| **`t_resenaSoloComercio`**       |        |        |        |        |        |        |        |   X    |        |
+| **`t_colorSecundarioDistinto`**  |        |        |        |        |        |        |        |        |   X    |
 
 Se consideran todos los tipos de restricciones declarativas, es decir, las definidas en las instrucciones `CREATE TABLE`.
 
 ---
 
 ## Referencias
+
+- **Material docente de IISSI-1** (Universidad de Sevilla, Departamento de Lenguajes y Sistemas Informáticos): *Tema 4: Requisitos para sistemas de información*, *Modelado conceptual UML* y *Transformación al modelo relacional en 3FN*.
+- **Documentación oficial de MariaDB**: [MariaDB Knowledge Base — SQL Statements, Stored Routines & Triggers](https://mariadb.com/kb/en/documentation/).
+- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_8.svg`).
+- **Normativa del proyecto**: [NORMA.md](NORMA.md).
