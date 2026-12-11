@@ -78,13 +78,13 @@ VALUES
 ('2020-10-02', 16, 9, 20360),
 ('2020-10-02', 17, 6, 22100);
 
-INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, fechaRealizacion)
+INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
 VALUES
-('2026-11-13', '2026-11-14', 'Calle Delicias, nº120, Almería', 'Muy buen trato', 9, 1, 3, '2026-11-13'),
-('2026-11-16', NULL, 'Avenida de Alfonso XIII, nº198', 'Pendiente de entrega', NULL, 2, 11, '2026-11-15'),
-('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 1, '2026-11-18'),
-(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, '2026-11-22'),
-('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, '2026-11-24');
+('2026-11-13', '2026-11-14', 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
+('2026-11-16', NULL, 'Carrer de Sant Joan de Malta, nº72', 'Pendiente de entrega', NULL, 2, 8, 6,'2026-11-15'),
+('2026-11-20', NULL, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8,'2026-11-18'),
+(NULL, NULL, 'Avenida Los Teatinos nº7', 'Pedido pendiente de envío', NULL, 4, 1, 1,'2026-11-22'),
+('2026-11-25', '2026-11-27', 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1,'2026-11-24');
 
 INSERT INTO colores (nombre)
 VALUES
@@ -147,3 +147,5 @@ VALUES
 (4, 9, 1, 26.99),
 (5, 10, 1, 35.99),
 (5, 11, 1, 69.99);
+
+

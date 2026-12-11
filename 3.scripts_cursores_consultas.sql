@@ -9,7 +9,7 @@ ON productos.id = prendas.productoId
 LEFT JOIN accesorios
 ON productos.id = accesorios.productoId
 JOIN colores
-ON productos.colorPrimarioId = colores.id
+ON productos.colorId = colores.id
 WHERE ((colores.nombre = 'Blanco' OR colores.nombre = 'Negro') AND
 	precio > 40) OR precio > 50
 ORDER BY precio ASC;

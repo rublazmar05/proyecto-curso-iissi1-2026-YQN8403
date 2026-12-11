@@ -5,11 +5,11 @@ DROP TABLE IF EXISTS LineasPedido;
 DROP TABLE IF EXISTS Pedidos;
 DROP TABLE IF EXISTS Accesorios;
 DROP TABLE IF EXISTS Prendas;
-DROP TABLE IF EXISTS tallasPrenda;
-DROP TABLE IF EXISTS calzados;
-DROP TABLE IF EXISTS coloresSecundarios;
+DROP TABLE IF EXISTS TallasPrenda;
+DROP TABLE IF EXISTS Calzados;
+DROP TABLE IF EXISTS ColoresSecundarios;
 DROP TABLE if EXISTS Productos;
-DROP TABLE IF EXISTS colores;
+DROP TABLE IF EXISTS Colores;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Resenas;
 DROP TABLE IF EXISTS Locales;
@@ -38,7 +38,7 @@ CREATE TABLE Clientes (
 
 CREATE TABLE ComunidadesAutonomas (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR (255) NOT NULL
+    nombre VARCHAR (255) UNIQUE NOT NULL
 );
 
 CREATE TABLE Ciudades (
@@ -91,7 +91,7 @@ CREATE TABLE Empleados (
 
 CREATE TABLE Colores (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR (255) NOT NULL
+    nombre VARCHAR (255) UNIQUE NOT NULL
 );
 
 CREATE TABLE Productos (
@@ -107,10 +107,10 @@ CREATE TABLE Productos (
 		ON UPDATE CASCADE
 );
 
-CREATE TABLE coloresSecundarios (
+CREATE TABLE ColoresSecundarios (
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 productoId INT NOT NULL,
-    colorId INT NOT NULL,
+	 productoId INT UNIQUE NOT NULL,
+    colorId INT UNIQUE NOT NULL,
     FOREIGN KEY (productoId) REFERENCES productos(id)
     	ON DELETE CASCADE
     	ON UPDATE CASCADE,
@@ -128,7 +128,7 @@ CREATE TABLE Calzados (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE tallasPrenda (
+CREATE TABLE TallasPrenda (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR (255) UNIQUE NOT NULL
 );
@@ -159,6 +159,7 @@ CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
 	 clienteId INT NOT NULL,
     empleadoId INT,
+    localId INT,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
@@ -168,6 +169,9 @@ CREATE TABLE Pedidos (
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE,
+    FOREIGN KEY (localId) REFERENCES Locales(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (
@@ -202,7 +206,7 @@ CREATE TABLE Pagos (
 
 CREATE TABLE Devoluciones (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    pedidoId INT NOT NULL,
+    pedidoId INT UNIQUE NOT NULL,
     fechaSolicitud DATE NOT NULL,
     descripcion TEXT,
     FOREIGN KEY (pedidoId) REFERENCES Pedidos(id)
