@@ -74,12 +74,12 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 
 - **Pago:** Transacción económica asociada a un pedido por una cantidad determinada. Los pedidos inferiores a 500 € solo admiten un único pago.
 - **Pedido:** Registro que confirma la compra de un cliente. Agrupa los productos con talla seleccionados y calcula de forma derivada el precio total, el estado del pedido, el importe por pagar y el estado del pago.
-- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda, calzado o disfraz), con temporada, precio, stock derivado, disponibilidad, color principal, colores secundarios y tallas disponibles.
+- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda o calzado), con temporada, precio, stock derivado, disponibilidad, color principal, colores secundarios y tallas disponibles.
 
 ![Ejemplo camiseta logo](imagenes/camiseta%20logo.jpeg)
 
 - **Reseña:** Opinión escrita por un cliente sobre un comercio físico de KUMAFU, compuesta por un asunto, un comentario y una valoración.
-- **Talla:** Tamaño o medida aplicable a un producto, diferenciando entre tallas de calzado y tallas de prenda/disfraz.
+- **Talla:** Tamaño o medida aplicable a un producto, diferenciando entre tallas de calzado y tallas de prenda.
 - **Valoración:** Puntuación numérica (del 1 al 10) que un cliente otorga a un pedido recibido o a un comercio en una reseña.
 
 
@@ -377,7 +377,7 @@ quiero disponer de la siguiente información sobre los productos:
 - La valoración, si dispone de ella
 - El precio del producto
 - La temporada (primavera, verano, otoño o invierno)
-- La categoría del producto (prenda, calzado o disfraz)
+- La categoría del producto (prenda o calzado)
 - El stock total disponible y la disponibilidad del producto
 - El color principal y los colores secundarios del producto
 - Las tallas que posee el producto (y para cada combinación de producto con talla, su identificación y los pedidos en los que se solicita)
@@ -682,7 +682,7 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 **Casos positivos**
 
 - Se asocia un producto de categoría `CALZADO` con una talla marcada con `esDeCalzado = true` (por ejemplo, talla `42`).
-- Se asocia un producto de categoría `PRENDA` o `DISFRAZ` con una talla marcada con `esDeCalzado = false` (por ejemplo, talla `M`).
+- Se asocia un producto de categoría `PRENDA` con una talla marcada con `esDeCalzado = false` (por ejemplo, talla `M`).
 
 **Casos negativos**
 
@@ -800,7 +800,7 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 
 ## 7. Modelo relacional en 3FN
 
-A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_8.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
+A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_8_1.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
 
 - **Usuarios**(`!id`, `#email`, `contraseña`, `nombre`, `apellidos`, `telefono`)
 - **Clientes**(`!id`, `#@usuarioId`, `direccionEnvio`)
@@ -822,7 +822,7 @@ A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenid
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual definitivo (`imagenes/kumafu_UML_8.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
+En el modelo conceptual definitivo (`imagenes/kumafu_UML_8_1.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
 
 Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creación de una relación para la superclase y una relación independiente para cada subclase** (**Usuarios**, **Clientes** y **Empleados**), por los siguientes motivos:
 
@@ -830,7 +830,7 @@ Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creaci
 2. **Centraliza credenciales y garantiza la unicidad global de `#email`:** Frente a la estrategia de crear únicamente tablas para las subclases (eliminando **Usuarios**), conservar la tabla **Usuarios** centraliza los datos comunes de acceso y contacto (`#email`, `contraseña`, `nombre`, `apellidos`, `telefono`) y asegura de forma declarativa mediante `UNIQUE (email)` que no puedan existir un cliente y un empleado con el mismo correo electrónico.
 3. **Mantiene la integridad referencial de las asociaciones específicas:** Al existir las tablas **Clientes** y **Empleados** con clave ajena única (`#@usuarioId`), las relaciones específicas **solicita** (`Clientes` — `Pedidos`), **escribe** (`Clientes` — `Resenas`), **gestiona** (`Empleados` — `Pedidos`) y **trabaja** (`Empleados` — `Locales`) se implementan directamente con claves ajenas tipadas. La disyunción (`disjunta`) se garantiza mediante disparadores (*triggers*) en SQL que impiden registrar un mismo `usuarioId` simultáneamente en **Clientes** y **Empleados**.
 
-*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_8.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
+*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_8_1.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
 
 ## 8. Matriz de trazabilidad entre el modelo conceptual y SQL (opcional)
 
@@ -870,5 +870,5 @@ Se consideran todos los tipos de restricciones declarativas, es decir, las defin
 
 - **Material docente de IISSI-1** (Universidad de Sevilla, Departamento de Lenguajes y Sistemas Informáticos): *Tema 4: Requisitos para sistemas de información*, *Modelado conceptual UML* y *Transformación al modelo relacional en 3FN*.
 - **Documentación oficial de MariaDB**: [MariaDB Knowledge Base — SQL Statements, Stored Routines & Triggers](https://mariadb.com/kb/en/documentation/).
-- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_8.svg`).
+- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_8_1.svg`).
 - **Normativa del proyecto**: [NORMA.md](NORMA.md).
