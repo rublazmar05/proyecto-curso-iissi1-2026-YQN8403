@@ -21,16 +21,16 @@ VALUES
 
 INSERT INTO Locales (calle, tipo, ciudadId)
 VALUES
-('Calle Luis Montoto, nº122-128, Planta 3', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Sevilla' LIMIT 1)),
-('Calle Emilio Hurtado, nº17', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Málaga' LIMIT 1)),
-('Calle Doctor Marañón, nº4', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Cádiz' LIMIT 1)),
-('Avenida de Pablo Iglesias, nº48', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Almería' LIMIT 1)),
-('Gran Vía, nº56', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Madrid' LIMIT 1)),
-('Rambla de los Capuchinos, nº42', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Barcelona' LIMIT 1)),
-('Polígon Industrial Camí dels Frares, Carrer J', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Lérida' LIMIT 1)),
-('Calle Posada Herrera, nº6', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Oviedo' LIMIT 1)),
-('Calle W-5, nº17', 'almacén', (SELECT id FROM Ciudades WHERE nombre = 'Gijón' LIMIT 1)),
-('Calle Miguel de Cervantes, nº14', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Mérida' LIMIT 1));
+('Calle Luis Montoto, nº122-128, Planta 3', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Sevilla' LIMIT 1)),
+('Calle Emilio Hurtado, nº17', 'ALMACÉN', (SELECT id FROM Ciudades WHERE nombre = 'Málaga' LIMIT 1)),
+('Calle Doctor Marañón, nº4', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Cádiz' LIMIT 1)),
+('Avenida de Pablo Iglesias, nº48', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Almería' LIMIT 1)),
+('Gran Vía, nº56', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Madrid' LIMIT 1)),
+('Rambla de los Capuchinos, nº42', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Barcelona' LIMIT 1)),
+('Polígon Industrial Camí dels Frares, Carrer J', 'ALMACÉN', (SELECT id FROM Ciudades WHERE nombre = 'Lérida' LIMIT 1)),
+('Calle Posada Herrera, nº6', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Oviedo' LIMIT 1)),
+('Calle W-5, nº17', 'ALMACÉN', (SELECT id FROM Ciudades WHERE nombre = 'Gijón' LIMIT 1)),
+('Calle Miguel de Cervantes, nº14', 'COMERCIO', (SELECT id FROM Ciudades WHERE nombre = 'Mérida' LIMIT 1));
 
 
 INSERT INTO Usuarios(email, contraseña, nombre, apellidos, telefono)
@@ -95,26 +95,41 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO Productos (colorId, nombre, descripcion, precio, stock, valoracion)
+INSERT INTO Tallas(nombre, esDeCalzado)
 VALUES
-(2, 'Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 200, 8),
-(4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 350, 7),
-(2, 'Chaqueta Kumafu', 'Chaqueta con el logo de Kumafu', 45.49, 200, 9),
-(2, 'Sudadera Kumafu', 'Sudadera con capucha y logo de Kumafu', 32.99, 150, 9),
-(3, 'Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50, 80, 8),
-(1, 'Mochila Kumafu', 'Mochila urbana con varios compartimentos', 28.99, 45, 9),
-(2, 'Zapatillas Kumafu', 'Zapatillas deportivas de diseño exclusivo', 54.99, 60, 9),
-(2, 'Calcetines Kumafu', 'Pack de tres pares de calcetines Kumafu', 8.99, 90, 7),
-(3, 'Bufanda Kumafu', 'Bufanda de invierno con diseño Kumafu', 14.99, 15, 8),
-(1, 'Guantes Kumafu', 'Guantes cómodos para días de frío', 11.99, 25, 7),
-(2, 'Camiseta básica Kumafu', 'Camiseta básica de algodón', 13.99, 400, 8),
-(6, 'Pantalón deportivo Kumafu', 'Pantalón deportivo cómodo para uso diario', 26.99, 120, 9),
-(2, 'Chaleco Kumafu', 'Chaleco ligero con el logotipo de la marca', 35.99, 90, 8),
-(4, 'Abrigo Kumafu', 'Abrigo de invierno con diseño moderno', 69.99, 75, 9),
-(1, 'Bolso Kumafu', 'Bolso de uso diario con acabado elegante', 24.99, 60, 8),
-(5, 'Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99, 80, 7),
-(4, 'Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99, 50, 8),
-(2, 'Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99, 60, 9);
+('XS', FALSE),
+('S', FALSE),
+('M', FALSE),
+('L', FALSE),
+('XL', FALSE),
+('38',TRUE),
+('39',TRUE),
+('40',TRUE),
+('41',TRUE),
+('42',TRUE),
+('43',TRUE),
+('44',TRUE);
+
+INSERT INTO Productos (colorPrincipalId, nombre, descripcion, precio, temporada, categoria, valoracion)
+VALUES
+(2, 'Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99,'VERANO','PRENDA', 8),
+(4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99,'POLIVALENTE','PRENDA', 7),
+(2, 'Chaqueta Kumafu', 'Chaqueta con el logo de Kumafu', 45.49,'OTOÑO','PRENDA', 9),
+(2, 'Sudadera Kumafu', 'Sudadera con capucha y logo de Kumafu', 32.99,'OTOÑO','PRENDA', 9),
+(3, 'Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50,'POLIVALENTE','COMPLEMENTO', 8),
+(1, 'Mochila Kumafu', 'Mochila urbana con varios compartimentos', 28.99,'POLIVALENTE','COMPLEMENTO', 9),
+(2, 'Zapatillas Kumafu', 'Zapatillas deportivas de diseño exclusivo', 54.99,'POLIVALENTE','CALZADO', 9),
+(2, 'Calcetines Kumafu', 'Pack de tres pares de calcetines Kumafu', 8.99,'INVIERNO','CALZADO', 7),
+(3, 'Bufanda Kumafu', 'Bufanda de invierno con diseño Kumafu', 14.99,'INVIERNO','PRENDA', 8),
+(1, 'Guantes Kumafu', 'Guantes cómodos para días de frío', 11.99,'INVIERNO','PRENDA', 7),
+(2, 'Camiseta básica Kumafu', 'Camiseta básica de algodón', 13.99,'VERANO','PRENDA', 8),
+(6, 'Pantalón deportivo Kumafu', 'Pantalón deportivo cómodo para uso diario', 26.99,'OTOÑO','PRENDA', 9),
+(2, 'Chaleco Kumafu', 'Chaleco ligero con el logotipo de la marca', 35.99,'PRIMAVERA','PRENDA', 8),
+(4, 'Abrigo Kumafu', 'Abrigo de invierno con diseño moderno', 69.99,'INVIERNO','PRENDA', 9),
+(1, 'Bolso Kumafu', 'Bolso de uso diario con acabado elegante', 24.99,'POLIVALENTE','COMPLEMENTO', 8),
+(5, 'Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99,'POLIVALENTE','COMPLEMENTO', 7),
+(4, 'Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99,'PRIMAVERA','PRENDA', 8),
+(2, 'Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99,'INVIERNO','PRENDA', 9);
 
 INSERT INTO ColoresSecundarios (productoId, colorId)
 VALUES
@@ -135,20 +150,58 @@ VALUES
 (17, 4),(17, 2),(17, 5),
 (18, 3),(18, 1);
 
-INSERT INTO Lineaspedido(pedidoId, productoId, cantidadProducto, precioUnitario)
+INSERT INTO ProductoConTalla (nombre, stock, productoId, tallaId)
 VALUES
-(1, 3, 1, 45.49),
-(1, 1, 2, 15.99),
-(2, 4, 1, 32.99),
-(2, 5, 3, 12.50),
-(3, 6, 2, 28.99),
-(3, 7, 1, 54.99),
-(4, 8, 2, 8.99),
-(4, 9, 1, 14.99),
-(5, 10, 1, 11.99),
-(5, 11, 1, 13.99);
+('Camisa Kumafu - S', 35, 1, 2),
+('Camisa Kumafu - M', 85, 1, 3),
+('Camisa Kumafu - L', 60, 1, 4),
+('Camisa Kumafu - XL', 40, 1, 5),
+('Pantalón Kumafu - M', 70, 2, 3),
+('Pantalón Kumafu - L', 45, 2, 4),
+('Chaqueta Kumafu - M', 52, 3, 3),
+('Chaqueta Kumafu - L', 46, 3, 4),
+('Chaqueta Kumafu - XL', 32, 3, 5),
+('Sudadera Kumafu - L', 54, 4, 4),
+('Sudadera Kumafu - XL', 66, 4, 5),
+('Zapatillas Kumafu - 40', 55, 7, 8),
+('Zapatillas Kumafu - 41', 27, 7, 9),
+('Zapatillas Kumafu - 42', 13, 7, 10),
+('Calcetines Kumafu - 41', 44, 8, 9),
+('Calcetines Kumafu - 43', 32, 8, 11),
+('Calcetines Kumafu - 44', 24, 8, 12),
+('Camiseta básica Kumafu - XS', 56, 11, 1),
+('Camiseta básica Kumafu - S', 82, 11, 2),
+('Camiseta básica Kumafu - M', 47, 11, 3),
+('Camiseta básica Kumafu - L', 22, 11, 4),
+('Camiseta básica Kumafu - XL', 33, 11, 5),
+('Pantalón deportivo Kumafu - M', 43, 12, 3),
+('Pantalón deportivo Kumafu - L', 67, 12, 4),
+('Pantalón deportivo Kumafu - XL', 30, 12, 5),
+('Chaleco Kumafu - M', 54, 13, 3),
+('Chaleco Kumafu - L', 66, 13, 4),
+('Abrigo Kumafu - L', 32, 14, 4),
+('Abrigo Kumafu - XL', 28, 14, 5),
+('Polo Kumafu - M', 83, 17, 3),
+('Polo Kumafu - L', 46, 17, 4),
+('Polo Kumafu - XL', 21, 17, 5),
+('Pijama Kumafu - S', 13, 18, 2),
+('Pijama Kumafu - M', 19, 18, 3),
+('Pijama Kumafu - L', 28, 18, 4);
 
-INSERT INTO Pagos (pedidoId, importe)
+INSERT INTO Lineaspedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+VALUES
+(1, 3, 1, 15.99),
+(1, 1, 2, 15.99),
+(2, 12, 1, 54.99),
+(2, 5, 3, 21.99),
+(3, 6, 2, 21.99),
+(3, 7, 1, 45.49),
+(4, 30, 2, 19.99),
+(4, 9, 1, 45.49),
+(5, 33, 1, 29.99),
+(5, 11, 1, 32.99);
+
+INSERT INTO Pagos (pedidoId, cantidad)
 VALUES
 (1, f_precioTotal(1)),-- Paga el 100%
 (2, ROUND(f_precioTotal(2) * 0.50, 2)), -- Paga el 50% (cumple >= 40%)
@@ -164,7 +217,7 @@ INSERT INTO Devoluciones(pedidoId, fechaSolicitud, descripcion)
 VALUES
 (1, '2026-11-25', 'Producto defectuoso');
 
-INSERT INTO Ofertas(productoId, descuento, fechaInicio, fechaFin)
+INSERT INTO Ofertas(productoId, porcentajeDescuento, fechaInicio, fechaFin)
 VALUES
 (1, 0.10, '2026-11-01', '2026-12-31'),
 (3, 0.15, '2026-11-01', '2026-12-31');

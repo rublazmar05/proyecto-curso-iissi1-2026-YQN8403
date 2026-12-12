@@ -105,9 +105,9 @@ CREATE TABLE Productos (
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
     precio DECIMAL(10, 2) NOT NULL CHECK (precio >= 0),
+	 temporada ENUM('PRIMAVERA', 'VERANO','OTOÑO','INVIERNO','POLIVALENTE') NOT NULL,
+    categoria ENUM('PRENDA','CALZADO','COMPLEMENTO') NOT NULL,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
-    temporada ENUM('PRIMAVERA', 'VERANO','OTOÑO','INVIERNO') NOT NULL,
-    categoria ENUM('PRENDA','CALZADO') NOT NULL,
     FOREIGN KEY (colorPrincipalId) REFERENCES Colores(id)
     	ON DELETE CASCADE
 		ON UPDATE CASCADE
@@ -204,7 +204,7 @@ CREATE TABLE Devoluciones (
 CREATE TABLE Ofertas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     productoId INT NOT NULL,
-    porcentajeDescuento DECIMAL(5, 2) NOT NULL CHECK (porcentajeDescuento > 0 AND porcentajeDescuento <= 100),
+    porcentajeDescuento DECIMAL(4, 2) NOT NULL CHECK (porcentajeDescuento > 0 AND porcentajeDescuento <= 1),
     fechaInicio DATE NOT NULL,
     fechaFin DATE,
     FOREIGN KEY (productoId) REFERENCES Productos(id)
