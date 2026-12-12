@@ -164,16 +164,16 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 - **Quiero:** poder ver todos los ingresos de pedidos pagados completamente realizados en el último año de cada uno de nuestros comercios, indicando su dirección, ciudad y comunidad Autónoma, ordenando de mayor a menor ingresos.
 - **Para:** poder realizar estudios acerca del éxito de las tiendas físicas en las diferentes zonas.
 
-#### R.F.6. Disponibilidad de los productos
+#### R.F.6. Disponibilidad de los productos general
 
 - **Como:** encargado del almacén.
-- **Quiero:** conocer la disponibilidad de los productos de forma visual.
+- **Quiero:** conocer la cantidad de productos almacenada independientemente de su talla, ademas de poder ver un indicador visual forma visual.
 - **Para:** gestionar las caídas de existencias más ágilmente.
 
 #### R.F.7. Inserción de productos en diferentes colores
 
 - **Como:** administrador.
-- **Quiero:** poder insertar un producto ya existente, pero indicando otra gama de colores (el primario y hasta otros tres secundarios), teniendo las mismas características que su otro color, exceptuando el stock que debe estar a cero en todas sus tallas y que al final del nombre del producto nuevo las 3 primeras letras del nuevo color primario.
+- **Quiero:** poder insertar un producto ya existente, pero indicando otro color primario (sustituyendo al color secundario si es preciso), teniendo las mismas características que su otro color, exceptuando el stock que debe estar a cero en todas sus tallas, el precio bajado un 10% si pasa a ser blanco o negro y antes no lo era, o un aumento de precio del 10% si pasa a ser de otro color primario que no sea blanco o negro y antes era su color primario alguno de esos colores y que al final del nombre del producto nuevo las 3 primeras letras del nuevo color primario.
 - **Para:** agilizar la inserción de productos que solo difieren en color.
 
 #### R.F.8. Encontrar producto más popular
@@ -228,7 +228,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.16. Promoción de temporada
 
 - **Como:** administrador.
-- **Quiero:** que dada una temporada, se cree una oferta de hasta un 20% para cada prenda que pertenezca a esa temporada, terminando cuando el empleado indique.
+- **Quiero:** que dada una temporada, se cree una oferta de hasta un 20% para cada producto que pertenezca a esa temporada, terminando cuando el empleado indique.
 - **Para:** poder ofertar más rápidamente las promociones estacionales.
 
 #### R.F.17. Pedidos devueltos más recientes
@@ -603,7 +603,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_8_1.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_8_2.svg)
 
 ### 5.2. Escenarios de prueba
 
