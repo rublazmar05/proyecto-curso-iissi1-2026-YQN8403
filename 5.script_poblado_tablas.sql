@@ -95,20 +95,23 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO Tallas(nombre, esDeCalzado)
+INSERT INTO Tallas(nombre, esDeCalzado, esDeComplemento)
 VALUES
-('XS', FALSE),
-('S', FALSE),
-('M', FALSE),
-('L', FALSE),
-('XL', FALSE),
-('38',TRUE),
-('39',TRUE),
-('40',TRUE),
-('41',TRUE),
-('42',TRUE),
-('43',TRUE),
-('44',TRUE);
+('XS', FALSE, FALSE),
+('S', FALSE, FALSE),
+('M', FALSE, FALSE),
+('L', FALSE, FALSE),
+('XL', FALSE, FALSE),
+('38',TRUE, FALSE),
+('39',TRUE, FALSE),
+('40',TRUE, FALSE),
+('41',TRUE, FALSE),
+('42',TRUE, FALSE),
+('43',TRUE, FALSE),
+('44',TRUE, FALSE),
+('PEQUEÑO', FALSE, TRUE),
+('ESTÁNDAR', FALSE, TRUE),
+('GRANDE', FALSE, TRUE);
 
 INSERT INTO Productos (colorPrincipalId, nombre, descripcion, precio, temporada, categoria, valoracion)
 VALUES
@@ -116,7 +119,7 @@ VALUES
 (4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99,'POLIVALENTE','PRENDA', 7),
 (2, 'Chaqueta Kumafu', 'Chaqueta con el logo de Kumafu', 45.49,'OTOÑO','PRENDA', 9),
 (2, 'Sudadera Kumafu', 'Sudadera con capucha y logo de Kumafu', 32.99,'OTOÑO','PRENDA', 9),
-(3, 'Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50,'POLIVALENTE','COMPLEMENTO', 8),
+(3, 'Gorra Kumafu', 'Gorra ajustable con el logo bordado de Kumafu', 12.50,'POLIVALENTE','PRENDA', 8),
 (1, 'Mochila Kumafu', 'Mochila urbana con varios compartimentos', 28.99,'POLIVALENTE','COMPLEMENTO', 9),
 (2, 'Zapatillas Kumafu', 'Zapatillas deportivas de diseño exclusivo', 54.99,'POLIVALENTE','CALZADO', 9),
 (2, 'Calcetines Kumafu', 'Pack de tres pares de calcetines Kumafu', 8.99,'INVIERNO','CALZADO', 7),
@@ -127,7 +130,7 @@ VALUES
 (2, 'Chaleco Kumafu', 'Chaleco ligero con el logotipo de la marca', 35.99,'PRIMAVERA','PRENDA', 8),
 (4, 'Abrigo Kumafu', 'Abrigo de invierno con diseño moderno', 69.99,'INVIERNO','PRENDA', 9),
 (1, 'Bolso Kumafu', 'Bolso de uso diario con acabado elegante', 24.99,'POLIVALENTE','COMPLEMENTO', 8),
-(5, 'Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99,'POLIVALENTE','COMPLEMENTO', 7),
+(5, 'Cinturón Kumafu', 'Cinturón ajustable con hebilla metálica', 16.99,'POLIVALENTE','PRENDA', 7),
 (4, 'Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99,'PRIMAVERA','PRENDA', 8),
 (2, 'Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99,'INVIERNO','PRENDA', 9);
 
@@ -163,6 +166,8 @@ VALUES
 ('Chaqueta Kumafu - XL', 32, 3, 5),
 ('Sudadera Kumafu - L', 54, 4, 4),
 ('Sudadera Kumafu - XL', 66, 4, 5),
+('Gorra Kumafu - M', 35, 5, 3),
+('Mochila Kumafu - GRANDE', 20, 6, 15),
 ('Zapatillas Kumafu - 40', 55, 7, 8),
 ('Zapatillas Kumafu - 41', 27, 7, 9),
 ('Zapatillas Kumafu - 42', 13, 7, 10),
@@ -181,6 +186,10 @@ VALUES
 ('Chaleco Kumafu - L', 66, 13, 4),
 ('Abrigo Kumafu - L', 32, 14, 4),
 ('Abrigo Kumafu - XL', 28, 14, 5),
+('Bolso Kumafu - PEQUEÑO', 11, 15, 13),
+('Bolso Kumafu - ESTÁNDAR', 9, 15, 14),
+('Cinturón Kumafu - M', 19, 16, 3),
+('Pijama Kumafu - L', 19, 16, 4),
 ('Polo Kumafu - M', 83, 17, 3),
 ('Polo Kumafu - L', 46, 17, 4),
 ('Polo Kumafu - XL', 21, 17, 5),
@@ -188,17 +197,17 @@ VALUES
 ('Pijama Kumafu - M', 19, 18, 3),
 ('Pijama Kumafu - L', 28, 18, 4);
 
-INSERT INTO Lineaspedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 15.99),
 (1, 1, 2, 15.99),
-(2, 12, 1, 54.99),
+(2, 12, 1, 12.50),
 (2, 5, 3, 21.99),
 (3, 6, 2, 21.99),
 (3, 7, 1, 45.49),
-(4, 30, 2, 19.99),
+(4, 30, 2, 69.99),
 (4, 9, 1, 45.49),
-(5, 33, 1, 29.99),
+(5, 33, 1, 24.99),
 (5, 11, 1, 32.99);
 
 INSERT INTO Pagos (pedidoId, cantidad)

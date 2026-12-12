@@ -17,7 +17,7 @@ DELIMITER //
 CREATE OR REPLACE FUNCTION f_totalPagado(pedId INT)
 RETURNS DECIMAL(10, 2)
 	BEGIN
-	RETURN COALESCE((SELECT SUM(Pagos.importe)
+	RETURN COALESCE((SELECT SUM(Pagos.cantidad)
 		FROM Pagos
 		WHERE Pagos.pedidoId = pedId), 0);
 	END;
