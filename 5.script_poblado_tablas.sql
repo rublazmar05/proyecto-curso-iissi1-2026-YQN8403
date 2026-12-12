@@ -33,7 +33,7 @@ VALUES
 ('Calle Miguel de Cervantes, nº14', 'comercio', (SELECT id FROM Ciudades WHERE nombre = 'Mérida' LIMIT 1));
 
 
-INSERT INTO usuarios(email, contraseña, nombre, apellido, telefono)
+INSERT INTO Usuarios(email, contraseña, nombre, apellidos, telefono)
 VALUES
 ('elsapogeneroso@gmail.com', 'Juan1308', 'Juan', 'Hernández', '376493180'),
 ('vicguerodkumafu@hotmail.com', 'Chi90dor_43', 'Víctor','Guerra', '376493197'),
@@ -54,7 +54,7 @@ VALUES
 ('pauamoreskumafu@hotmail.com', 'P4u_lov3', 'Pau', 'Amores', '659235967'),
 ('vicmonfer@gmail.com', '_V1cM0n', 'Victor', 'Mongil', '666320023');
 
-INSERT INTO clientes(usuarioId, direccionEnvio)
+INSERT INTO Clientes(usuarioId, direccionEnvio)
 VALUES
 (1, 'C. de Hernani, nº19, Madrid'),
 (3, 'Carrer de Josep Torres, nº27, Barcelona'),
@@ -63,7 +63,7 @@ VALUES
 (8, 'Avenida Portugal, nº11, Cádiz'),
 (18, 'Calle Adriano, nº30, Mérida');
 
-INSERT INTO empleados(fechaIncorporacion, usuarioId,localId, salario)
+INSERT INTO Empleados(fechaIncorporacion, usuarioId,localId, salario)
 VALUES
 ('2020-10-02', 2, 1, 19800),
 ('2020-09-01', 6, 4, 20100),
@@ -78,15 +78,7 @@ VALUES
 ('2020-10-02', 16, 9, 20360),
 ('2020-10-02', 17, 6, 22100);
 
-INSERT INTO TallasPrenda (nombre)
-VALUES
-('XS'),
-('S'),
-('M'),
-('L'),
-('XL');
-
-INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
+INSERT INTO Pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
 VALUES
 (NULL, NULL, 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
 (NULL, NULL, 'Carrer de Sant Joan de Malta, nº72', 'Pendiente de entrega', NULL, 2, 8, 6,'2026-11-15'),
@@ -94,7 +86,7 @@ VALUES
 (NULL, NULL, 'Avenida Los Teatinos nº7', 'Envío pendiente de pago', NULL, 4, 1, 1,'2026-11-22'),
 (NULL, NULL, 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1,'2026-11-24');
 
-INSERT INTO colores (nombre)
+INSERT INTO Colores (nombre)
 VALUES
 ('Rojo'),
 ('Blanco'),
@@ -103,7 +95,7 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO productos (colorId, nombre, descripcion, precio, stock, valoracion)
+INSERT INTO Productos (colorId, nombre, descripcion, precio, stock, valoracion)
 VALUES
 (2, 'Camisa Kumafu', 'Camiseta con el logo de Kumafu', 15.99, 200, 8),
 (4, 'Pantalón Kumafu', 'Pantalón con el logo de Kumafu', 21.99, 350, 7),
@@ -124,7 +116,7 @@ VALUES
 (4, 'Polo Kumafu', 'Polo de manga corta con logo bordado', 19.99, 50, 8),
 (2, 'Pijama Kumafu', 'Conjunto de pijama cómodo con estampado Kumafu', 29.99, 60, 9);
 
-INSERT INTO coloresSecundarios (productoId, colorId)
+INSERT INTO ColoresSecundarios (productoId, colorId)
 VALUES
 (1, 5),(1, 3),
 (2, 5),
@@ -143,7 +135,7 @@ VALUES
 (17, 4),(17, 2),(17, 5),
 (18, 3),(18, 1);
 
-INSERT INTO lineaspedido(pedidoId, productoId, cantidadProducto, precioUnitario)
+INSERT INTO Lineaspedido(pedidoId, productoId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 45.49),
 (1, 1, 2, 15.99),

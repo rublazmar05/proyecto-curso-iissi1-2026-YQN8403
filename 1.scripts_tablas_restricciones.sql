@@ -3,13 +3,10 @@ DROP TABLE IF EXISTS Devoluciones;
 DROP TABLE IF EXISTS Pagos;
 DROP TABLE IF EXISTS LineasPedido;
 DROP TABLE IF EXISTS Pedidos;
-DROP TABLE IF EXISTS Accesorios;
-DROP TABLE IF EXISTS Prendas;
-DROP TABLE IF EXISTS Calzados;
 DROP TABLE IF EXISTS ColoresSecundarios;
-DROP TABLE if EXISTS productos;
-DROP TABLE IF EXISTS TallasCalzado;
-DROP TABLE IF EXISTS TallasPrenda;
+DROP TABLE IF EXISTS ProductoConTalla;
+DROP TABLE IF EXISTS Productos;
+DROP TABLE IF EXISTS Tallas;
 DROP TABLE IF EXISTS Colores;
 DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Resenas;
@@ -24,7 +21,7 @@ CREATE TABLE Usuarios (
     email VARCHAR(255) UNIQUE NOT NULL,
     contraseña VARCHAR(255) NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    apellido VARCHAR(255) NOT NULL,
+    apellidos VARCHAR(255) NOT NULL,
     telefono VARCHAR(255) NOT NULL
 );
 
@@ -66,7 +63,7 @@ CREATE TABLE Resenas (
     clienteId INT,
     localId INT NOT NULL,
     asunto VARCHAR (63) NOT NULL,
-    comentario TEXT,
+    comentario TEXT NOT NULL,
     valoracion INT (2) CHECK (valoracion >= 1 AND valoracion <= 10) ,
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON DELETE SET NULL
@@ -95,29 +92,40 @@ CREATE TABLE Colores (
     nombre VARCHAR (255) UNIQUE NOT NULL
 );
 
-
-CREATE TABLE TallasPrenda (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR (255) UNIQUE
+CREATE TABLE Tallas (
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 nombre VARCHAR(255) UNIQUE NOT NULL,
+	 esDeCalzado BOOLEAN NOT NULL 
 );
-
-CREATE TABLE TallasCalzado (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR (255) UNIQUE
-);
+	
 
 CREATE TABLE Productos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    colorId INT NOT NULL,
+    colorPrincipalId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
     precio DECIMAL(10, 2) NOT NULL CHECK (precio >= 0),
-    stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
-    tipoProducto ENUM('Prenda','Calzado'),
-    FOREIGN KEY (colorId) REFERENCES Colores(id)
+    temporada ENUM('PRIMAVERA', 'VERANO','OTOÑO','INVIERNO') NOT NULL,
+    categoria ENUM('PRENDA','CALZADO') NOT NULL,
+    FOREIGN KEY (colorPrincipalId) REFERENCES Colores(id)
     	ON DELETE CASCADE
 		ON UPDATE CASCADE
+);
+
+CREATE TABLE ProductoConTalla(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 nombre VARCHAR(255) NOT NULL,
+	 stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+	 productoId INT NOT NULL,
+	 tallaId INT NOT NULL,
+	 FOREIGN KEY (productoId) REFERENCES Productos(id)
+    	ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	 FOREIGN KEY (tallaId) REFERENCES Tallas(id)
+    	ON DELETE RESTRICT
+		ON UPDATE CASCADE,
+	 UNIQUE (productoId, tallaId)
 );
 
 CREATE TABLE ColoresSecundarios (
@@ -137,7 +145,7 @@ CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
 	 clienteId INT NOT NULL,
     empleadoId INT,
-    localId INT,
+    localId INT NOT NULL,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
@@ -145,43 +153,39 @@ CREATE TABLE Pedidos (
     comentario TEXT,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
-        ON UPDATE CASCADE,
+        ON DELETE RESTRICT
+		  ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
-        ON DELETE SET NULL
+        ON DELETE RESTRICT
         ON UPDATE CASCADE,
     FOREIGN KEY (localId) REFERENCES Locales(id)
-        ON DELETE SET NULL
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (
         (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion) AND
         (fechaEntrega IS NULL OR (fechaEnvio IS NOT NULL AND fechaEntrega >= fechaEnvio))
-    ),
-    CONSTRAINT chk_margen_entrega_2dias CHECK (
-      (fechaEntrega IS NULL OR (fechaEnvio IS NOT NULL)) AND
-      (fechaEntrega >= fechaEnvio) AND
-      (fechaEntrega <= DATE_ADD(fechaEnvio, INTERVAL 2 DAY))
     )
 );
 
 CREATE TABLE LineasPedido (
     id INT PRIMARY KEY AUTO_INCREMENT,
     pedidoId INT NOT NULL,
-    productoId INT NOT NULL,
+    productoConTallaId INT NOT NULL,
     cantidadProducto INT NOT NULL CHECK (cantidadProducto > 0),
     precioUnitario DECIMAL(10, 2) NOT NULL CHECK (precioUnitario >= 0),
     FOREIGN KEY (pedidoId) REFERENCES Pedidos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    FOREIGN KEY (productoId) REFERENCES Productos(id)
+    FOREIGN KEY (productoConTallaId) REFERENCES ProductoConTalla(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
-    UNIQUE (pedidoId, productoId)
+    UNIQUE (pedidoId, productoConTallaid)
 );
 
 CREATE TABLE Pagos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     pedidoId INT NOT NULL,
-    importe DECIMAL(10, 2) NOT NULL CHECK (importe > 0),
+    cantidad DECIMAL(10, 2) NOT NULL CHECK (cantidad > 0),
     FOREIGN KEY (pedidoId) REFERENCES Pedidos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
@@ -200,7 +204,7 @@ CREATE TABLE Devoluciones (
 CREATE TABLE Ofertas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     productoId INT NOT NULL,
-    descuento DECIMAL(3, 2) NOT NULL,
+    porcentajeDescuento DECIMAL(5, 2) NOT NULL CHECK (porcentajeDescuento > 0 AND porcentajeDescuento <= 100),
     fechaInicio DATE NOT NULL,
     fechaFin DATE,
     FOREIGN KEY (productoId) REFERENCES Productos(id)
