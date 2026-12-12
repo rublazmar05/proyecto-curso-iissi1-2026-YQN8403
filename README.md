@@ -252,7 +252,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.20. Subir sueldos
 
 - **Como:** jefe de Kumafu.
-- **Quiero:** que dado un porcentaje se incremente el sueldo de un empleado indicado siempre y cuando haya gestionado pedidos con un importe total entre todos superior a 5000€.
+- **Quiero:** que dado un porcentaje se incremente el sueldo de un empleado indicado siempre y cuando haya gestionado en los últimos 30 días pedidos con un importe total entre todos superior a 5000€.
 - **Para:** que los empleados sientan que su esfuerzo por la empresa es valorado.
 
 
