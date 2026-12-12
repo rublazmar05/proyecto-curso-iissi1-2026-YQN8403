@@ -78,6 +78,14 @@ VALUES
 ('2020-10-02', 16, 9, 20360),
 ('2020-10-02', 17, 6, 22100);
 
+INSERT INTO TallasPrenda (nombre)
+VALUES
+('XS'),
+('S'),
+('M'),
+('L'),
+('XL');
+
 INSERT INTO pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
 VALUES
 (NULL, NULL, 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
@@ -139,19 +147,33 @@ INSERT INTO lineaspedido(pedidoId, productoId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 45.49),
 (1, 1, 2, 15.99),
-(2, 4, 1, 54.99),
-(2, 5, 3, 8.99),
-(3, 6, 2, 14.99),
-(3, 7, 1, 11.99),
-(4, 8, 2, 13.99),
-(4, 9, 1, 26.99),
-(5, 10, 1, 35.99),
-(5, 11, 1, 69.99);
+(2, 4, 1, 32.99),
+(2, 5, 3, 12.50),
+(3, 6, 2, 28.99),
+(3, 7, 1, 54.99),
+(4, 8, 2, 8.99),
+(4, 9, 1, 14.99),
+(5, 10, 1, 11.99),
+(5, 11, 1, 13.99);
 
 INSERT INTO Pagos (pedidoId, importe)
 VALUES
-(1, f_precioTotal(1)),              -- Paga el 100% calculado automáticamente
+(1, f_precioTotal(1)),-- Paga el 100%
 (2, ROUND(f_precioTotal(2) * 0.50, 2)), -- Paga el 50% (cumple >= 40%)
 (3, ROUND(f_precioTotal(3) * 0.60, 2)), -- Paga el 60% (cumple >= 40%)
-(5, f_precioTotal(5));              -- Paga el 100% calculado automáticamente
+(5, f_precioTotal(5));-- Paga el 100% calculado automáticamente
+
+INSERT INTO Resenas(clienteId, localId, asunto, comentario, valoracion)
+VALUES
+(1, 1, 'Buen servicio','Buena atención al cliente', 9),
+(2, 3, 'Mala experiencia','El servicio puede mejorar', 3);
+
+INSERT INTO Devoluciones(pedidoId, fechaSolicitud, descripcion)
+VALUES
+(1, '2026-11-25', 'Producto defectuoso');
+
+INSERT INTO Ofertas(productoId, descuento, fechaInicio, fechaFin)
+VALUES
+(1, 0.10, '2026-11-01', '2026-12-31'),
+(3, 0.15, '2026-11-01', '2026-12-31');
 
