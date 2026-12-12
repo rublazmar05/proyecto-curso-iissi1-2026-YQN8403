@@ -167,7 +167,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.6. Disponibilidad de los productos general
 
 - **Como:** encargado del almacén.
-- **Quiero:** conocer la cantidad de productos almacenada independientemente de su talla, ademas de poder ver un indicador visual forma visual.
+- **Quiero:** conocer si queda cierto tipo de producto en cada una de sus tallas.
 - **Para:** gestionar las caídas de existencias más ágilmente.
 
 #### R.F.7. Inserción de productos en diferentes colores
