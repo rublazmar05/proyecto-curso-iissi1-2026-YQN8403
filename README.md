@@ -815,7 +815,7 @@ A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenid
 - **Productos**(`!id`, `@colorPrincipalId`, `nombre`, `descripcion`, `precio`, `temporada`, `categoria`, `valoracion`)
 - **ColoresSecundarios**(`!id`, `#(@productoId, @colorId)`)
 - **Tallas**(`!id`, `#nombre`, `categoria`)
-- **ProductoConTalla**(`!id`, `#(@productoId, @tallaId)`, `nombre`, `stock`)
+- **ProductosConTalla**(`!id`, `#(@productoId, @tallaId)`, `nombre`, `stock`)
 - **Ofertas**(`!id`, `@productoId`, `porcentajeDescuento`, `fechaInicio`, `fechaFin`)
 - **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `valoracion`, `comentario`)
 - **LineasPedido**(`!id`, `#(@pedidoId, @productoConTallaId)`, `precioUnitario`, `cantidadProducto`)
@@ -846,7 +846,7 @@ La matriz relaciona las restricciones del modelo conceptual (`RN-001` a `RN-009`
 | **Tabla `Resenas`**                    |        |        |        |        |        |        |        |   X    |        |
 | **Tabla `Productos`**                  |        |        |        |        |        |   X    |   X    |        |   X    |
 | **Tabla `ColoresSecundarios`**         |        |        |        |        |        |        |        |        |   X    |
-| **Tabla `Tallas` / `ProductoConTalla`** |        |        |        |        |        |   X    |   X    |        |        |
+| **Tabla `Tallas` / `ProductosConTalla`** |        |        |        |        |        |   X    |   X    |        |        |
 | **Tabla `Ofertas`**                    |        |        |        |        |        |   X    |        |        |        |
 | **Tabla `Pedidos`**                    |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
 | **Tabla `LineasPedido`**               |   X    |        |        |   X    |   X    |   X    |        |        |        |
