@@ -302,57 +302,55 @@ quiero disponer de la siguiente información sobre los empleados:
 - El salario
 - La valoración media
 - Los pedidos que gestiona el empleado
-- El local en el que trabaja, si tiene uno asignado
+- El local en el que trabaja
 
 **Pruebas de aceptación**
 
-- Se registra un empleado nuevo, se pide un listado de empleados y aparece el empleado nuevo con su fecha de incorporación, salario y valoración media.
+- Se registra un empleado nuevo, se pide un listado de empleados y aparece el empleado nuevo con su fecha de incorporación, salario, local asignado y valoración media.
 - Se modifican los datos de un empleado, se pide un listado de empleados y aparece el empleado con los datos modificados.
 - Se elimina un empleado, se pide un listado de empleados y aparece como eliminado.
-- No se permiten registros de empleados nuevos ni modificaciones que dejen sin valor la fecha de incorporación, el salario o sus datos de usuario.
+- No se permiten registros de empleados nuevos ni modificaciones que dejen sin valor la fecha de incorporación, el salario, el local en el que trabaja o sus datos de usuario.
 - Se intenta registrar un usuario como empleado cuando ya está registrado como cliente y se recibe un mensaje de error.
 
 ##### R.I.04. Información sobre pedidos
 
 Como encargado de almacén,
 quiero disponer de la siguiente información sobre los pedidos:
-- El cliente que realiza el pedido
+- El cliente que realiza el pedido, si consta
 - El empleado que gestiona el pedido, si tiene uno asignado
-- El local que gestiona el pedido
 - La fecha en la que se realizó el pedido
 - La fecha de envío, si se ha producido
 - La fecha de entrega, si se ha producido
-- La dirección de entrega del pedido
 - La valoración y el comentario del cliente, si se han registrado
 - El precio total del pedido
 - El estado del pedido (procesando pedido, en camino, entregado o cancelado)
 - El importe pendiente por pagar y el estado del pago (pendiente o completo)
-- Los productos incluidos en el pedido a través de sus líneas de pedido
+- Los productos con talla incluidos en el pedido a través de sus líneas de pedido
 - Los pagos realizados sobre el pedido
 - La devolución asociada, si se ha solicitado
 
 **Pruebas de aceptación**
 
-- Se registra un pedido nuevo asociado a un cliente y a un local, se pide un listado de pedidos y aparece el pedido nuevo.
-- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, dirección de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
+- Se registra un pedido nuevo asociado a un cliente, se pide un listado de pedidos y aparece el pedido nuevo.
+- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
 - Se elimina un pedido, se pide un listado de pedidos y aparece como eliminado.
-- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor el cliente, el local, la dirección de entrega o la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario y el empleado asignado.
+- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario, el empleado asignado y el cliente si este deja de constar.
 
 ##### R.I.05. Información sobre líneas de pedido
 
 Como encargado de almacén,
 quiero disponer de la siguiente información sobre las líneas de pedido:
 - El pedido al que pertenece la línea
-- El producto incluido en la línea
-- La cantidad solicitada del producto
+- El producto con talla incluido en la línea
+- La cantidad solicitada del producto con talla
 - El precio unitario aplicado al producto en el pedido
 
 **Pruebas de aceptación**
 
-- Se registra una línea de pedido nueva asociando un pedido y un producto, se consulta el detalle del pedido y aparece la línea nueva.
+- Se registra una línea de pedido nueva asociando un pedido y un producto con talla, se consulta el detalle del pedido y aparece la línea nueva.
 - Se modifica la cantidad de una línea de pedido, se consulta el detalle del pedido y aparece con la cantidad modificada.
 - Se elimina una línea de pedido, se consulta el detalle del pedido y deja de aparecer.
-- No se permiten registros ni modificaciones de líneas de pedido que dejen sin valor el pedido, el producto, la cantidad o el precio unitario.
+- No se permiten registros ni modificaciones de líneas de pedido que dejen sin valor el pedido, el producto con talla, la cantidad o el precio unitario.
 
 ##### R.I.06. Información sobre pagos
 
@@ -376,16 +374,20 @@ quiero disponer de la siguiente información sobre los productos:
 - La descripción, si se proporciona
 - La valoración, si dispone de ella
 - El precio del producto
-- La temporada (primavera, verano, otoño o invierno)
-- La categoría del producto (prenda o calzado)
-- El stock total disponible y la disponibilidad del producto
+- La temporada (primavera, verano, otoño, invierno o polivalente)
+- La categoría del producto (prenda, calzado o complemento)
+- El stock total disponible del producto
 - El color principal y los colores secundarios del producto
-- Las tallas que posee el producto (y para cada combinación de producto con talla, su identificación y los pedidos en los que se solicita)
+- Las tallas que posee el producto, y para cada combinación de producto con talla:
+  - Su nombre
+  - Su stock disponible
+  - Su disponibilidad
+  - Los pedidos en los que se solicita a través de sus líneas de pedido
 - Las ofertas aplicadas al producto
 
 **Pruebas de aceptación**
 
-- Se registra un producto nuevo indicando su nombre, precio, temporada, categoría y color principal, se pide un listado de productos y aparece el producto nuevo con su disponibilidad.
+- Se registra un producto nuevo indicando su nombre, precio, temporada, categoría y color principal, se pide un listado de productos y aparece el producto nuevo con su stock total.
 - Se modifican los datos de un producto, se pide un listado de productos y aparece el producto con los datos modificados.
 - Se elimina un producto, se pide un listado de productos y aparece como eliminado.
 - No se permiten registros de productos nuevos ni modificaciones que dejen sin valor el nombre, el precio, la temporada, la categoría o el color principal; sí se permite dejar vacías la descripción y la valoración.
@@ -441,15 +443,15 @@ quiero disponer de la siguiente información sobre los colores:
 Como gerente de la tienda,
 quiero disponer de la siguiente información sobre las tallas:
 - El nombre de la talla
-- Si corresponde a una talla de calzado o no
+- La categoría de producto a la que corresponde la talla (prenda, calzado o complemento)
 - Los productos que poseen dicha talla
 
 **Pruebas de aceptación**
 
-- Se registra una talla nueva indicando su nombre y si es de calzado, se pide un listado de tallas y aparece la talla nueva.
+- Se registra una talla nueva indicando su nombre y su categoría de producto, se pide un listado de tallas y aparece la talla nueva.
 - Se modifican los datos de una talla, se pide un listado de tallas y aparece con los datos modificados.
 - Se elimina una talla sin productos asociados, se pide un listado de tallas y aparece como eliminada.
-- Se intenta registrar una talla con un nombre ya registrado o dejando sin valor el nombre o si es de calzado y se recibe un mensaje de error.
+- Se intenta registrar una talla con un nombre ya registrado o dejando sin valor el nombre o la categoría de producto y se recibe un mensaje de error.
 
 ##### R.I.12. Información sobre locales
 
@@ -459,7 +461,6 @@ quiero disponer de la siguiente información sobre los locales:
 - La ciudad a la que pertenece el local, si se indica
 - El tipo de local (almacén o comercio)
 - Los empleados que trabajan en el local
-- Los pedidos que gestiona el local
 - Las reseñas realizadas sobre el local
 
 **Pruebas de aceptación**
@@ -476,7 +477,7 @@ quiero disponer de la siguiente información sobre las reseñas:
 - El cliente que escribe la reseña, si consta
 - El local al que aplica la reseña
 - El asunto de la reseña
-- El comentario de la reseña, si se proporciona
+- El comentario de la reseña
 - La valoración otorgada
 
 **Pruebas de aceptación**
@@ -484,7 +485,7 @@ quiero disponer de la siguiente información sobre las reseñas:
 - Se registra una reseña nueva sobre un comercio, se pide un listado de reseñas y aparece la reseña nueva.
 - Se modifican los datos de una reseña, se pide un listado de reseñas y aparece con los datos modificados.
 - Se elimina una reseña, se pide un listado de reseñas y aparece como eliminada.
-- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local o el asunto, ni con una valoración fuera del rango permitido.
+- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local, el asunto, el comentario o la valoración, ni con una valoración fuera del rango permitido.
 
 ##### R.I.14. Información sobre ciudades
 
