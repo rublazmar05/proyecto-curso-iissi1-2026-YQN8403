@@ -78,13 +78,13 @@ VALUES
 ('2020-10-02', 16, 9, 20360),
 ('2020-10-02', 17, 6, 22100);
 
-INSERT INTO Pedidos(fechaEnvio, fechaEntrega, direccionEntrega, comentario, valoracion, clienteId, empleadoId, localId, fechaRealizacion)
+INSERT INTO Pedidos(fechaEnvio, fechaEntrega, comentario, valoracion, clienteId, empleadoId, fechaRealizacion)
 VALUES
-(NULL, NULL, 'Avenida de Alfonso XIII, nº198', 'Muy buen trato', 9, 1, 3, 5,'2026-11-13'),
-(NULL, NULL, 'Carrer de Sant Joan de Malta, nº72', 'Pendiente de entrega', NULL, 2, 8, 6,'2026-11-15'),
-(NULL, NUll, 'Calle Ortega y Gasset, nº7, Oviedo', 'Pendiente de entrega', NULL, 3, 4, 8,'2026-11-14'),
-(NULL, NULL, 'Avenida Los Teatinos nº7', 'Envío pendiente de pago', NULL, 4, 1, 1,'2026-11-22'),
-(NULL, NULL, 'Calle Pagés del Corro nº98, 2ºA', 'Entrega realizada correctamente', 10, 5, 1, 1,'2026-11-24');
+(NULL, NULL, 'Muy buen trato', 9, 1, 3, '2026-11-13'),
+(NULL, NULL, 'Pendiente de entrega', NULL, 2, 8,'2026-11-15'),
+(NULL, NULL, 'Pendiente de entrega', NULL, 3, 4,'2026-11-14'),
+(NULL, NULL, 'Envío pendiente de pago', NULL, 4, 1,'2026-11-22'),
+(NULL, NULL, 'Entrega realizada correctamente', 10, 5, 1,'2026-11-24');
 
 INSERT INTO Colores (nombre)
 VALUES
@@ -95,23 +95,23 @@ VALUES
 ('Negro'),
 ('Amarillo');
 
-INSERT INTO Tallas(nombre, esDeCalzado, esDeComplemento)
+INSERT INTO Tallas(nombre, categoria)
 VALUES
-('XS', FALSE, FALSE),
-('S', FALSE, FALSE),
-('M', FALSE, FALSE),
-('L', FALSE, FALSE),
-('XL', FALSE, FALSE),
-('38',TRUE, FALSE),
-('39',TRUE, FALSE),
-('40',TRUE, FALSE),
-('41',TRUE, FALSE),
-('42',TRUE, FALSE),
-('43',TRUE, FALSE),
-('44',TRUE, FALSE),
-('PEQUEÑO', FALSE, TRUE),
-('ESTÁNDAR', FALSE, TRUE),
-('GRANDE', FALSE, TRUE);
+('XS', 'PRENDA'),
+('S', 'PRENDA'),
+('M', 'PRENDA'),
+('L', 'PRENDA'),
+('XL', 'PRENDA'),
+('38', 'CALZADO'),
+('39', 'CALZADO'),
+('40', 'CALZADO'),
+('41', 'CALZADO'),
+('42', 'CALZADO'),
+('43', 'CALZADO'),
+('44', 'CALZADO'),
+('PEQUEÑO', 'COMPLEMENTO'),
+('ESTÁNDAR', 'COMPLEMENTO'),
+('GRANDE', 'COMPLEMENTO');
 
 INSERT INTO Productos (colorPrincipalId, nombre, descripcion, precio, temporada, categoria, valoracion)
 VALUES
@@ -197,7 +197,7 @@ VALUES
 ('Pijama Kumafu - M', 19, 18, 3),
 ('Pijama Kumafu - L', 28, 18, 4);
 
-INSERT INTO LineasPedido (pedidoId, productosConTallaId, cantidadProducto, precioUnitario)
+INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 15.99),
 (1, 1, 2, 15.99),
