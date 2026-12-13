@@ -64,11 +64,11 @@ CREATE TABLE Resenas (
     localId INT NOT NULL,
     asunto VARCHAR (63) NOT NULL,
     comentario TEXT NOT NULL,
-    valoracion INT (2) CHECK (valoracion >= 1 AND valoracion <= 10) ,
+    valoracion INT (2) NOT NULL CHECK (valoracion >= 1 AND valoracion <= 10) ,
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
-   FOREIGN KEY (localId) REFERENCES Locales(id)
+    FOREIGN KEY (localId) REFERENCES Locales(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
@@ -76,14 +76,14 @@ CREATE TABLE Resenas (
 CREATE TABLE Empleados (
     id INT PRIMARY KEY AUTO_INCREMENT,
     usuarioId INT UNIQUE NOT NULL,
-    localId INT,
+    localId INT NOT NULL,
     fechaIncorporacion DATE NOT NULL,
-	 salario DECIMAL(10, 2) NOT NULL CHECK (salario > 0),
+	salario DECIMAL(10, 2) NOT NULL CHECK (salario > 0),
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-   FOREIGN KEY (localId) REFERENCES Locales(id)
-        ON DELETE SET NULL
+    FOREIGN KEY (localId) REFERENCES Locales(id)
+        ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
 
@@ -93,9 +93,9 @@ CREATE TABLE Colores (
 );
 
 CREATE TABLE Tallas (
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 nombre VARCHAR(255) UNIQUE NOT NULL,
-	 categoria ENUM('PRENDA','CALZADO','COMPLEMENTO') NOT NULL
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	nombre VARCHAR(255) UNIQUE NOT NULL,
+	categoria ENUM('PRENDA','CALZADO','COMPLEMENTO') NOT NULL
 );
 	
 
@@ -105,7 +105,7 @@ CREATE TABLE Productos (
     nombre VARCHAR(255) NOT NULL,
     descripcion TEXT,
     precio DECIMAL(10, 2) NOT NULL CHECK (precio >= 0),
-	 temporada ENUM('PRIMAVERA', 'VERANO','OTOÑO','INVIERNO','POLIVALENTE') NOT NULL,
+	temporada ENUM('PRIMAVERA', 'VERANO','OTOÑO','INVIERNO','POLIVALENTE') NOT NULL,
     categoria ENUM('PRENDA','CALZADO','COMPLEMENTO') NOT NULL,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     FOREIGN KEY (colorPrincipalId) REFERENCES Colores(id)
@@ -114,18 +114,18 @@ CREATE TABLE Productos (
 );
 
 CREATE TABLE ProductosConTalla(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 productoId INT NOT NULL,
-	 tallaId INT NOT NULL,
-	 nombre VARCHAR(255) NOT NULL,
-	 stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
-	 FOREIGN KEY (productoId) REFERENCES Productos(id)
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	productoId INT NOT NULL,
+	tallaId INT NOT NULL,
+	nombre VARCHAR(255) NOT NULL,
+	stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+	FOREIGN KEY (productoId) REFERENCES Productos(id)
     	ON DELETE CASCADE
 		ON UPDATE CASCADE,
-	 FOREIGN KEY (tallaId) REFERENCES Tallas(id)
+	FOREIGN KEY (tallaId) REFERENCES Tallas(id)
     	ON DELETE RESTRICT
 		ON UPDATE CASCADE,
-	 UNIQUE (productoId, tallaId)
+	UNIQUE (productoId, tallaId)
 );
 
 CREATE TABLE ColoresSecundarios (
@@ -143,23 +143,18 @@ CREATE TABLE ColoresSecundarios (
 
 CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-	 clienteId INT NOT NULL,
+	clienteId INT,
     empleadoId INT,
-    localId INT NOT NULL,
     fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
     fechaEnvio DATE,
     fechaEntrega DATE,
-    direccionEntrega VARCHAR(255) NOT NULL,
     comentario TEXT,
     valoracion INT(2) CHECK (valoracion >= 1 AND valoracion <= 10),
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
-        ON DELETE RESTRICT
-		  ON UPDATE CASCADE,
+        ON DELETE SET NULL
+		ON UPDATE CASCADE,
     FOREIGN KEY (empleadoId) REFERENCES Empleados(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
-    FOREIGN KEY (localId) REFERENCES Locales(id)
-        ON DELETE CASCADE
+        ON DELETE SET NULL
         ON UPDATE CASCADE,
     CONSTRAINT chk_fechas_pedido CHECK (
         (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion) AND
@@ -179,7 +174,7 @@ CREATE TABLE LineasPedido (
     FOREIGN KEY (productoConTallaId) REFERENCES ProductosConTalla(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
-    UNIQUE (pedidoId, productoConTallaid)
+    UNIQUE (pedidoId, productoConTallaId)
 );
 
 CREATE TABLE Pagos (
@@ -210,7 +205,7 @@ CREATE TABLE Ofertas (
     FOREIGN KEY (productoId) REFERENCES Productos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-   CONSTRAINT chk_fechas_oferta CHECK (
+    CONSTRAINT chk_fechas_oferta CHECK (
         fechaFin IS NULL OR fechaInicio < fechaFin
     )
 );
