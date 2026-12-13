@@ -74,13 +74,13 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 
 - **Pago:** Transacción económica asociada a un pedido por una cantidad determinada. Los pedidos inferiores a 500 € solo admiten un único pago.
 - **Pedido:** Registro que confirma la compra de un cliente. Agrupa los productos con talla seleccionados y calcula de forma derivada el precio total, el estado del pedido, el importe por pagar y el estado del pago.
-- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda o calzado), con temporada, precio, stock derivado, disponibilidad, color principal, colores secundarios y tallas disponibles.
+- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda, calzado o complemento), con temporada (primavera, verano, otoño, invierno o polivalente), precio, stock, color principal, colores secundarios, ofertas aplicables y tallas disponibles.
 
 ![Ejemplo camiseta logo](imagenes/camiseta%20logo.jpeg)
 
 - **Reseña:** Opinión escrita por un cliente sobre un comercio físico de KUMAFU, compuesta por un asunto, un comentario y una valoración.
-- **Talla:** Tamaño o medida aplicable a un producto, diferenciando entre tallas de calzado y tallas de prenda.
-- **Valoración:** Puntuación numérica (del 1 al 10) que un cliente otorga a un pedido recibido o a un comercio en una reseña.
+- **Talla:** Tamaño o medida aplicable a un producto, clasificada según su categoría de producto (prenda, calzado o complemento).
+- **Valoración:** Puntuación numérica (del 1 al 10) asociada a un producto o que un cliente otorga a un pedido recibido o a un comercio en una reseña.
 
 
 ## 3. Visión general del sistema
@@ -90,45 +90,45 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### OBJ-001: Gestionar las cuentas de usuario
 - **Como:** Administrador.
 - **Quiero:** Tener la capacidad para gestionar la información de la cuenta de todos los usuarios.
-- **Para:** Conocer la informacion del cliente y posibles eliminaciones de usuario.
+- **Para:** Conocer la información de clientes y empleados, y gestionar altas, modificaciones o eliminaciones de usuario.
 
 #### OBJ-002: Gestionar su cuenta un usuario
 - **Como:** Cliente.
-- **Quiero:** Tener la capacidad para gestionar la información de su propia cuenta.
-- **Para:** Su uso en los pedidos a realizar (dirección deseada, horarios de llegada del pedido, etc.).
+- **Quiero:** Tener la capacidad para gestionar la información de mi propia cuenta.
+- **Para:** Mantener actualizados mis datos personales y mi dirección de envío para futuros pedidos.
 
 #### OBJ-003: Control de los pedidos
 - **Como:** Encargado de almacén.
-- **Quiero:** Saber de que manera se está realizando cada pedido.
-- **Para:** mantener una buena trazabilidad entre cada pedido.
+- **Quiero:** Saber de qué manera se está gestionando cada pedido y su estado de envío y pago.
+- **Para:** Mantener una buena trazabilidad de cada pedido.
 
 #### OBJ-004: Gestionar los productos
 - **Como:** Gerente de la tienda.
-- **Quiero:** Mantener actualizado el stock las prendas que se encuentran disponibles.
+- **Quiero:** Mantener actualizado el catálogo y el stock de los productos en cada una de sus tallas.
 - **Para:** Que el cliente conozca la disponibilidad del producto y el stock restante del mismo.
 
 #### OBJ-005: Gestionar las devoluciones
 - **Como:** Gerente de la tienda.
-- **Quiero:** Ofrecer un servicio seguro y eficaz de devoluciones.
-- **Para:** Que el cliente disponga de facilidades si hay algún problema con el envío o el reparto (producto defectuoso, mensajes de envío realizado fraudulentos, etc.).
+- **Quiero:** Ofrecer un servicio seguro y eficaz de devoluciones dentro del plazo establecido.
+- **Para:** Que el cliente disponga de facilidades si hay algún problema con el pedido recibido.
 
-#### OBJ-006: Valoración de pedidos
+#### OBJ-006: Valoración de pedidos y comercios
 - **Como:** Cliente.
-- **Quiero:** Tener la capacidad para valorar la calidad del envío y producto.
-- **Para:** Mostrar mi descontento o aprobación con el servicio recibido.
+- **Quiero:** Tener la capacidad para valorar la calidad de los pedidos recibidos.
+- **Para:** Mostrar mi satisfacción o descontento con el servicio recibido y ayudar a mejorar el negocio.
 
 
 ### 3.2. Usuarios del sistema
 
 - Administrador: Gestiona la configuración del sistema y tiene la totalidad de su control.
 
-- Gerente de la tienda: Supervisa el día a día, revisa que prendas son las más vendidas y controla que haya stock suficiente de las prendas.
+- **Jefe / Analista de Kumafu:** Consulta métricas de ventas, ingresos por comercio, productos y colores más populares, rendimiento de empleados y reseñas negativas para la toma de decisiones.
 
-- Encargado de almacén: Recibe la mercancía nueva y se encarga de revisar su calidad, ingresa las prendas con sus respectivos códigos de barras y talla y prepara los pedidos para su envío.
+- **Gerente de la tienda:** Supervisa el día a día del catálogo, controla las ofertas, las devoluciones y que haya stock suficiente de los productos.
 
-- Cliente: Podrá realizar pedidos, navegar por la web,proponer una ubicación donde se entregará su pedido si así lo desea y realizar devoluciones si está dentro del plazo delimitado de 30 días.
+- **Encargado de almacén:** Controla el stock y la disponibilidad de los productos por talla y prepara los pedidos para su envío.
 
-- Empresa de envío: Tendrá la información del cliente para saber dónde entregar el pedido y a nombre de quién para que no haya problemas de entrega a otras personas, equivocaciones, etc. 
+- **Cliente:** Consulta el catálogo, realiza pedidos, efectúa pagos, valora pedidos, escribe reseñas sobre comercios físicos y solicita devoluciones siempre que hayan pasado menos de 30 días.
 
 ## 4. Catálogo de requisitos
 
