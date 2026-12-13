@@ -4,7 +4,7 @@ DROP TABLE IF EXISTS Pagos;
 DROP TABLE IF EXISTS LineasPedido;
 DROP TABLE IF EXISTS Pedidos;
 DROP TABLE IF EXISTS ColoresSecundarios;
-DROP TABLE IF EXISTS ProductoConTalla;
+DROP TABLE IF EXISTS ProductosConTalla;
 DROP TABLE IF EXISTS Productos;
 DROP TABLE IF EXISTS Tallas;
 DROP TABLE IF EXISTS Colores;
@@ -95,8 +95,7 @@ CREATE TABLE Colores (
 CREATE TABLE Tallas (
 	 id INT PRIMARY KEY AUTO_INCREMENT,
 	 nombre VARCHAR(255) UNIQUE NOT NULL,
-	 esDeCalzado BOOLEAN NOT NULL,
-	 esDeComplemento BOOLEAN NOT NULL
+	 categoria ENUM('PRENDA','CALZADO','COMPLEMENTO') NOT NULL
 );
 	
 
@@ -114,12 +113,12 @@ CREATE TABLE Productos (
 		ON UPDATE CASCADE
 );
 
-CREATE TABLE ProductoConTalla(
+CREATE TABLE ProductosConTalla(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 nombre VARCHAR(255) NOT NULL,
-	 stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
 	 productoId INT NOT NULL,
 	 tallaId INT NOT NULL,
+	 nombre VARCHAR(255) NOT NULL,
+	 stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
 	 FOREIGN KEY (productoId) REFERENCES Productos(id)
     	ON DELETE CASCADE
 		ON UPDATE CASCADE,
@@ -177,7 +176,7 @@ CREATE TABLE LineasPedido (
     FOREIGN KEY (pedidoId) REFERENCES Pedidos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    FOREIGN KEY (productoConTallaId) REFERENCES ProductoConTalla(id)
+    FOREIGN KEY (productoConTallaId) REFERENCES ProductosConTalla(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     UNIQUE (pedidoId, productoConTallaid)
