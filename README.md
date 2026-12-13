@@ -753,8 +753,8 @@ Matriz de trazabilidad entre los requisitos funcionales y los requisitos de info
 | **RF-3**  |       |       |       |   X   |       |       |       |   X   |       |       |       |       |       |       |       |        |   X    |        |        |   X    |        |        |        |        |
 | **RF-4**  |       |       |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |        |        |        |   X    |   X    |        |        |        |        |
 | **RF-5**  |       |       |   X   |   X   |   X   |   X   |       |       |       |       |       |   X   |       |   X   |   X   |        |        |        |        |        |        |        |        |        |
-| **RF-6**  |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
-| **RF-7**  |       |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |       |        |        |        |        |        |        |   X    |        |        |
+| **RF-6**  |       |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-7**  |       |       |       |       |       |       |   X   |       |       |   X   |   X   |       |       |       |       |        |        |        |        |        |        |        |        |   X    |
 | **RF-8**  |       |       |       |   X   |   X   |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
 | **RF-9**  |       |       |       |   X   |   X   |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |   X    |
 | **RF-10** |       |       |       |   X   |   X   |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
@@ -762,7 +762,7 @@ Matriz de trazabilidad entre los requisitos funcionales y los requisitos de info
 | **RF-12** |   X   |       |   X   |   X   |       |       |       |       |       |       |       |   X   |       |   X   |       |        |        |        |        |        |        |        |        |        |
 | **RF-13** |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |   X   |       |       |       |        |        |        |        |        |        |        |        |        |
 | **RF-14** |   X   |   X   |       |   X   |       |       |       |       |       |       |       |   X   |   X   |       |       |        |        |        |        |        |        |        |   X    |        |
-| **RF-15** |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |   X    |        |        |        |        |        |
+| **RF-15** |       |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |   X    |        |        |        |        |        |
 | **RF-16** |       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |   X    |        |        |        |
 | **RF-17** |       |       |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |        |        |   X    |        |        |        |        |        |        |
 | **RF-18** |       |       |       |       |       |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
@@ -793,7 +793,7 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 | **RN-003** |         |         |          |   X    |             |       |          |                  |       |       |                 |        |     X      |       |        |        |                   |       RN-003       |
 | **RN-004** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-004       |
 | **RN-005** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-005       |
-| **RN-006** |         |         |          |        |      X      |       |    X     |                  |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
+| **RN-006** |         |         |          |        |      X      |       |    X     |        X         |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
 | **RN-007** |         |         |          |        |             |       |    X     |        X         |   X   |       |                 |        |            |       |        |        |                   |       RN-007       |
 | **RN-008** |         |         |          |        |             |       |          |                  |       |       |                 |        |            |   X   |   X    |        |                   |       RN-008       |
 | **RN-009** |         |         |          |        |             |       |    X     |                  |       |   X   |        X        |        |            |       |        |        |                   |       RN-009       |
@@ -802,7 +802,7 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 
 ## 7. Modelo relacional en 3FN
 
-A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_8_1.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
+A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_9.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
 
 - **Usuarios**(`!id`, `#email`, `contraseña`, `nombre`, `apellidos`, `telefono`)
 - **Clientes**(`!id`, `#@usuarioId`, `direccionEnvio`)
@@ -814,17 +814,17 @@ A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenid
 - **Colores**(`!id`, `#nombre`)
 - **Productos**(`!id`, `@colorPrincipalId`, `nombre`, `descripcion`, `precio`, `temporada`, `categoria`, `valoracion`)
 - **ColoresSecundarios**(`!id`, `#(@productoId, @colorId)`)
-- **Tallas**(`!id`, `#nombre`, `esDeCalzado`)
-- **ProductosConTalla**(`!id`, `#(@productoId, @tallaId)`, `stock`)
+- **Tallas**(`!id`, `#nombre`, `categoria`)
+- **ProductoConTalla**(`!id`, `#(@productoId, @tallaId)`, `nombre`, `stock`)
 - **Ofertas**(`!id`, `@productoId`, `porcentajeDescuento`, `fechaInicio`, `fechaFin`)
-- **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `direccionEntrega`, `valoracion`, `comentario`)
+- **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `valoracion`, `comentario`)
 - **LineasPedido**(`!id`, `#(@pedidoId, @productoConTallaId)`, `precioUnitario`, `cantidadProducto`)
-- **Pagos**(`!id`, `@pedidoId`, `importe`)
+- **Pagos**(`!id`, `@pedidoId`, `cantidad`)
 - **Devoluciones**(`!id`, `#@pedidoId`, `fechaSolicitud`, `descripcion`)
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual definitivo (`imagenes/kumafu_UML_8_1.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
+En el modelo conceptual definitivo (`imagenes/kumafu_UML_9.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
 
 Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creación de una relación para la superclase y una relación independiente para cada subclase** (**Usuarios**, **Clientes** y **Empleados**), por los siguientes motivos:
 
@@ -832,37 +832,37 @@ Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creaci
 2. **Centraliza credenciales y garantiza la unicidad global de `#email`:** Frente a la estrategia de crear únicamente tablas para las subclases (eliminando **Usuarios**), conservar la tabla **Usuarios** centraliza los datos comunes de acceso y contacto (`#email`, `contraseña`, `nombre`, `apellidos`, `telefono`) y asegura de forma declarativa mediante `UNIQUE (email)` que no puedan existir un cliente y un empleado con el mismo correo electrónico.
 3. **Mantiene la integridad referencial de las asociaciones específicas:** Al existir las tablas **Clientes** y **Empleados** con clave ajena única (`#@usuarioId`), las relaciones específicas **solicita** (`Clientes` — `Pedidos`), **escribe** (`Clientes` — `Resenas`), **gestiona** (`Empleados` — `Pedidos`) y **trabaja** (`Empleados` — `Locales`) se implementan directamente con claves ajenas tipadas. La disyunción (`disjunta`) se garantiza mediante disparadores (*triggers*) en SQL que impiden registrar un mismo `usuarioId` simultáneamente en **Clientes** y **Empleados**.
 
-*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_8_1.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
+*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_9.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
 
 ## 8. Matriz de trazabilidad entre el modelo conceptual y SQL (opcional)
 
 La matriz relaciona las restricciones del modelo conceptual (`RN-001` a `RN-009` y restricciones de dominio) con los elementos del modelo tecnológico en SQL (tablas, restricciones declarativas y disparadores):
 
-| Elemento SQL / Restricción       | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
-| :------------------------------- | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| **Tabla `Clientes`**             |   X    |        |        |        |        |        |        |        |        |
-| **Tabla `Empleados`**            |        |   X    |        |        |        |        |        |        |        |
-| **Tabla `Locales`**              |        |        |        |        |        |        |        |   X    |        |
-| **Tabla `Resenas`**              |        |        |        |        |        |        |        |   X    |        |
-| **Tabla `Productos`**            |        |        |        |        |        |   X    |   X    |        |   X    |
-| **Tabla `ColoresSecundarios`**   |        |        |        |        |        |        |        |        |   X    |
-| **Tabla `Tallas` / `ProdTalla`** |        |        |        |        |        |        |   X    |        |        |
-| **Tabla `Ofertas`**              |        |        |        |        |        |   X    |        |        |        |
-| **Tabla `Pedidos`**              |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
-| **Tabla `LineasPedido`**         |   X    |        |        |   X    |   X    |   X    |        |        |        |
-| **Tabla `Pagos`**                |   X    |        |        |   X    |   X    |        |        |        |        |
-| **Tabla `Devoluciones`**         |        |        |   X    |        |        |        |        |        |        |
-| **CHECK `chk_fechas_pedido`**    |        |        |   X    |        |   X    |        |        |        |        |
-| **CHECK `chk_fechas_oferta`**    |        |        |        |        |        |   X    |        |        |        |
-| **`t_limiteDeudaCliente`**       |   X    |        |        |        |        |        |        |        |        |
-| **`t_limitePedidosEmpleado`**    |        |   X    |        |        |        |        |        |        |        |
-| **`t_plazoDevolucion`**          |        |        |   X    |        |        |        |        |        |        |
-| **`t_limitePagosMultiples`**     |        |        |        |   X    |        |        |        |        |        |
-| **`t_pagoInicialEnvio`**         |        |        |        |        |   X    |        |        |        |        |
-| **`t_precioUnitarioOferta`**     |        |        |        |        |        |   X    |        |        |        |
-| **`t_tallaCategoriaProducto`**   |        |        |        |        |        |        |   X    |        |        |
-| **`t_resenaSoloComercio`**       |        |        |        |        |        |        |        |   X    |        |
-| **`t_colorSecundarioDistinto`**  |        |        |        |        |        |        |        |        |   X    |
+| Elemento SQL / Restricción             | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
+| :------------------------------------- | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| **Tabla `Clientes`**                   |   X    |        |        |        |        |        |        |        |        |
+| **Tabla `Empleados`**                  |        |   X    |        |        |        |        |        |        |        |
+| **Tabla `Locales`**                    |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Resenas`**                    |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Productos`**                  |        |        |        |        |        |   X    |   X    |        |   X    |
+| **Tabla `ColoresSecundarios`**         |        |        |        |        |        |        |        |        |   X    |
+| **Tabla `Tallas` / `ProductoConTalla`** |        |        |        |        |        |   X    |   X    |        |        |
+| **Tabla `Ofertas`**                    |        |        |        |        |        |   X    |        |        |        |
+| **Tabla `Pedidos`**                    |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
+| **Tabla `LineasPedido`**               |   X    |        |        |   X    |   X    |   X    |        |        |        |
+| **Tabla `Pagos`**                      |   X    |        |        |   X    |   X    |        |        |        |        |
+| **Tabla `Devoluciones`**               |        |        |   X    |        |        |        |        |        |        |
+| **CHECK `chk_fechas_pedido`**          |        |        |   X    |        |   X    |        |        |        |        |
+| **CHECK `chk_fechas_oferta`**          |        |        |        |        |        |   X    |        |        |        |
+| **`t_limiteDeudaCliente`**             |   X    |        |        |        |        |        |        |        |        |
+| **`t_limitePedidosEmpleadoInsert/Update`** |    |   X    |        |        |        |        |        |        |        |
+| **`t_plazoDevolucion`**                |        |        |   X    |        |        |        |        |        |        |
+| **`t_limitePagosMultiples`**           |        |        |        |   X    |        |        |        |        |        |
+| **`t_pagoInicialEnvio`**               |        |        |        |        |   X    |        |        |        |        |
+| **`t_precioUnitarioOferta`**           |        |        |        |        |        |   X    |        |        |        |
+| **`t_tallaCategoriaProducto`**         |        |        |        |        |        |        |   X    |        |        |
+| **`t_resenaSoloComercio`**             |        |        |        |        |        |        |        |   X    |        |
+| **`t_colorSecundarioDistinto`**        |        |        |        |        |        |        |        |        |   X    |
 
 Se consideran todos los tipos de restricciones declarativas, es decir, las definidas en las instrucciones `CREATE TABLE`.
 
@@ -872,5 +872,5 @@ Se consideran todos los tipos de restricciones declarativas, es decir, las defin
 
 - **Material docente de IISSI-1** (Universidad de Sevilla, Departamento de Lenguajes y Sistemas Informáticos): *Tema 4: Requisitos para sistemas de información*, *Modelado conceptual UML* y *Transformación al modelo relacional en 3FN*.
 - **Documentación oficial de MariaDB**: [MariaDB Knowledge Base — SQL Statements, Stored Routines & Triggers](https://mariadb.com/kb/en/documentation/).
-- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_8_1.svg`).
+- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_9.svg`).
 - **Normativa del proyecto**: [NORMA.md](NORMA.md).
