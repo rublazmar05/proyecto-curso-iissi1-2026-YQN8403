@@ -101,8 +101,8 @@ RETURNS VARCHAR(20)
 	BEGIN
 	DECLARE numStock INT;
 	SELECT COALESCE(stock, 0) INTO numStock
-	FROM Productos
-	WHERE id = prodId;
+	FROM ProductosConTalla
+	WHERE productoId = prodId
 
 	IF (numStock > 0) THEN
 		RETURN 'DISPONIBLE';
