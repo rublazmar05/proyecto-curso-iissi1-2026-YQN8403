@@ -173,7 +173,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.7. Inserción de productos en diferentes colores
 
 - **Como:** administrador.
-- **Quiero:** poder insertar un producto ya existente, pero indicando otro color primario (sustituyendo al color secundario si es preciso), teniendo las mismas características que su otro color, exceptuando el stock que debe estar a cero en todas sus tallas, el precio bajado un 10% si pasa a ser blanco o negro y antes no lo era, o un aumento de precio del 10% si pasa a ser de otro color primario que no sea blanco o negro y antes era su color primario alguno de esos colores y que al final del nombre del producto nuevo las 3 primeras letras del nuevo color primario.
+- **Quiero:** poder insertar un producto ya existente, pero indicando otro color primario (sustituyendo al color secundario si es preciso), teniendo las mismas características que su otro color, exceptuando el stock que debe estar a cero en todas sus tallas, y que al final del nombre del producto nuevo las 3 primeras letras del nuevo color primario.
 - **Para:** agilizar la inserción de productos que solo difieren en color.
 
 #### R.F.8. Encontrar producto más popular
