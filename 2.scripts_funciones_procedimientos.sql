@@ -124,7 +124,7 @@ BEGIN
 	SELECT * INTO producto
 		FROM productos
 		WHERE id = prodId;
-	INSERT INTO productos (colorPrimarioId, nombre, descripcion, precio, temporada, categoria, valoracion)
+	INSERT INTO productos (colorPrincipalId, nombre, descripcion, precio, temporada, categoria, valoracion)
 	VALUES
 	(colId,CONCAT(producto.nombre, ' ', (SELECT SUBSTRING(nombre, 1, 3) 
 		FROM colores
@@ -161,12 +161,12 @@ DELIMITER ;
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_borrado_pedidos_no_iniciados(fecha DATE)
 BEGIN
-	FOR ped IN (SELECT id
+	FOR ped IN (SELECT *
 		FROM pedidos
 		WHERE f_importePorPagar(id) = f_precioTotal(id) AND
 		fechaRealizacion < fecha) DO
 			DELETE FROM pedidos
-			WHERE id = ped;
+			WHERE id = ped.id;
 	END FOR;
 END;
 //
@@ -197,7 +197,7 @@ BEGIN
 			SET MESSAGE_TEXT = 'El cliente seleccionado no tiene deudas';
 	END if;
 	FOR ped IN (SELECT * FROM pedidos
-		WHERE pedidos.clienteId = cliId)
+		WHERE pedidos.clienteId = cliId AND f_estadoPago(pedidos.id) = 'PENDIENTE')
 		DO
 			INSERT INTO pagos (pedidoId, importe)
 			VALUES (ped.id, f_importePorPagar(ped.id));
@@ -215,12 +215,12 @@ BEGIN
 		SIGNAL SQLSTATE '45004'
 		SET MESSAGE_TEXT = 'Descuento de temporada excesivamente alto';
 	END if;
-	FOR prod IN (SELECT id
+	FOR prod IN (SELECT *
 		FROM productos
 		WHERE temporada = temp) DO
 			INSERT INTO Ofertas(productoId, porcentajeDescuento, fechaInicio, fechaFin)
 			VALUES
-			(prodId, descuento, CURRENT_DATE, ffin);
+			(prod.id, descuento, CURRENT_DATE, ffin);
 	END FOR;
 END;
 //
@@ -236,7 +236,8 @@ BEGIN
 	WHERE empleadoId = empId AND 
 	TIMESTAMPDIFF(DAY, pedidos.fechaEnvio, CURRENT_DATE) <= 30) > 5000) then
 		UPDATE empleados
-		SET salario = salario * (100 + subida) / 100;
+		SET salario = salario * (100 + subida) / 100
+		WHERE id = empId;
 	ELSE 
 		SIGNAL SQLSTATE '45004'
 			SET MESSAGE_TEXT = 'El empleado no cumple los requisitos para una subida de sueldo';
