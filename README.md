@@ -11,31 +11,31 @@
 
 ## 1. Introducción al problema
 
-Este proyecto tiene como objetivo diseñar y desarrollar el sistema de información de KUMAFU, una tienda en línea especializada en la venta de ropa, como sudaderas, camisetas y pantalones. El negocio busca digitalizar y automatizar su proceso de venta y mejorar la interacción con los proveedores, encargados de abastecer el inventario, y con los clientes, que utilizarán una interfaz web.
+Este proyecto tiene como objetivo diseñar y desarrollar el sistema de información de KUMAFU, una tienda en línea y con comercios físicos especializada en la venta de ropa, calzado y complementos (como sudaderas, camisetas, pantalones, zapatillas y accesorios). El negocio busca digitalizar y automatizar su proceso de venta, la gestión de su catálogo, locales y empleados, y mejorar la experiencia de compra de los clientes a través de una interfaz web.
 
 La tienda contará con:
 
-1. Proveedores internos y externos que suministrarán los productos.
-2. Una interfaz para realizar pedidos.
-3. Opciones para solicitar devoluciones y enviar valoraciones.
+1. Gestión de usuarios (clientes y empleados) y de la red de locales físicos (comercios y almacenes) distribuidos por ciudades y comunidades autónomas.
+2. Un catálogo de productos organizados por categoría, temporada, colores y tallas con control de stock y ofertas temporales.
+3. Gestión integral de pedidos, pagos, devoluciones y valoraciones/reseñas.
 
 ### Situación actual y problemas detectados
 
 El principal problema de la gestión actual de la tienda son los cuellos de botella operativos, que dificultan su crecimiento y escalabilidad.
 
-1. **Falta de trazabilidad de las ventas:** No hay un proceso claro para hacer seguimiento de las compras. Los clientes tampoco disponen de un carrito persistente que conserve su estado (activo, abandonado o convertido en pedido).
-2. **Gestión manual de pagos y estados:** El procesamiento de los pagos y el seguimiento de los pedidos (desde el pago pendiente hasta la entrega o devolución) carecen de automatización y de trazabilidad financiera.
-3. **Gestión ineficiente de las devoluciones:** El proceso no está definido con suficiente claridad, lo que puede generar conflictos con los plazos y disputas sobre los reembolsos.
-4. **Falta de valoraciones:** La tienda no dispone de un sistema integrado para conocer la satisfacción de los clientes con los productos adquiridos.
+1. **Falta de trazabilidad de las ventas:** No hay un proceso claro para hacer seguimiento de los pedidos desde su realización hasta su envío, entrega o cancelación, ni control sobre qué empleado gestiona cada pedido.
+2. **Gestión manual de pagos y deudas:** El registro de pagos, el cálculo del importe pendiente y el control de la deuda acumulada por cliente carecen de automatización y de trazabilidad financiera.
+3. **Gestión ineficiente de las devoluciones:** El proceso no está definido con suficiente claridad, lo que puede generar conflictos con los plazos de solicitud y los reembolsos.
+4. **Falta de valoraciones y control de stock:** La tienda no dispone de un sistema integrado para conocer la satisfacción de los clientes con los pedidos y comercios físicos, ni para controlar con precisión la disponibilidad de cada producto por talla.
 
 ### Expectativas y solución propuesta
 
-Para resolver estas carencias, se desarrollará un sistema integral que cubra el ciclo de vida de la compra. La solución incluirá:
+Para resolver estas carencias, se desarrollará un sistema integral que cubra el ciclo de vida completo de la compra y la gestión interna. La solución incluirá:
 
-- **Gestión de usuarios y catálogo:** Los usuarios registrados podrán consultar un catálogo de productos con tallas (de XS a XL y talla única) y colores disponibles. El sistema controlará el stock de cada producto.
-- **Proceso de compra:** El sistema ofrecerá un carrito temporal que podrá convertirse en un pedido. También registrará los pagos y permitirá utilizar distintos métodos, como Visa, Mastercard, PayPal, Apple Pay y Google Pay.
-- **Gestión de devoluciones:** Habrá un módulo para solicitar devoluciones y gestionar reembolsos. Las solicitudes podrán realizarse durante los 30 días posteriores a la compra.
-- **Valoraciones y ofertas:** Los usuarios podrán valorar los productos del 1 al 5 y dejar un comentario. Además, el sistema ofrecerá promociones temporales con descuentos aplicados al precio de los productos.
+- **Gestión de usuarios, locales y catálogo:** Los usuarios registrados podrán consultar un catálogo de productos (prendas, calzado y complementos) clasificados por temporada, color principal, colores secundarios y tallas acordes a su categoría. El sistema controlará el stock y la disponibilidad de cada producto por talla, así como los locales y los empleados asignados.
+- **Proceso de compra y pagos:** Los clientes podrán realizar pedidos compuestos por líneas de pedido con cálculo automático del precio total, importe pendiente y estado del pedido y del pago, aplicando las reglas de negocio sobre deuda máxima, fraccionamiento de pagos y pago inicial mínimo antes del envío.
+- **Gestión de devoluciones:** Habrá un módulo para solicitar devoluciones de pedidos siempre que hayan pasado menos de 30 días desde la compra.
+- **Valoraciones, reseñas y ofertas:** Los clientes podrán valorar los pedidos recibidos y escribir reseñas sobre los comercios físicos con puntuaciones del 1 al 10. Además, el sistema permitirá gestionar ofertas temporales con porcentajes de descuento aplicados al precio de los productos.
 
 ## 2. Glosario de términos
 
@@ -74,13 +74,13 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 
 - **Pago:** Transacción económica asociada a un pedido por una cantidad determinada. Los pedidos inferiores a 500 € solo admiten un único pago.
 - **Pedido:** Registro que confirma la compra de un cliente. Agrupa los productos con talla seleccionados y calcula de forma derivada el precio total, el estado del pedido, el importe por pagar y el estado del pago.
-- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda o calzado), con temporada, precio, stock derivado, disponibilidad, color principal, colores secundarios y tallas disponibles.
+- **Producto:** Artículo comercializado por KUMAFU (de categoría prenda, calzado o complemento), con temporada (primavera, verano, otoño, invierno o polivalente), precio, stock, color principal, colores secundarios, ofertas aplicables y tallas disponibles.
 
 ![Ejemplo camiseta logo](imagenes/camiseta%20logo.jpeg)
 
 - **Reseña:** Opinión escrita por un cliente sobre un comercio físico de KUMAFU, compuesta por un asunto, un comentario y una valoración.
-- **Talla:** Tamaño o medida aplicable a un producto, diferenciando entre tallas de calzado y tallas de prenda.
-- **Valoración:** Puntuación numérica (del 1 al 10) que un cliente otorga a un pedido recibido o a un comercio en una reseña.
+- **Talla:** Tamaño o medida aplicable a un producto, clasificada según su categoría de producto (prenda, calzado o complemento).
+- **Valoración:** Puntuación numérica (del 1 al 10) asociada a un producto o que un cliente otorga a un pedido recibido o a un comercio en una reseña.
 
 
 ## 3. Visión general del sistema
@@ -90,45 +90,45 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### OBJ-001: Gestionar las cuentas de usuario
 - **Como:** Administrador.
 - **Quiero:** Tener la capacidad para gestionar la información de la cuenta de todos los usuarios.
-- **Para:** Conocer la informacion del cliente y posibles eliminaciones de usuario.
+- **Para:** Conocer la información de clientes y empleados, y gestionar altas, modificaciones o eliminaciones de usuario.
 
 #### OBJ-002: Gestionar su cuenta un usuario
 - **Como:** Cliente.
-- **Quiero:** Tener la capacidad para gestionar la información de su propia cuenta.
-- **Para:** Su uso en los pedidos a realizar (dirección deseada, horarios de llegada del pedido, etc.).
+- **Quiero:** Tener la capacidad para gestionar la información de mi propia cuenta.
+- **Para:** Mantener actualizados mis datos personales y mi dirección de envío para futuros pedidos.
 
 #### OBJ-003: Control de los pedidos
 - **Como:** Encargado de almacén.
-- **Quiero:** Saber de que manera se está realizando cada pedido.
-- **Para:** mantener una buena trazabilidad entre cada pedido.
+- **Quiero:** Saber de qué manera se está gestionando cada pedido y su estado de envío y pago.
+- **Para:** Mantener una buena trazabilidad de cada pedido.
 
 #### OBJ-004: Gestionar los productos
 - **Como:** Gerente de la tienda.
-- **Quiero:** Mantener actualizado el stock las prendas que se encuentran disponibles.
+- **Quiero:** Mantener actualizado el catálogo y el stock de los productos en cada una de sus tallas.
 - **Para:** Que el cliente conozca la disponibilidad del producto y el stock restante del mismo.
 
 #### OBJ-005: Gestionar las devoluciones
 - **Como:** Gerente de la tienda.
-- **Quiero:** Ofrecer un servicio seguro y eficaz de devoluciones.
-- **Para:** Que el cliente disponga de facilidades si hay algún problema con el envío o el reparto (producto defectuoso, mensajes de envío realizado fraudulentos, etc.).
+- **Quiero:** Ofrecer un servicio seguro y eficaz de devoluciones dentro del plazo establecido.
+- **Para:** Que el cliente disponga de facilidades si hay algún problema con el pedido recibido.
 
-#### OBJ-006: Valoración de pedidos
+#### OBJ-006: Valoración de pedidos y comercios
 - **Como:** Cliente.
-- **Quiero:** Tener la capacidad para valorar la calidad del envío y producto.
-- **Para:** Mostrar mi descontento o aprobación con el servicio recibido.
+- **Quiero:** Tener la capacidad para valorar la calidad de los pedidos recibidos.
+- **Para:** Mostrar mi satisfacción o descontento con el servicio recibido y ayudar a mejorar el negocio.
 
 
 ### 3.2. Usuarios del sistema
 
 - Administrador: Gestiona la configuración del sistema y tiene la totalidad de su control.
 
-- Gerente de la tienda: Supervisa el día a día, revisa que prendas son las más vendidas y controla que haya stock suficiente de las prendas.
+- **Jefe / Analista de Kumafu:** Consulta métricas de ventas, ingresos por comercio, productos y colores más populares, rendimiento de empleados y reseñas negativas para la toma de decisiones.
 
-- Encargado de almacén: Recibe la mercancía nueva y se encarga de revisar su calidad, ingresa las prendas con sus respectivos códigos de barras y talla y prepara los pedidos para su envío.
+- **Gerente de la tienda:** Supervisa el día a día del catálogo, controla las ofertas, las devoluciones y que haya stock suficiente de los productos.
 
-- Cliente: Podrá realizar pedidos, navegar por la web,proponer una ubicación donde se entregará su pedido si así lo desea y realizar devoluciones si está dentro del plazo delimitado de 30 días.
+- **Encargado de almacén:** Controla el stock y la disponibilidad de los productos por talla y prepara los pedidos para su envío.
 
-- Empresa de envío: Tendrá la información del cliente para saber dónde entregar el pedido y a nombre de quién para que no haya problemas de entrega a otras personas, equivocaciones, etc. 
+- **Cliente:** Consulta el catálogo, realiza pedidos, efectúa pagos, valora pedidos, escribe reseñas sobre comercios físicos y solicita devoluciones siempre que hayan pasado menos de 30 días.
 
 ## 4. Catálogo de requisitos
 
@@ -302,57 +302,55 @@ quiero disponer de la siguiente información sobre los empleados:
 - El salario
 - La valoración media
 - Los pedidos que gestiona el empleado
-- El local en el que trabaja, si tiene uno asignado
+- El local en el que trabaja
 
 **Pruebas de aceptación**
 
-- Se registra un empleado nuevo, se pide un listado de empleados y aparece el empleado nuevo con su fecha de incorporación, salario y valoración media.
+- Se registra un empleado nuevo, se pide un listado de empleados y aparece el empleado nuevo con su fecha de incorporación, salario, local asignado y valoración media.
 - Se modifican los datos de un empleado, se pide un listado de empleados y aparece el empleado con los datos modificados.
 - Se elimina un empleado, se pide un listado de empleados y aparece como eliminado.
-- No se permiten registros de empleados nuevos ni modificaciones que dejen sin valor la fecha de incorporación, el salario o sus datos de usuario.
+- No se permiten registros de empleados nuevos ni modificaciones que dejen sin valor la fecha de incorporación, el salario, el local en el que trabaja o sus datos de usuario.
 - Se intenta registrar un usuario como empleado cuando ya está registrado como cliente y se recibe un mensaje de error.
 
 ##### R.I.04. Información sobre pedidos
 
 Como encargado de almacén,
 quiero disponer de la siguiente información sobre los pedidos:
-- El cliente que realiza el pedido
+- El cliente que realiza el pedido, si consta
 - El empleado que gestiona el pedido, si tiene uno asignado
-- El local que gestiona el pedido
 - La fecha en la que se realizó el pedido
 - La fecha de envío, si se ha producido
 - La fecha de entrega, si se ha producido
-- La dirección de entrega del pedido
 - La valoración y el comentario del cliente, si se han registrado
 - El precio total del pedido
 - El estado del pedido (procesando pedido, en camino, entregado o cancelado)
 - El importe pendiente por pagar y el estado del pago (pendiente o completo)
-- Los productos incluidos en el pedido a través de sus líneas de pedido
+- Los productos con talla incluidos en el pedido a través de sus líneas de pedido
 - Los pagos realizados sobre el pedido
 - La devolución asociada, si se ha solicitado
 
 **Pruebas de aceptación**
 
-- Se registra un pedido nuevo asociado a un cliente y a un local, se pide un listado de pedidos y aparece el pedido nuevo.
-- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, dirección de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
+- Se registra un pedido nuevo asociado a un cliente, se pide un listado de pedidos y aparece el pedido nuevo.
+- Se modifican los datos de un pedido (como su fecha de envío, fecha de entrega, valoración, comentario o empleado asignado), se pide un listado de pedidos y aparece con los datos modificados.
 - Se elimina un pedido, se pide un listado de pedidos y aparece como eliminado.
-- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor el cliente, el local, la dirección de entrega o la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario y el empleado asignado.
+- No se permiten registros de pedidos nuevos ni modificaciones que dejen sin valor la fecha de realización; en cambio, se permite dejar vacías la fecha de envío, la fecha de entrega, la valoración, el comentario, el empleado asignado y el cliente si este deja de constar.
 
 ##### R.I.05. Información sobre líneas de pedido
 
 Como encargado de almacén,
 quiero disponer de la siguiente información sobre las líneas de pedido:
 - El pedido al que pertenece la línea
-- El producto incluido en la línea
-- La cantidad solicitada del producto
+- El producto con talla incluido en la línea
+- La cantidad solicitada del producto con talla
 - El precio unitario aplicado al producto en el pedido
 
 **Pruebas de aceptación**
 
-- Se registra una línea de pedido nueva asociando un pedido y un producto, se consulta el detalle del pedido y aparece la línea nueva.
+- Se registra una línea de pedido nueva asociando un pedido y un producto con talla, se consulta el detalle del pedido y aparece la línea nueva.
 - Se modifica la cantidad de una línea de pedido, se consulta el detalle del pedido y aparece con la cantidad modificada.
 - Se elimina una línea de pedido, se consulta el detalle del pedido y deja de aparecer.
-- No se permiten registros ni modificaciones de líneas de pedido que dejen sin valor el pedido, el producto, la cantidad o el precio unitario.
+- No se permiten registros ni modificaciones de líneas de pedido que dejen sin valor el pedido, el producto con talla, la cantidad o el precio unitario.
 
 ##### R.I.06. Información sobre pagos
 
@@ -376,16 +374,20 @@ quiero disponer de la siguiente información sobre los productos:
 - La descripción, si se proporciona
 - La valoración, si dispone de ella
 - El precio del producto
-- La temporada (primavera, verano, otoño o invierno)
-- La categoría del producto (prenda o calzado)
-- El stock total disponible y la disponibilidad del producto
+- La temporada (primavera, verano, otoño, invierno o polivalente)
+- La categoría del producto (prenda, calzado o complemento)
+- El stock total disponible del producto
 - El color principal y los colores secundarios del producto
-- Las tallas que posee el producto (y para cada combinación de producto con talla, su identificación y los pedidos en los que se solicita)
+- Las tallas que posee el producto, y para cada combinación de producto con talla:
+  - Su nombre
+  - Su stock disponible
+  - Su disponibilidad
+  - Los pedidos en los que se solicita a través de sus líneas de pedido
 - Las ofertas aplicadas al producto
 
 **Pruebas de aceptación**
 
-- Se registra un producto nuevo indicando su nombre, precio, temporada, categoría y color principal, se pide un listado de productos y aparece el producto nuevo con su disponibilidad.
+- Se registra un producto nuevo indicando su nombre, precio, temporada, categoría y color principal, se pide un listado de productos y aparece el producto nuevo con su stock total.
 - Se modifican los datos de un producto, se pide un listado de productos y aparece el producto con los datos modificados.
 - Se elimina un producto, se pide un listado de productos y aparece como eliminado.
 - No se permiten registros de productos nuevos ni modificaciones que dejen sin valor el nombre, el precio, la temporada, la categoría o el color principal; sí se permite dejar vacías la descripción y la valoración.
@@ -441,15 +443,15 @@ quiero disponer de la siguiente información sobre los colores:
 Como gerente de la tienda,
 quiero disponer de la siguiente información sobre las tallas:
 - El nombre de la talla
-- Si corresponde a una talla de calzado o no
+- La categoría de producto a la que corresponde la talla (prenda, calzado o complemento)
 - Los productos que poseen dicha talla
 
 **Pruebas de aceptación**
 
-- Se registra una talla nueva indicando su nombre y si es de calzado, se pide un listado de tallas y aparece la talla nueva.
+- Se registra una talla nueva indicando su nombre y su categoría de producto, se pide un listado de tallas y aparece la talla nueva.
 - Se modifican los datos de una talla, se pide un listado de tallas y aparece con los datos modificados.
 - Se elimina una talla sin productos asociados, se pide un listado de tallas y aparece como eliminada.
-- Se intenta registrar una talla con un nombre ya registrado o dejando sin valor el nombre o si es de calzado y se recibe un mensaje de error.
+- Se intenta registrar una talla con un nombre ya registrado o dejando sin valor el nombre o la categoría de producto y se recibe un mensaje de error.
 
 ##### R.I.12. Información sobre locales
 
@@ -459,7 +461,6 @@ quiero disponer de la siguiente información sobre los locales:
 - La ciudad a la que pertenece el local, si se indica
 - El tipo de local (almacén o comercio)
 - Los empleados que trabajan en el local
-- Los pedidos que gestiona el local
 - Las reseñas realizadas sobre el local
 
 **Pruebas de aceptación**
@@ -476,7 +477,7 @@ quiero disponer de la siguiente información sobre las reseñas:
 - El cliente que escribe la reseña, si consta
 - El local al que aplica la reseña
 - El asunto de la reseña
-- El comentario de la reseña, si se proporciona
+- El comentario de la reseña
 - La valoración otorgada
 
 **Pruebas de aceptación**
@@ -484,7 +485,7 @@ quiero disponer de la siguiente información sobre las reseñas:
 - Se registra una reseña nueva sobre un comercio, se pide un listado de reseñas y aparece la reseña nueva.
 - Se modifican los datos de una reseña, se pide un listado de reseñas y aparece con los datos modificados.
 - Se elimina una reseña, se pide un listado de reseñas y aparece como eliminada.
-- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local o el asunto, ni con una valoración fuera del rango permitido.
+- No se permiten registros de reseñas nuevas ni modificaciones que dejen sin valor el local, el asunto, el comentario o la valoración, ni con una valoración fuera del rango permitido.
 
 ##### R.I.14. Información sobre ciudades
 
@@ -521,17 +522,17 @@ quiero disponer de la siguiente información sobre las comunidades autónomas:
 ##### R.N.001. Evitar compras de alta deuda con clientes
 
 Como jefe de Kumafu,
-quiero que la deuda de los clientes nunca sea superior a 4000 euros, para evitar perdidas financieras elevadas en caso de que un cliente tarde en pagar sus deudas.
+quiero que un cliente con una deuda mayor o igual a 4000 euros no pueda solicitar más pedidos, para evitar pérdidas financieras elevadas en caso de que un cliente tarde en pagar sus deudas.
 
 ##### R.N.002. Limitación de gestiones de pedido
 
 Como jefe de recursos humanos,
-quiero que los empleados no puedan gestionar más de 5 pedidos en curso, para evitar sobrecarga de trabajo y garantizar la gestión de cada pedido de la forma más centrada posible.
+quiero que los empleados no puedan gestionar más de 5 pedidos con estado `EN_CAMINO`, para evitar sobrecarga de trabajo y garantizar la gestión de cada pedido de la forma más centrada posible.
 
 ##### R.N.003. Tiempo de devolución
 
 Como director de marketing,
-quiero que solo se pueda devolver un producto si han pasado menos de 30 días, para no dar un márgen de prueba de los productos Kumafu demasiado alto.
+quiero que solo se pueda devolver un pedido si han pasado menos de 30 días, para no dar un margen de prueba de los productos Kumafu demasiado alto.
 
 ##### R.N.004. Limitaciones de pagos múltiples
 
@@ -541,17 +542,17 @@ quiero prohibir que los pedidos de importe total inferior a 500 euros se hagan c
 ##### R.N.005. Pago inicial en pedidos
 
 Como jefe de Kumafu,
-quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40% del valor de este, para afianzar la compra con el cliente.
+quiero que no se pueda asignar una fecha de envío a un pedido hasta que se haya pagado al menos un 40% del valor de este, para afianzar la compra con el cliente.
 
 ##### R.N.006. Cálculo del precio unitario con descuento
 
 Como gerente de la tienda,
 quiero que el precio unitario de cada línea de pedido se calcule multiplicando el precio del producto por el porcentaje de descuento de su oferta activa, para aplicar automáticamente las promociones vigentes.
 
-##### R.N.007. Correspondencia entre categoría de producto y tipo de talla
+##### R.N.007. Correspondencia entre categoría de producto y categoría de talla
 
 Como gerente de la tienda,
-quiero que los productos que no son de categoría calzado no puedan poseer tallas de calzado y viceversa, para evitar incoherencias en el tallaje del catálogo.
+quiero que los productos solo se puedan asociar con tallas cuyas categorías sean idénticas, para evitar incoherencias en el tallaje del catálogo.
 
 ##### R.N.008. Prohibición de reseñas en almacenes
 
@@ -576,7 +577,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 #### R.N.F.02. Protección de credenciales y datos de acceso
 
 - **Como:** Administrador.
-- **Quiero:** Que las contraseñas de los usuarios (`password`) se almacenen de forma cifrada y que nunca se expongan en texto plano en las consultas del sistema.
+- **Quiero:** Que las contraseñas de los usuarios (`contraseña`) se almacenen de forma cifrada y que nunca se expongan en texto plano en las consultas del sistema.
 - **Para:** Garantizar la privacidad y la seguridad de las cuentas de los clientes y empleados.
 
 #### R.N.F.03. Integridad transaccional en pedidos y pagos
@@ -607,7 +608,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 
 ### 5.2. Escenarios de prueba
 
-A continuación se presentan tres escenarios de prueba que validan el comportamiento del modelo conceptual mediante descripciones textuales.
+A continuación se presentan los escenarios de prueba correspondientes a cada regla de negocio (`RN-001` a `RN-009`), validando el comportamiento del modelo conceptual mediante descripciones textuales.
 
 ---
 
@@ -615,34 +616,34 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos positivos**
 
-- Un cliente sin deudas con la empresa introduce en la linea de pedido 100 chaquetas a 40 euros cada una.
-- Un cliente con una deuda calculada de 2000 euros hacia la empresa introduce una linea de pedido con un valor total de 1999'99 euros.
+- Un cliente sin deudas con la empresa solicita un nuevo pedido.
+- Un cliente con una deuda calculada de 3999,99 euros hacia la empresa solicita un nuevo pedido.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un cliente con una deuda de 4980 euros intenta introducir una linea de pedido de 1 pantalón a 30 euros.
+- Salta una excepción esperada cuando un cliente con una deuda de 4000 euros (o superior, por ejemplo 4980 euros) intenta solicitar un nuevo pedido.
 
 #### Escenarios de prueba de la RN-002
 
 **Casos positivos**
 
-- Un empleado de la empresa está a cargo de 3 pedidos y llega una petición para realizar otro pedido más.
-- Un empleado de la empresa no tiene ningún pedido asociado y le llegan 4 peticiones al mismo tiempo para encargarse de 4 pedidos.
+- Un empleado de la empresa está a cargo de 3 pedidos con estado `EN_CAMINO` y se le asigna otro pedido más en camino.
+- Un empleado de la empresa no tiene ningún pedido en camino asociado y se le asignan 4 pedidos con estado `EN_CAMINO`.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un empleado está a cargo de 5 pedidos en camino y llega una petición para encargarse de 1 pedido más.
+- Salta una excepción esperada cuando un empleado está a cargo de 5 pedidos con estado `EN_CAMINO` y llega una petición para encargarse de 1 pedido más en camino.
 
 #### Escenarios de prueba de la RN-003
 
 **Casos positivos**
 
-- Un cliente trata de hacer una devolución a la semana de comprar el producto.
-- Un cliente trata de hacer una devolución a los 29 días de comprar el producto a las 23:59:50 de la noche.
+- Un cliente solicita la devolución de un pedido a la semana de realizarlo.
+- Un cliente solicita la devolución de un pedido a los 29 días de realizarlo.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un cliente trata de hacer una devolución dos meses después de comprar el producto.
+- Salta una excepción esperada cuando un cliente intenta solicitar la devolución de un pedido dos meses después de realizarlo.
 
 #### Escenarios de prueba de la RN-004
 
@@ -681,13 +682,14 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos positivos**
 
-- Se asocia un producto de categoría `CALZADO` con una talla marcada con `esDeCalzado = true` (por ejemplo, talla `42`).
-- Se asocia un producto de categoría `PRENDA` con una talla marcada con `esDeCalzado = false` (por ejemplo, talla `M`).
+- Se asocia un producto de categoría `CALZADO` con una talla de categoría `CALZADO` (por ejemplo, talla `42`).
+- Se asocia un producto de categoría `PRENDA` con una talla de categoría `PRENDA` (por ejemplo, talla `M`).
+- Se asocia un producto de categoría `COMPLEMENTO` con una talla de categoría `COMPLEMENTO` (por ejemplo, talla `ÚNICA`).
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando se intenta asociar un producto de categoría `PRENDA` con una talla de calzado (`esDeCalzado = true`).
-- Salta una excepción esperada cuando se intenta asociar un producto de categoría `CALZADO` con una talla de prenda (`esDeCalzado = false`).
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `PRENDA` con una talla de categoría `CALZADO`.
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `CALZADO` con una talla de categoría `COMPLEMENTO`.
 
 #### Escenarios de prueba de la RN-008
 
@@ -751,8 +753,8 @@ Matriz de trazabilidad entre los requisitos funcionales y los requisitos de info
 | **RF-3**  |       |       |       |   X   |       |       |       |   X   |       |       |       |       |       |       |       |        |   X    |        |        |   X    |        |        |        |        |
 | **RF-4**  |       |       |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |        |        |        |   X    |   X    |        |        |        |        |
 | **RF-5**  |       |       |   X   |   X   |   X   |   X   |       |       |       |       |       |   X   |       |   X   |   X   |        |        |        |        |        |        |        |        |        |
-| **RF-6**  |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
-| **RF-7**  |       |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |       |        |        |        |        |        |        |   X    |        |        |
+| **RF-6**  |       |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |       |        |        |        |        |        |        |        |        |        |
+| **RF-7**  |       |       |       |       |       |       |   X   |       |       |   X   |   X   |       |       |       |       |        |        |        |        |        |        |        |        |   X    |
 | **RF-8**  |       |       |       |   X   |   X   |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
 | **RF-9**  |       |       |       |   X   |   X   |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |   X    |
 | **RF-10** |       |       |       |   X   |   X   |       |       |       |       |       |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
@@ -760,7 +762,7 @@ Matriz de trazabilidad entre los requisitos funcionales y los requisitos de info
 | **RF-12** |   X   |       |   X   |   X   |       |       |       |       |       |       |       |   X   |       |   X   |       |        |        |        |        |        |        |        |        |        |
 | **RF-13** |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |   X   |       |       |       |        |        |        |        |        |        |        |        |        |
 | **RF-14** |   X   |   X   |       |   X   |       |       |       |       |       |       |       |   X   |   X   |       |       |        |        |        |        |        |        |        |   X    |        |
-| **RF-15** |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |   X    |        |        |        |        |        |
+| **RF-15** |       |   X   |       |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |   X    |        |        |   X    |        |        |        |        |        |
 | **RF-16** |       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |        |        |        |        |        |   X    |        |        |        |
 | **RF-17** |       |       |       |   X   |       |   X   |       |   X   |       |       |       |       |       |       |       |        |        |   X    |        |        |        |        |        |        |
 | **RF-18** |       |       |       |       |       |       |   X   |       |       |   X   |       |       |       |       |       |        |        |        |        |        |        |        |        |        |
@@ -791,7 +793,7 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 | **RN-003** |         |         |          |   X    |             |       |          |                  |       |       |                 |        |     X      |       |        |        |                   |       RN-003       |
 | **RN-004** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-004       |
 | **RN-005** |         |         |          |   X    |             |   X   |          |                  |       |       |                 |        |            |       |        |        |                   |       RN-005       |
-| **RN-006** |         |         |          |        |      X      |       |    X     |                  |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
+| **RN-006** |         |         |          |        |      X      |       |    X     |        X         |       |       |                 |   X    |            |       |        |        |                   |       RN-006       |
 | **RN-007** |         |         |          |        |             |       |    X     |        X         |   X   |       |                 |        |            |       |        |        |                   |       RN-007       |
 | **RN-008** |         |         |          |        |             |       |          |                  |       |       |                 |        |            |   X   |   X    |        |                   |       RN-008       |
 | **RN-009** |         |         |          |        |             |       |    X     |                  |       |   X   |        X        |        |            |       |        |        |                   |       RN-009       |
@@ -800,7 +802,7 @@ Matriz de trazabilidad entre los elementos del modelo conceptual y los requisito
 
 ## 7. Modelo relacional en 3FN
 
-A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_8_1.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
+A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenidas al transformar el modelo conceptual (`imagenes/kumafu_UML_9.svg`), usando la notación `!` (clave primaria), `#` (clave candidata / única) y `@` (clave ajena):
 
 - **Usuarios**(`!id`, `#email`, `contraseña`, `nombre`, `apellidos`, `telefono`)
 - **Clientes**(`!id`, `#@usuarioId`, `direccionEnvio`)
@@ -812,17 +814,17 @@ A continuación se muestran las relaciones en Tercera Forma Normal (3FN) obtenid
 - **Colores**(`!id`, `#nombre`)
 - **Productos**(`!id`, `@colorPrincipalId`, `nombre`, `descripcion`, `precio`, `temporada`, `categoria`, `valoracion`)
 - **ColoresSecundarios**(`!id`, `#(@productoId, @colorId)`)
-- **Tallas**(`!id`, `#nombre`, `esDeCalzado`)
-- **ProductosConTalla**(`!id`, `#(@productoId, @tallaId)`, `stock`)
+- **Tallas**(`!id`, `#nombre`, `categoria`)
+- **ProductoConTalla**(`!id`, `#(@productoId, @tallaId)`, `nombre`, `stock`)
 - **Ofertas**(`!id`, `@productoId`, `porcentajeDescuento`, `fechaInicio`, `fechaFin`)
-- **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `direccionEntrega`, `valoracion`, `comentario`)
+- **Pedidos**(`!id`, `@clienteId`, `@empleadoId`, `fechaRealizacion`, `fechaEnvio`, `fechaEntrega`, `valoracion`, `comentario`)
 - **LineasPedido**(`!id`, `#(@pedidoId, @productoConTallaId)`, `precioUnitario`, `cantidadProducto`)
-- **Pagos**(`!id`, `@pedidoId`, `importe`)
+- **Pagos**(`!id`, `@pedidoId`, `cantidad`)
 - **Devoluciones**(`!id`, `#@pedidoId`, `fechaSolicitud`, `descripcion`)
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual definitivo (`imagenes/kumafu_UML_8_1.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
+En el modelo conceptual definitivo (`imagenes/kumafu_UML_9.svg`) se identifica una jerarquía de generalización/especialización sobre la superclase **Usuario**, especializada en las subclases **Cliente** y **Empleado** bajo la restricción **`{completa, disjunta}`**.
 
 Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creación de una relación para la superclase y una relación independiente para cada subclase** (**Usuarios**, **Clientes** y **Empleados**), por los siguientes motivos:
 
@@ -830,37 +832,37 @@ Para su paso al modelo relacional en 3FN se ha elegido la **estrategia de creaci
 2. **Centraliza credenciales y garantiza la unicidad global de `#email`:** Frente a la estrategia de crear únicamente tablas para las subclases (eliminando **Usuarios**), conservar la tabla **Usuarios** centraliza los datos comunes de acceso y contacto (`#email`, `contraseña`, `nombre`, `apellidos`, `telefono`) y asegura de forma declarativa mediante `UNIQUE (email)` que no puedan existir un cliente y un empleado con el mismo correo electrónico.
 3. **Mantiene la integridad referencial de las asociaciones específicas:** Al existir las tablas **Clientes** y **Empleados** con clave ajena única (`#@usuarioId`), las relaciones específicas **solicita** (`Clientes` — `Pedidos`), **escribe** (`Clientes` — `Resenas`), **gestiona** (`Empleados` — `Pedidos`) y **trabaja** (`Empleados` — `Locales`) se implementan directamente con claves ajenas tipadas. La disyunción (`disjunta`) se garantiza mediante disparadores (*triggers*) en SQL que impiden registrar un mismo `usuarioId` simultáneamente en **Clientes** y **Empleados**.
 
-*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_8_1.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
+*(Nota: En la evolución hacia el diagrama definitivo `kumafu_UML_9.svg`, la antigua jerarquía de **Producto** se simplificó sustituyéndola por los atributos `categoria` (`TipoProducto`) y `temporada` (`Temporada`) junto con la relación `posee` hacia `Talla`, evitando tablas adicionales con un único atributo específico y simplificando las consultas del catálogo).*
 
 ## 8. Matriz de trazabilidad entre el modelo conceptual y SQL (opcional)
 
 La matriz relaciona las restricciones del modelo conceptual (`RN-001` a `RN-009` y restricciones de dominio) con los elementos del modelo tecnológico en SQL (tablas, restricciones declarativas y disparadores):
 
-| Elemento SQL / Restricción       | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
-| :------------------------------- | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| **Tabla `Clientes`**             |   X    |        |        |        |        |        |        |        |        |
-| **Tabla `Empleados`**            |        |   X    |        |        |        |        |        |        |        |
-| **Tabla `Locales`**              |        |        |        |        |        |        |        |   X    |        |
-| **Tabla `Resenas`**              |        |        |        |        |        |        |        |   X    |        |
-| **Tabla `Productos`**            |        |        |        |        |        |   X    |   X    |        |   X    |
-| **Tabla `ColoresSecundarios`**   |        |        |        |        |        |        |        |        |   X    |
-| **Tabla `Tallas` / `ProdTalla`** |        |        |        |        |        |        |   X    |        |        |
-| **Tabla `Ofertas`**              |        |        |        |        |        |   X    |        |        |        |
-| **Tabla `Pedidos`**              |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
-| **Tabla `LineasPedido`**         |   X    |        |        |   X    |   X    |   X    |        |        |        |
-| **Tabla `Pagos`**                |   X    |        |        |   X    |   X    |        |        |        |        |
-| **Tabla `Devoluciones`**         |        |        |   X    |        |        |        |        |        |        |
-| **CHECK `chk_fechas_pedido`**    |        |        |   X    |        |   X    |        |        |        |        |
-| **CHECK `chk_fechas_oferta`**    |        |        |        |        |        |   X    |        |        |        |
-| **`t_limiteDeudaCliente`**       |   X    |        |        |        |        |        |        |        |        |
-| **`t_limitePedidosEmpleado`**    |        |   X    |        |        |        |        |        |        |        |
-| **`t_plazoDevolucion`**          |        |        |   X    |        |        |        |        |        |        |
-| **`t_limitePagosMultiples`**     |        |        |        |   X    |        |        |        |        |        |
-| **`t_pagoInicialEnvio`**         |        |        |        |        |   X    |        |        |        |        |
-| **`t_precioUnitarioOferta`**     |        |        |        |        |        |   X    |        |        |        |
-| **`t_tallaCategoriaProducto`**   |        |        |        |        |        |        |   X    |        |        |
-| **`t_resenaSoloComercio`**       |        |        |        |        |        |        |        |   X    |        |
-| **`t_colorSecundarioDistinto`**  |        |        |        |        |        |        |        |        |   X    |
+| Elemento SQL / Restricción             | RN-001 | RN-002 | RN-003 | RN-004 | RN-005 | RN-006 | RN-007 | RN-008 | RN-009 |
+| :------------------------------------- | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| **Tabla `Clientes`**                   |   X    |        |        |        |        |        |        |        |        |
+| **Tabla `Empleados`**                  |        |   X    |        |        |        |        |        |        |        |
+| **Tabla `Locales`**                    |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Resenas`**                    |        |        |        |        |        |        |        |   X    |        |
+| **Tabla `Productos`**                  |        |        |        |        |        |   X    |   X    |        |   X    |
+| **Tabla `ColoresSecundarios`**         |        |        |        |        |        |        |        |        |   X    |
+| **Tabla `Tallas` / `ProductoConTalla`** |        |        |        |        |        |   X    |   X    |        |        |
+| **Tabla `Ofertas`**                    |        |        |        |        |        |   X    |        |        |        |
+| **Tabla `Pedidos`**                    |   X    |   X    |   X    |   X    |   X    |        |        |        |        |
+| **Tabla `LineasPedido`**               |   X    |        |        |   X    |   X    |   X    |        |        |        |
+| **Tabla `Pagos`**                      |   X    |        |        |   X    |   X    |        |        |        |        |
+| **Tabla `Devoluciones`**               |        |        |   X    |        |        |        |        |        |        |
+| **CHECK `chk_fechas_pedido`**          |        |        |   X    |        |   X    |        |        |        |        |
+| **CHECK `chk_fechas_oferta`**          |        |        |        |        |        |   X    |        |        |        |
+| **`t_limiteDeudaCliente`**             |   X    |        |        |        |        |        |        |        |        |
+| **`t_limitePedidosEmpleadoInsert/Update`** |    |   X    |        |        |        |        |        |        |        |
+| **`t_plazoDevolucion`**                |        |        |   X    |        |        |        |        |        |        |
+| **`t_limitePagosMultiples`**           |        |        |        |   X    |        |        |        |        |        |
+| **`t_pagoInicialEnvio`**               |        |        |        |        |   X    |        |        |        |        |
+| **`t_precioUnitarioOferta`**           |        |        |        |        |        |   X    |        |        |        |
+| **`t_tallaCategoriaProducto`**         |        |        |        |        |        |        |   X    |        |        |
+| **`t_resenaSoloComercio`**             |        |        |        |        |        |        |        |   X    |        |
+| **`t_colorSecundarioDistinto`**        |        |        |        |        |        |        |        |        |   X    |
 
 Se consideran todos los tipos de restricciones declarativas, es decir, las definidas en las instrucciones `CREATE TABLE`.
 
@@ -870,5 +872,5 @@ Se consideran todos los tipos de restricciones declarativas, es decir, las defin
 
 - **Material docente de IISSI-1** (Universidad de Sevilla, Departamento de Lenguajes y Sistemas Informáticos): *Tema 4: Requisitos para sistemas de información*, *Modelado conceptual UML* y *Transformación al modelo relacional en 3FN*.
 - **Documentación oficial de MariaDB**: [MariaDB Knowledge Base — SQL Statements, Stored Routines & Triggers](https://mariadb.com/kb/en/documentation/).
-- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_8_1.svg`).
+- **Lucidchart**: Herramienta empleada para el diseño y exportación de los diagramas de clases UML del proyecto (`imagenes/kumafu_UML_9.svg`).
 - **Normativa del proyecto**: [NORMA.md](NORMA.md).
