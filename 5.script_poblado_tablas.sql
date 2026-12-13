@@ -153,7 +153,7 @@ VALUES
 (17, 4),(17, 2),(17, 5),
 (18, 3),(18, 1);
 
-INSERT INTO ProductoConTalla (nombre, stock, productoId, tallaId)
+INSERT INTO ProductosConTalla (nombre, stock, productoId, tallaId)
 VALUES
 ('Camisa Kumafu - S', 35, 1, 2),
 ('Camisa Kumafu - M', 85, 1, 3),
@@ -197,7 +197,7 @@ VALUES
 ('Pijama Kumafu - M', 19, 18, 3),
 ('Pijama Kumafu - L', 28, 18, 4);
 
-INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+INSERT INTO LineasPedido (pedidoId, productosConTallaId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 15.99),
 (1, 1, 2, 15.99),
