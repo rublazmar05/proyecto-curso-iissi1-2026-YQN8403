@@ -608,7 +608,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 
 ### 5.2. Escenarios de prueba
 
-A continuación se presentan tres escenarios de prueba que validan el comportamiento del modelo conceptual mediante descripciones textuales.
+A continuación se presentan los escenarios de prueba correspondientes a cada regla de negocio (`RN-001` a `RN-009`), validando el comportamiento del modelo conceptual mediante descripciones textuales.
 
 ---
 
@@ -616,34 +616,34 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos positivos**
 
-- Un cliente sin deudas con la empresa introduce en la linea de pedido 100 chaquetas a 40 euros cada una.
-- Un cliente con una deuda calculada de 2000 euros hacia la empresa introduce una linea de pedido con un valor total de 1999'99 euros.
+- Un cliente sin deudas con la empresa solicita un nuevo pedido.
+- Un cliente con una deuda calculada de 3999,99 euros hacia la empresa solicita un nuevo pedido.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un cliente con una deuda de 4980 euros intenta introducir una linea de pedido de 1 pantalón a 30 euros.
+- Salta una excepción esperada cuando un cliente con una deuda de 4000 euros (o superior, por ejemplo 4980 euros) intenta solicitar un nuevo pedido.
 
 #### Escenarios de prueba de la RN-002
 
 **Casos positivos**
 
-- Un empleado de la empresa está a cargo de 3 pedidos y llega una petición para realizar otro pedido más.
-- Un empleado de la empresa no tiene ningún pedido asociado y le llegan 4 peticiones al mismo tiempo para encargarse de 4 pedidos.
+- Un empleado de la empresa está a cargo de 3 pedidos con estado `EN_CAMINO` y se le asigna otro pedido más en camino.
+- Un empleado de la empresa no tiene ningún pedido en camino asociado y se le asignan 4 pedidos con estado `EN_CAMINO`.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un empleado está a cargo de 5 pedidos en camino y llega una petición para encargarse de 1 pedido más.
+- Salta una excepción esperada cuando un empleado está a cargo de 5 pedidos con estado `EN_CAMINO` y llega una petición para encargarse de 1 pedido más en camino.
 
 #### Escenarios de prueba de la RN-003
 
 **Casos positivos**
 
-- Un cliente trata de hacer una devolución a la semana de comprar el producto.
-- Un cliente trata de hacer una devolución a los 29 días de comprar el producto a las 23:59:50 de la noche.
+- Un cliente solicita la devolución de un pedido a la semana de realizarlo.
+- Un cliente solicita la devolución de un pedido a los 29 días de realizarlo.
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando un cliente trata de hacer una devolución dos meses después de comprar el producto.
+- Salta una excepción esperada cuando un cliente intenta solicitar la devolución de un pedido dos meses después de realizarlo.
 
 #### Escenarios de prueba de la RN-004
 
@@ -682,13 +682,14 @@ A continuación se presentan tres escenarios de prueba que validan el comportami
 
 **Casos positivos**
 
-- Se asocia un producto de categoría `CALZADO` con una talla marcada con `esDeCalzado = true` (por ejemplo, talla `42`).
-- Se asocia un producto de categoría `PRENDA` con una talla marcada con `esDeCalzado = false` (por ejemplo, talla `M`).
+- Se asocia un producto de categoría `CALZADO` con una talla de categoría `CALZADO` (por ejemplo, talla `42`).
+- Se asocia un producto de categoría `PRENDA` con una talla de categoría `PRENDA` (por ejemplo, talla `M`).
+- Se asocia un producto de categoría `COMPLEMENTO` con una talla de categoría `COMPLEMENTO` (por ejemplo, talla `ÚNICA`).
 
 **Casos negativos**
 
-- Salta una excepción esperada cuando se intenta asociar un producto de categoría `PRENDA` con una talla de calzado (`esDeCalzado = true`).
-- Salta una excepción esperada cuando se intenta asociar un producto de categoría `CALZADO` con una talla de prenda (`esDeCalzado = false`).
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `PRENDA` con una talla de categoría `CALZADO`.
+- Salta una excepción esperada cuando se intenta asociar un producto de categoría `CALZADO` con una talla de categoría `COMPLEMENTO`.
 
 #### Escenarios de prueba de la RN-008
 
