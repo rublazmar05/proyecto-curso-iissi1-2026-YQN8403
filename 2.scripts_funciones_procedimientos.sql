@@ -1,5 +1,17 @@
 -- FUNCIONES
 
+-- R.F.1 / RN-001: Deuda acumulada de un cliente (/deuda)
+DELIMITER //
+CREATE OR REPLACE FUNCTION f_deuda(clId INT)
+RETURNS DECIMAL(10, 2)
+	BEGIN
+	RETURN COALESCE((SELECT SUM(f_importePorPagar(Pedidos.id))
+		FROM Pedidos
+		WHERE Pedidos.clienteId = clId), 0);
+	END;
+//
+DELIMITER ;
+
 -- R.F.2: Precio total de un pedido (/precioTotal)
 DELIMITER //
 CREATE OR REPLACE FUNCTION f_precioTotal(pedId INT)
@@ -8,6 +20,39 @@ RETURNS DECIMAL(10, 2)
 	RETURN COALESCE((SELECT SUM(cantidadProducto * precioUnitario)
 		FROM LineasPedido
 		WHERE pedidoId = pedId), 0);
+	END;
+//
+DELIMITER ;
+
+-- R.F.3: Estado actual de un pedido (/estado)
+DELIMITER //
+CREATE OR REPLACE FUNCTION f_estadoPedido(pedId INT)
+RETURNS VARCHAR(255)
+	BEGIN
+	DECLARE fEnvio DATE;
+	DECLARE fEntrega DATE;
+	DECLARE tieneDevolucion INT;
+	DECLARE est VARCHAR(255);
+
+	SELECT COUNT(*) INTO tieneDevolucion
+	FROM Devoluciones
+	WHERE pedidoId = pedId;
+
+	SELECT fechaEnvio, fechaEntrega INTO fEnvio, fEntrega
+	FROM Pedidos
+	WHERE id = pedId;
+
+	IF (tieneDevolucion > 0) THEN
+		SET est = 'CANCELADO';
+	ELSEIF (fEntrega IS NOT NULL) THEN
+		SET est = 'ENTREGADO';
+	ELSEIF (fEnvio IS NOT NULL) THEN
+		SET est = 'EN_CAMINO';
+	ELSE
+		SET est = 'PROCESANDO_PEDIDO';
+	END IF;
+
+	RETURN est;
 	END;
 //
 DELIMITER ;
@@ -49,61 +94,81 @@ RETURNS VARCHAR(255)
 //
 DELIMITER ;
 
--- R.F.1 / RN-001: Deuda acumulada de un cliente (/deuda)
+-- R.F.6: Disponibilidad visual de un producto (/disponibilidad)
 DELIMITER //
-CREATE OR REPLACE FUNCTION f_deuda(clId INT)
-RETURNS DECIMAL(10, 2)
+CREATE OR REPLACE FUNCTION f_disponibilidad(prodId INT)
+RETURNS VARCHAR(20)
 	BEGIN
-	RETURN COALESCE((SELECT SUM(f_importePorPagar(Pedidos.id))
-		FROM Pedidos
-		WHERE Pedidos.clienteId = clId), 0);
-	END;
-//
-DELIMITER ;
+	DECLARE numStock INT;
+	SELECT COALESCE(stock, 0) INTO numStock
+	FROM Productos
+	WHERE id = prodId;
 
--- R.F.3: Estado actual de un pedido (/estado)
-DELIMITER //
-CREATE OR REPLACE FUNCTION f_estadoPedido(pedId INT)
-RETURNS VARCHAR(255)
-	BEGIN
-	DECLARE fEnvio DATE;
-	DECLARE fEntrega DATE;
-	DECLARE tieneDevolucion INT;
-	DECLARE est VARCHAR(255);
-
-	SELECT COUNT(*) INTO tieneDevolucion
-	FROM Devoluciones
-	WHERE pedidoId = pedId;
-
-	SELECT fechaEnvio, fechaEntrega INTO fEnvio, fEntrega
-	FROM Pedidos
-	WHERE id = pedId;
-
-	IF (tieneDevolucion > 0) THEN
-		SET est = 'CANCELADO';
-	ELSEIF (fEntrega IS NOT NULL) THEN
-		SET est = 'ENTREGADO';
-	ELSEIF (fEnvio IS NOT NULL) THEN
-		SET est = 'EN_CAMINO';
+	IF (numStock > 0) THEN
+		RETURN 'DISPONIBLE';
 	ELSE
-		SET est = 'PROCESANDO_PEDIDO';
+		RETURN 'AGOTADO';
 	END IF;
-
-	RETURN est;
 	END;
 //
 DELIMITER ;
 
--- RN-002: Número de pedidos en curso gestionados por un empleado
+-- R.F. 7
+
 DELIMITER //
-CREATE OR REPLACE FUNCTION f_pedidosEnCurso(empId INT)
-RETURNS INT
-	BEGIN
-	RETURN (SELECT COUNT(*)
-		FROM Pedidos
-		WHERE Pedidos.empleadoId = empId
-		    AND f_estadoPedido(Pedidos.id) <> 'ENTREGADO');
-	END;
+CREATE OR REPLACE PROCEDURE p_producto_nuevo_color(prodId INT,
+	colId INT)
+BEGIN
+	-- producto que voy a clonar
+	DECLARE producto ROW TYPE OF productos;
+	SELECT * INTO producto
+		FROM productos
+		WHERE id = prodId;
+	INSERT INTO productos (colorPrimarioId, nombre, descripcion, precio, temporada, categoria, valoracion)
+	VALUES
+	(colId,CONCAT(producto.nombre, ' ', (SELECT SUBSTRING(nombre, 1, 3) 
+		FROM colores
+		WHERE colId = id)), producto.descripcion, producto.precio, producto.temporada, producto.categoria, producto.valoracion);
+	
+	-- una vez clonado cambio la variable producto para que sea equivalente al nuevo valor insertado
+	SET producto = (SELECT *
+		FROM productos
+		ORDER BY id DESC
+		LIMIT 1);
+		
+	-- inserto los colores secundarios
+	FOR colSec IN (SELECT *
+		FROM coloresSecundarios
+		WHERE productoId = prodId
+		AND NOT colorId = colId) DO
+			INSERT INTO coloressecundarios(productoId, colorId)
+			VALUES (producto.id, colSec.colorId);
+	END FOR;
+	
+	-- y todas sus tallas
+	FOR ptalla IN (SELECT *
+		FROM productoscontalla
+		WHERE productoId = prodId) DO
+			INSERT INTO productoscontalla(productoId, tallaId, nombre, stock)
+			VALUES (producto.id, ptalla.tallaId, ptalla.nombre, 0);
+	END FOR;
+END;
+//
+DELIMITER ;
+
+-- R.F 10
+
+DELIMITER //
+CREATE OR REPLACE PROCEDURE p_borrado_pedidos_no_iniciados(fecha DATE)
+BEGIN
+	FOR ped IN (SELECT id
+		FROM pedidos
+		WHERE f_importePorPagar(id) = f_precioTotal(id) AND
+		fechaRealizacion < fecha) DO
+			DELETE FROM pedidos
+			WHERE id = ped;
+	END FOR;
+END;
 //
 DELIMITER ;
 
@@ -120,21 +185,75 @@ RETURNS DECIMAL(4, 2)
 //
 DELIMITER ;
 
--- R.F.6: Disponibilidad visual de un producto (/disponibilidad)
-DELIMITER //
-CREATE OR REPLACE FUNCTION f_disponibilidad(prodId INT)
-RETURNS VARCHAR(20)
-	BEGIN
-	DECLARE numStock INT;
-	SELECT COALESCE(stock, 0) INTO numStock
-	FROM Productos
-	WHERE id = prodId;
+-- R.F. 15
 
-	IF (numStock > 0) THEN
-		RETURN 'DISPONIBLE';
-	ELSE
-		RETURN 'AGOTADO';
-	END IF;
+DELIMITER //
+CREATE OR REPLACE PROCEDURE p_paga_todas_las_deudas(cliId INT)
+BEGIN
+	if (SELECT COUNT(f_estadoPago(pedidos.id)) FROM pedidos
+		WHERE pedidos.clienteId = cliId AND f_estadoPago(pedidos.id) = 'PENDIENTE'
+		GROUP BY pedidos.clienteId) IS NULL then
+			SIGNAL SQLSTATE '45003'
+			SET MESSAGE_TEXT = 'El cliente seleccionado no tiene deudas';
+	END if;
+	FOR ped IN (SELECT * FROM pedidos
+		WHERE pedidos.clienteId = cliId)
+		DO
+			INSERT INTO pagos (pedidoId, importe)
+			VALUES (ped.id, f_importePorPagar(ped.id));
+	END FOR;
+END;
+//
+DELIMITER ;
+
+-- R.F 16
+
+DELIMITER //
+CREATE OR REPLACE PROCEDURE p_oferta_de_temporada(temp VARCHAR(32), descuento DECIMAL(3,2), ffin DATE)
+BEGIN
+	if (descuento > 0.2) then
+		SIGNAL SQLSTATE '45004'
+		SET MESSAGE_TEXT = 'Descuento de temporada excesivamente alto';
+	END if;
+	FOR prod IN (SELECT id
+		FROM productos
+		WHERE temporada = temp) DO
+			INSERT INTO Ofertas(productoId, porcentajeDescuento, fechaInicio, fechaFin)
+			VALUES
+			(prodId, descuento, CURRENT_DATE, ffin);
+	END FOR;
+END;
+//
+DELIMITER ;
+
+-- R.F. 20
+
+DELIMITER //
+CREATE OR REPLACE PROCEDURE p_subir_sueldo(empId INT, subida DECIMAL(4,2))
+BEGIN
+	if ((SELECT SUM(f_precioTotal(pedidos.id)) 
+	FROM pedidos
+	WHERE empleadoId = empId AND 
+	TIMESTAMPDIFF(DAY, pedidos.fechaEnvio, CURRENT_DATE) <= 30) > 5000) then
+		UPDATE empleados
+		SET salario = salario * (100 + subida) / 100;
+	ELSE 
+		SIGNAL SQLSTATE '45004'
+			SET MESSAGE_TEXT = 'El empleado no cumple los requisitos para una subida de sueldo';
+	END if;
+END;
+//
+DELIMITER ;
+
+-- RN-002: Número de pedidos en curso gestionados por un empleado
+DELIMITER //
+CREATE OR REPLACE FUNCTION f_pedidosEnCurso(empId INT)
+RETURNS INT
+	BEGIN
+	RETURN (SELECT COUNT(*)
+		FROM Pedidos
+		WHERE Pedidos.empleadoId = empId
+		    AND f_estadoPedido(Pedidos.id) <> 'ENTREGADO');
 	END;
 //
 DELIMITER ;
