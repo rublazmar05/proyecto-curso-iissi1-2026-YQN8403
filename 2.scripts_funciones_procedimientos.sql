@@ -94,15 +94,27 @@ RETURNS VARCHAR(255)
 //
 DELIMITER ;
 
--- R.F.6: Disponibilidad visual de un producto (/disponibilidad)
+-- Auxiliar (/stock de Producto): Stock total de un producto sumando todas sus tallas
 DELIMITER //
-CREATE OR REPLACE FUNCTION f_disponibilidad(prodId INT)
+CREATE OR REPLACE FUNCTION f_stockProducto(prodId INT)
+RETURNS INT
+	BEGIN
+	RETURN COALESCE((SELECT SUM(stock)
+		FROM ProductosConTalla
+		WHERE productoId = prodId), 0);
+	END;
+//
+DELIMITER ;
+
+-- R.F.6: Disponibilidad visual de un producto con talla (/disponibilidad)
+DELIMITER //
+CREATE OR REPLACE FUNCTION f_disponibilidad(prodTallaId INT)
 RETURNS VARCHAR(20)
 	BEGIN
 	DECLARE numStock INT;
 	SELECT COALESCE(stock, 0) INTO numStock
 	FROM ProductosConTalla
-	WHERE productoId = prodId
+	WHERE id = prodTallaId;
 
 	IF (numStock > 0) THEN
 		RETURN 'DISPONIBLE';
@@ -113,8 +125,7 @@ RETURNS VARCHAR(20)
 //
 DELIMITER ;
 
--- R.F. 7
-
+-- R.F. 7: Inserción de productos en diferentes colores
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_producto_nuevo_color(prodId INT,
 	colId INT)
@@ -199,7 +210,7 @@ BEGIN
 	FOR ped IN (SELECT * FROM pedidos
 		WHERE pedidos.clienteId = cliId AND f_estadoPago(pedidos.id) = 'PENDIENTE')
 		DO
-			INSERT INTO pagos (pedidoId, importe)
+			INSERT INTO Pagos (pedidoId, cantidad)
 			VALUES (ped.id, f_importePorPagar(ped.id));
 	END FOR;
 END;
@@ -231,10 +242,11 @@ DELIMITER ;
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_subir_sueldo(empId INT, subida DECIMAL(4,2))
 BEGIN
-	if ((SELECT SUM(f_precioTotal(pedidos.id)) 
-	FROM pedidos
-	WHERE empleadoId = empId AND 
-	TIMESTAMPDIFF(DAY, pedidos.fechaEnvio, CURRENT_DATE) <= 30) > 5000) then
+	IF (COALESCE((SELECT SUM(f_precioTotal(pedidos.id))
+	FROM Pedidos pedidos
+	WHERE empleadoId = empId
+	AND pedidos.fechaEnvio IS NOT NULL
+	AND TIMESTAMPDIFF(DAY, pedidos.fechaEnvio, CURRENT_DATE) <= 30), 0) > 5000) THEN
 		UPDATE empleados
 		SET salario = salario * (100 + subida) / 100
 		WHERE id = empId;
@@ -246,7 +258,7 @@ END;
 //
 DELIMITER ;
 
--- RN-002: Número de pedidos en curso gestionados por un empleado
+-- RN-002: Número de pedidos en camino gestionados por un empleado
 DELIMITER //
 CREATE OR REPLACE FUNCTION f_pedidosEnCurso(empId INT)
 RETURNS INT
@@ -254,7 +266,7 @@ RETURNS INT
 	RETURN (SELECT COUNT(*)
 		FROM Pedidos
 		WHERE Pedidos.empleadoId = empId
-		    AND f_estadoPedido(Pedidos.id) <> 'ENTREGADO');
+		    AND f_estadoPedido(Pedidos.id) = 'EN_CAMINO');
 	END;
 //
 DELIMITER ;
@@ -265,13 +277,13 @@ CREATE OR REPLACE FUNCTION f_precioConDescuento(prodId INT, fecha DATE)
 RETURNS DECIMAL(10, 2)
 	BEGIN
 	DECLARE precioBase DECIMAL(10, 2);
-	DECLARE descActivo DECIMAL(3, 2);
+	DECLARE descActivo DECIMAL(4, 2);
 
 	SELECT precio INTO precioBase
 	FROM Productos
 	WHERE id = prodId;
 
-	SET descActivo = COALESCE((SELECT descuento
+	SET descActivo = COALESCE((SELECT porcentajeDescuento
 		FROM Ofertas
 		WHERE productoId = prodId
 		    AND fechaInicio <= fecha
@@ -284,27 +296,4 @@ RETURNS DECIMAL(10, 2)
 //
 DELIMITER ;
 
-DELIMITER //
-CREATE OR REPLACE TRIGGER t_asignarFechaEnvio40
-AFTER INSERT ON Pagos FOR EACH ROW
-BEGIN
-    DECLARE v_precioTotal DECIMAL(10, 2);
-    DECLARE v_totalPagado DECIMAL(10, 2);
-    DECLARE v_fechaEnvio DATE;
-    DECLARE v_fechaRealizacion DATE;
 
-    SET v_precioTotal = f_precioTotal(NEW.pedidoId);
-    SET v_totalPagado = f_totalPagado(NEW.pedidoId);
-
-    SELECT fechaEnvio, fechaRealizacion
-    INTO v_fechaEnvio, v_fechaRealizacion
-    FROM Pedidos
-    WHERE id = NEW.pedidoId;
-
-    IF (v_fechaEnvio IS NULL AND v_precioTotal > 0 AND v_totalPagado >= 0.40 * v_precioTotal) THEN
-        UPDATE Pedidos
-        SET fechaEnvio = COALESCE(v_fechaRealizacion, CURDATE())
-        WHERE id = NEW.pedidoId;
-    END IF;
-END //
-DELIMITER ;
