@@ -191,7 +191,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.10. Borrado de pedidos incompletos
 
 - **Como:** administrador.
-- **Quiero:** borrar todas las líneas de pedido con su pedido correspondiente de todos los pedidos cuya fecha de realización sea anterior a una determinada fecha.
+- **Quiero:** borrar todas las líneas de pedido con su pedido correspondiente de todos los pedidos sin pagos cuya fecha de realización sea anterior a una determinada fecha.
 - **Para:** eliminar datos que posiblemente sean de pedidos olvidados y que pueden llegar a ser confusos.
 
 #### R.F.11. Valoración media de los empleados
