@@ -228,7 +228,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.16. Promoción de temporada
 
 - **Como:** administrador.
-- **Quiero:** que dada una temporada, se cree una oferta de hasta un 20% para cada producto que pertenezca a esa temporada, terminando cuando el empleado indique.
+- **Quiero:** que dada una temporada, se pueda crear una oferta de hasta un 20% para cada producto que pertenezca a esa temporada, empezando el día que se crea la oferta terminando cuando el empleado indique.
 - **Para:** poder ofertar más rápidamente las promociones estacionales.
 
 #### R.F.17. Pedidos devueltos más recientes
