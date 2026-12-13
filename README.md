@@ -11,31 +11,31 @@
 
 ## 1. Introducción al problema
 
-Este proyecto tiene como objetivo diseñar y desarrollar el sistema de información de KUMAFU, una tienda en línea especializada en la venta de ropa, como sudaderas, camisetas y pantalones. El negocio busca digitalizar y automatizar su proceso de venta y mejorar la interacción con los proveedores, encargados de abastecer el inventario, y con los clientes, que utilizarán una interfaz web.
+Este proyecto tiene como objetivo diseñar y desarrollar el sistema de información de KUMAFU, una tienda en línea y con comercios físicos especializada en la venta de ropa, calzado y complementos (como sudaderas, camisetas, pantalones, zapatillas y accesorios). El negocio busca digitalizar y automatizar su proceso de venta, la gestión de su catálogo, locales y empleados, y mejorar la experiencia de compra de los clientes a través de una interfaz web.
 
 La tienda contará con:
 
-1. Proveedores internos y externos que suministrarán los productos.
-2. Una interfaz para realizar pedidos.
-3. Opciones para solicitar devoluciones y enviar valoraciones.
+1. Gestión de usuarios (clientes y empleados) y de la red de locales físicos (comercios y almacenes) distribuidos por ciudades y comunidades autónomas.
+2. Un catálogo de productos organizados por categoría, temporada, colores y tallas con control de stock y ofertas temporales.
+3. Gestión integral de pedidos, pagos, devoluciones y valoraciones/reseñas.
 
 ### Situación actual y problemas detectados
 
 El principal problema de la gestión actual de la tienda son los cuellos de botella operativos, que dificultan su crecimiento y escalabilidad.
 
-1. **Falta de trazabilidad de las ventas:** No hay un proceso claro para hacer seguimiento de las compras. Los clientes tampoco disponen de un carrito persistente que conserve su estado (activo, abandonado o convertido en pedido).
-2. **Gestión manual de pagos y estados:** El procesamiento de los pagos y el seguimiento de los pedidos (desde el pago pendiente hasta la entrega o devolución) carecen de automatización y de trazabilidad financiera.
-3. **Gestión ineficiente de las devoluciones:** El proceso no está definido con suficiente claridad, lo que puede generar conflictos con los plazos y disputas sobre los reembolsos.
-4. **Falta de valoraciones:** La tienda no dispone de un sistema integrado para conocer la satisfacción de los clientes con los productos adquiridos.
+1. **Falta de trazabilidad de las ventas:** No hay un proceso claro para hacer seguimiento de los pedidos desde su realización hasta su envío, entrega o cancelación, ni control sobre qué empleado gestiona cada pedido.
+2. **Gestión manual de pagos y deudas:** El registro de pagos, el cálculo del importe pendiente y el control de la deuda acumulada por cliente carecen de automatización y de trazabilidad financiera.
+3. **Gestión ineficiente de las devoluciones:** El proceso no está definido con suficiente claridad, lo que puede generar conflictos con los plazos de solicitud y los reembolsos.
+4. **Falta de valoraciones y control de stock:** La tienda no dispone de un sistema integrado para conocer la satisfacción de los clientes con los pedidos y comercios físicos, ni para controlar con precisión la disponibilidad de cada producto por talla.
 
 ### Expectativas y solución propuesta
 
-Para resolver estas carencias, se desarrollará un sistema integral que cubra el ciclo de vida de la compra. La solución incluirá:
+Para resolver estas carencias, se desarrollará un sistema integral que cubra el ciclo de vida completo de la compra y la gestión interna. La solución incluirá:
 
-- **Gestión de usuarios y catálogo:** Los usuarios registrados podrán consultar un catálogo de productos con tallas (de XS a XL y talla única) y colores disponibles. El sistema controlará el stock de cada producto.
-- **Proceso de compra:** El sistema ofrecerá un carrito temporal que podrá convertirse en un pedido. También registrará los pagos y permitirá utilizar distintos métodos, como Visa, Mastercard, PayPal, Apple Pay y Google Pay.
-- **Gestión de devoluciones:** Habrá un módulo para solicitar devoluciones y gestionar reembolsos. Las solicitudes podrán realizarse durante los 30 días posteriores a la compra.
-- **Valoraciones y ofertas:** Los usuarios podrán valorar los productos del 1 al 5 y dejar un comentario. Además, el sistema ofrecerá promociones temporales con descuentos aplicados al precio de los productos.
+- **Gestión de usuarios, locales y catálogo:** Los usuarios registrados podrán consultar un catálogo de productos (prendas, calzado y complementos) clasificados por temporada, color principal, colores secundarios y tallas acordes a su categoría. El sistema controlará el stock y la disponibilidad de cada producto por talla, así como los locales y los empleados asignados.
+- **Proceso de compra y pagos:** Los clientes podrán realizar pedidos compuestos por líneas de pedido con cálculo automático del precio total, importe pendiente y estado del pedido y del pago, aplicando las reglas de negocio sobre deuda máxima, fraccionamiento de pagos y pago inicial mínimo antes del envío.
+- **Gestión de devoluciones:** Habrá un módulo para solicitar devoluciones de pedidos siempre que hayan pasado menos de 30 días desde la compra.
+- **Valoraciones, reseñas y ofertas:** Los clientes podrán valorar los pedidos recibidos y escribir reseñas sobre los comercios físicos con puntuaciones del 1 al 10. Además, el sistema permitirá gestionar ofertas temporales con porcentajes de descuento aplicados al precio de los productos.
 
 ## 2. Glosario de términos
 
