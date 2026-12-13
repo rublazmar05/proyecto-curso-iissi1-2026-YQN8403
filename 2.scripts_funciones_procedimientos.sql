@@ -101,8 +101,8 @@ RETURNS VARCHAR(20)
 	BEGIN
 	DECLARE numStock INT;
 	SELECT COALESCE(stock, 0) INTO numStock
-	FROM Productos
-	WHERE id = prodId;
+	FROM ProductosConTalla
+	WHERE productoId = prodId
 
 	IF (numStock > 0) THEN
 		RETURN 'DISPONIBLE';
@@ -124,7 +124,7 @@ BEGIN
 	SELECT * INTO producto
 		FROM productos
 		WHERE id = prodId;
-	INSERT INTO productos (colorPrimarioId, nombre, descripcion, precio, temporada, categoria, valoracion)
+	INSERT INTO productos (colorPrincipalId, nombre, descripcion, precio, temporada, categoria, valoracion)
 	VALUES
 	(colId,CONCAT(producto.nombre, ' ', (SELECT SUBSTRING(nombre, 1, 3) 
 		FROM colores
