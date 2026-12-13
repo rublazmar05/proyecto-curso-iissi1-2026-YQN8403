@@ -522,17 +522,17 @@ quiero disponer de la siguiente información sobre las comunidades autónomas:
 ##### R.N.001. Evitar compras de alta deuda con clientes
 
 Como jefe de Kumafu,
-quiero que la deuda de los clientes nunca sea superior a 4000 euros, para evitar perdidas financieras elevadas en caso de que un cliente tarde en pagar sus deudas.
+quiero que un cliente con una deuda mayor o igual a 4000 euros no pueda solicitar más pedidos, para evitar pérdidas financieras elevadas en caso de que un cliente tarde en pagar sus deudas.
 
 ##### R.N.002. Limitación de gestiones de pedido
 
 Como jefe de recursos humanos,
-quiero que los empleados no puedan gestionar más de 5 pedidos en curso, para evitar sobrecarga de trabajo y garantizar la gestión de cada pedido de la forma más centrada posible.
+quiero que los empleados no puedan gestionar más de 5 pedidos con estado `EN_CAMINO`, para evitar sobrecarga de trabajo y garantizar la gestión de cada pedido de la forma más centrada posible.
 
 ##### R.N.003. Tiempo de devolución
 
 Como director de marketing,
-quiero que solo se pueda devolver un producto si han pasado menos de 30 días, para no dar un márgen de prueba de los productos Kumafu demasiado alto.
+quiero que solo se pueda devolver un pedido si han pasado menos de 30 días, para no dar un margen de prueba de los productos Kumafu demasiado alto.
 
 ##### R.N.004. Limitaciones de pagos múltiples
 
@@ -542,17 +542,17 @@ quiero prohibir que los pedidos de importe total inferior a 500 euros se hagan c
 ##### R.N.005. Pago inicial en pedidos
 
 Como jefe de Kumafu,
-quiero que no se pueda empezar a enviar un pedido hasta que se haya pagado un 40% del valor de este, para afianzar la compra con el cliente.
+quiero que no se pueda asignar una fecha de envío a un pedido hasta que se haya pagado al menos un 40% del valor de este, para afianzar la compra con el cliente.
 
 ##### R.N.006. Cálculo del precio unitario con descuento
 
 Como gerente de la tienda,
 quiero que el precio unitario de cada línea de pedido se calcule multiplicando el precio del producto por el porcentaje de descuento de su oferta activa, para aplicar automáticamente las promociones vigentes.
 
-##### R.N.007. Correspondencia entre categoría de producto y tipo de talla
+##### R.N.007. Correspondencia entre categoría de producto y categoría de talla
 
 Como gerente de la tienda,
-quiero que los productos que no son de categoría calzado no puedan poseer tallas de calzado y viceversa, para evitar incoherencias en el tallaje del catálogo.
+quiero que los productos solo se puedan asociar con tallas cuyas categorías sean idénticas, para evitar incoherencias en el tallaje del catálogo.
 
 ##### R.N.008. Prohibición de reseñas en almacenes
 
@@ -577,7 +577,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 #### R.N.F.02. Protección de credenciales y datos de acceso
 
 - **Como:** Administrador.
-- **Quiero:** Que las contraseñas de los usuarios (`password`) se almacenen de forma cifrada y que nunca se expongan en texto plano en las consultas del sistema.
+- **Quiero:** Que las contraseñas de los usuarios (`contraseña`) se almacenen de forma cifrada y que nunca se expongan en texto plano en las consultas del sistema.
 - **Para:** Garantizar la privacidad y la seguridad de las cuentas de los clientes y empleados.
 
 #### R.N.F.03. Integridad transaccional en pedidos y pagos
