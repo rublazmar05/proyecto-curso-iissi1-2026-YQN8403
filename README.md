@@ -661,7 +661,7 @@ A continuación se presentan los escenarios de prueba correspondientes a cada re
 **Casos positivos**
 
 - Un empleado envía un pedido de 80.00 euros después que el cliente pague la cantidad íntegra del mismo.
-- Un empleado envía un pedido de 120.00 euros después que el cliente pague 50.00 euros del mismo.
+- Un empleado envía un pedido de 600.00 euros después que el cliente pague 240.00 euros del mismo.
 
 **Casos negativos**
 

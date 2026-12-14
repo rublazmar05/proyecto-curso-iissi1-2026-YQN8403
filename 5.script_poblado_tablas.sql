@@ -149,8 +149,7 @@ VALUES
 (13, 5),(13, 6),
 (14, 5),(14, 1),
 (15, 6),
-(16, 5),
-(17, 4),(17, 2),(17, 5),
+(17, 2),(17, 5),
 (18, 3),(18, 1);
 
 INSERT INTO ProductosConTalla (nombre, stock, productoId, tallaId)
@@ -197,14 +196,19 @@ VALUES
 ('Pijama Kumafu - M', 19, 18, 3),
 ('Pijama Kumafu - L', 28, 18, 4);
 
+INSERT INTO Ofertas(productoId, porcentajeDescuento, fechaInicio, fechaFin)
+VALUES
+(1, 0.10, '2026-11-01', '2026-12-31'),
+(3, 0.15, '2026-11-01', '2026-12-31');
+
 INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
 VALUES
 (1, 3, 1, 15.99),
 (1, 1, 2, 15.99),
 (2, 12, 1, 12.50),
-(2, 5, 3, 21.99),
+(2, 5, 24, 21.99),
 (3, 6, 2, 21.99),
-(3, 7, 1, 45.49),
+(3, 7, 12, 45.49),
 (4, 30, 2, 69.99),
 (4, 9, 1, 45.49),
 (5, 33, 1, 24.99),
@@ -213,9 +217,15 @@ VALUES
 INSERT INTO Pagos (pedidoId, cantidad)
 VALUES
 (1, f_precioTotal(1)),-- Paga el 100%
-(2, ROUND(f_precioTotal(2) * 0.50, 2)), -- Paga el 50% (cumple >= 40%)
-(3, ROUND(f_precioTotal(3) * 0.60, 2)), -- Paga el 60% (cumple >= 40%)
+(2, ROUND(f_precioTotal(2) * 0.50, 2)), -- Paga el 50%
+(3, ROUND(f_precioTotal(3) * 0.60, 2)), -- Paga el 60%
 (5, f_precioTotal(5));-- Paga el 100% calculado automáticamente
+
+-- El empleado registra el envío después de los pagos.
+UPDATE Pedidos SET fechaEnvio = '2026-11-14' WHERE id = 1;
+UPDATE Pedidos SET fechaEnvio = '2026-11-16' WHERE id = 2;
+UPDATE Pedidos SET fechaEnvio = '2026-11-15' WHERE id = 3;
+UPDATE Pedidos SET fechaEnvio = '2026-11-25' WHERE id = 5;
 
 INSERT INTO Resenas(clienteId, localId, asunto, comentario, valoracion)
 VALUES
@@ -226,8 +236,76 @@ INSERT INTO Devoluciones(pedidoId, fechaSolicitud, descripcion)
 VALUES
 (1, '2026-11-25', 'Producto defectuoso');
 
-INSERT INTO Ofertas(productoId, porcentajeDescuento, fechaInicio, fechaFin)
-VALUES
-(1, 0.10, '2026-11-01', '2026-12-31'),
-(3, 0.15, '2026-11-01', '2026-12-31');
+-- PRUEBAS DE TRIGGERS (tras el poblado inicial)
+-- Ejecutar cada prueba por selección. Si el cliente SQL se detiene al dar el
+-- error esperado, ejecutar ROLLBACK en la misma sesión antes de continuar.
+
+-- Disyunción (45009). El usuario 2 ya es empleado.
+INSERT INTO Clientes (usuarioId, direccionEnvio) VALUES (2, 'Calle Mayor 1');
+
+-- Disyunción (45009). El usuario 1 ya es cliente.
+INSERT INTO Empleados (usuarioId, localId, fechaIncorporacion, salario)
+VALUES (1, 1, '2026-11-01', 18000);
+
+-- RN-001 (45000). 60 abrigos a 69,99 € superan los 4000 € de deuda.
+INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+VALUES (4, 31, 60, 69.99);
+
+-- RN-002. Preparar cinco pedidos en camino para el empleado 2.
+-- Ejecutar la preparación y después cada intento por separado antes del ROLLBACK.
+START TRANSACTION;
+INSERT INTO Pedidos (id, clienteId, empleadoId, fechaRealizacion) VALUES
+(-1, 6, 2, '2026-11-01'), (-2, 6, 2, '2026-11-01'), (-3, 6, 2, '2026-11-01'),
+(-4, 6, 2, '2026-11-01'), (-5, 6, 2, '2026-11-01');
+INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+VALUES (-1, 5, 1, 21.99), (-2, 5, 1, 21.99), (-3, 5, 1, 21.99),
+       (-4, 5, 1, 21.99), (-5, 5, 1, 21.99);
+INSERT INTO Pagos (pedidoId, cantidad)
+VALUES (-1, 21.99), (-2, 21.99), (-3, 21.99), (-4, 21.99), (-5, 21.99);
+UPDATE Pedidos SET fechaEnvio = '2026-11-02' WHERE id BETWEEN -5 AND -1;
+SELECT f_pedidosEnCurso(2); -- Debe devolver 5.
+-- Intento 1 (45001). Reasignar un pedido ya enviado al empleado 2.
+UPDATE Pedidos SET empleadoId = 2 WHERE id = 2;
+-- Intento 2 (45001). Insertar un sexto pedido enviado. También infringe RN-005.
+INSERT INTO Pedidos (clienteId, empleadoId, fechaRealizacion, fechaEnvio)
+VALUES (6, 2, '2026-11-01', '2026-11-02');
+ROLLBACK;
+
+-- RN-003 (45002). El pedido 4 se realizó el 22 de noviembre.
+-- Solicitud anterior a la compra.
+INSERT INTO Devoluciones (pedidoId, fechaSolicitud) VALUES (4, '2026-11-21');
+-- Solicitud exactamente 30 días después.
+INSERT INTO Devoluciones (pedidoId, fechaSolicitud) VALUES (4, '2026-12-22');
+
+-- RN-004 (45003). Primer pago parcial de un pedido inferior a 500 €.
+INSERT INTO Pagos (pedidoId, cantidad) VALUES (4, 10.00);
+
+-- RN-004 (45003). El pedido 5 ya está pagado y se intenta pagar de nuevo.
+INSERT INTO Pagos (pedidoId, cantidad) VALUES (5, f_precioTotal(5));
+
+-- RN-005 (45004). Crear un pedido con fecha de envío.
+INSERT INTO Pedidos (clienteId, empleadoId, fechaRealizacion, fechaEnvio)
+VALUES (6, 2, '2026-11-01', '2026-11-02');
+
+-- RN-005 (45004). Enviar el pedido 4 sin haber recibido ningún pago.
+UPDATE Pedidos SET fechaEnvio = '2026-11-23' WHERE id = 4;
+
+-- RN-006. El trigger corrige el precio incorrecto sin lanzar excepción.
+START TRANSACTION;
+INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
+VALUES (4, 2, 1, 999.00);
+SELECT precioUnitario FROM LineasPedido WHERE pedidoId = 4 AND productoConTallaId = 2;
+-- Resultado esperado: 14.39 (15.99 con un 10 % de descuento).
+ROLLBACK;
+
+-- RN-007 (45006). Asociar una camisa a una talla de calzado.
+INSERT INTO ProductosConTalla (productoId, tallaId, nombre, stock)
+VALUES (1, 10, 'Camisa Kumafu - 42', 1);
+
+-- RN-008 (45007). El local 2 es un almacén.
+INSERT INTO Resenas (clienteId, localId, asunto, comentario, valoracion)
+VALUES (1, 2, 'Servicio', 'Buena atención', 8);
+
+-- RN-009 (45008). El blanco ya es el color principal del producto 1.
+INSERT INTO ColoresSecundarios (productoId, colorId) VALUES (1, 2);
 
