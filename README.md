@@ -532,7 +532,7 @@ quiero que los empleados no puedan gestionar más de 5 pedidos con estado `EN_CA
 ##### R.N.003. Tiempo de devolución
 
 Como director de marketing,
-quiero que solo se pueda devolver un pedido si han pasado menos de 30 días, para no dar un margen de prueba de los productos Kumafu demasiado alto.
+quiero que solo se pueda devolver un pedido si han pasado menos de 30 días desde la realización del pedido, para no dar un margen de prueba de los productos Kumafu demasiado alto.
 
 ##### R.N.004. Limitaciones de pagos múltiples
 
@@ -563,40 +563,6 @@ quiero que las reseñas no puedan realizarse nunca a un local de tipo almacén, 
 
 Como gerente de la tienda,
 quiero que el color secundario de un producto no pueda ser igual al color principal del mismo producto, para evitar información redundante en el catálogo.
-
-### 4.2. Mapa de historias de usuario (opcional)
-
-### 4.3. Requisitos no funcionales (opcional)
-
-#### R.N.F.01. Tiempo de respuesta en consultas del catálogo
-
-- **Como:** Cliente.
-- **Quiero:** Que las consultas y el filtrado de productos por nombre, precio o disponibilidad respondan en menos de 2 segundos.
-- **Para:** Navegar por el catálogo de forma fluida sin tiempos de espera que dificulten la compra.
-
-#### R.N.F.02. Protección de credenciales y datos de acceso
-
-- **Como:** Administrador.
-- **Quiero:** Que las contraseñas de los usuarios (`contraseña`) se almacenen de forma cifrada y que nunca se expongan en texto plano en las consultas del sistema.
-- **Para:** Garantizar la privacidad y la seguridad de las cuentas de los clientes y empleados.
-
-#### R.N.F.03. Integridad transaccional en pedidos y pagos
-
-- **Como:** Gerente de la tienda.
-- **Quiero:** Que el registro de pedidos, sus líneas de detalle, los pagos y las actualizaciones de stock se ejecuten de forma atómica (propiedades ACID).
-- **Para:** Evitar inconsistencias en el inventario o en el cálculo de la deuda del cliente ante posibles fallos del sistema durante una compra.
-
-#### R.N.F.04. Compatibilidad con el gestor de base de datos
-
-- **Como:** Administrador.
-- **Quiero:** Que la persistencia de datos, restricciones declarativas, procedimientos y disparadores funcionen íntegramente sobre un servidor de bases de datos MariaDB.
-- **Para:** Asegurar la portabilidad, el despliegue estandarizado y el cumplimiento de la normativa técnica del sistema.
-
-#### R.N.F.05. Usabilidad y diseño adaptable de la interfaz web
-
-- **Como:** Cliente.
-- **Quiero:** Que la interfaz web de la tienda sea intuitiva y se adapte correctamente tanto a ordenadores como a dispositivos móviles.
-- **Para:** Poder consultar el catálogo, realizar pedidos y gestionar devoluciones cómodamente desde cualquier dispositivo.
 
 ---
 
