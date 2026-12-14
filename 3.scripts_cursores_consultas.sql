@@ -1,18 +1,13 @@
 
--- R.F.1: Deuda del cliente (pedidos enviados pero no pagados completamente)
+-- R.F.1: Deuda acumulada del cliente en todos sus pedidos
 SELECT
     c.id AS clienteId,
     CONCAT(u.nombre, ' ', u.apellidos) AS cliente,
     u.email,
-    COALESCE(SUM(f_importePorPagar(p.id)), 0) AS deudaPedidosEnviados
+    f_deuda(c.id) AS deudaAcumulada
 FROM Clientes c
 JOIN Usuarios u ON c.usuarioId = u.id
-LEFT JOIN Pedidos p
-    ON p.clienteId = c.id
-    AND p.fechaEnvio IS NOT NULL
-    AND f_estadoPago(p.id) = 'PENDIENTE'
-GROUP BY c.id, u.nombre, u.apellidos, u.email
-ORDER BY deudaPedidosEnviados DESC;
+ORDER BY deudaAcumulada DESC;
 
 -- R.F.2: Información del precio total de cada pedido
 SELECT
