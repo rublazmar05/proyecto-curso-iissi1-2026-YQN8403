@@ -6,7 +6,7 @@ BEFORE INSERT ON Clientes FOR EACH ROW
 BEGIN
     IF EXISTS (SELECT 1 FROM Empleados
                WHERE usuarioId = NEW.usuarioId) THEN
-        SIGNAL SQLSTATE '45009'
+        SIGNAL SQLSTATE '45008'
         SET MESSAGE_TEXT = 'Un empleado no puede ser cliente';
     END IF;
 END //
@@ -18,7 +18,7 @@ BEFORE INSERT ON Empleados FOR EACH ROW
 BEGIN
     IF EXISTS (SELECT 1 FROM Clientes
                WHERE usuarioId = NEW.usuarioId) THEN
-        SIGNAL SQLSTATE '45009'
+        SIGNAL SQLSTATE '45008'
         SET MESSAGE_TEXT = 'Un cliente no puede ser empleado';
     END IF;
 END //
@@ -85,12 +85,12 @@ BEGIN
     DECLARE fechaPedido DATE;
 
     SELECT fechaRealizacion INTO fechaPedido
-    FROM Pedidos
+    FROM pedidos
     WHERE id = NEW.pedidoId;
 
     IF (DATEDIFF(NEW.fechaSolicitud, fechaPedido) NOT BETWEEN 0 AND 29) THEN
         SIGNAL SQLSTATE '45002'
-        SET MESSAGE_TEXT = 'La devolución debe solicitarse entre el día de la compra y los 29 días posteriores';
+        SET MESSAGE_TEXT = 'La devolución debe solicitarse entre el día de la realización del pedido y los 29 días posteriores';
     END IF;
 END //
 DELIMITER ;
@@ -115,7 +115,7 @@ END //
 DELIMITER ;
 
 -- RN 005
-DROP TRIGGER IF EXISTS t_asignarFechaEnvio40;
+
 
 DELIMITER //
 CREATE OR REPLACE TRIGGER t_pagoInicialEnvioInsert
@@ -134,8 +134,7 @@ BEFORE UPDATE ON Pedidos FOR EACH ROW
 BEGIN
     DECLARE precioTotal DECIMAL(10, 2);
 
-    IF NEW.fechaEnvio IS NOT NULL AND
-       (OLD.fechaEnvio IS NULL OR NEW.fechaEnvio <> OLD.fechaEnvio) THEN
+    IF NEW.fechaEnvio IS NOT NULL THEN
         SET precioTotal = f_precioTotal(OLD.id);
         IF precioTotal = 0 OR f_totalPagado(OLD.id) < 0.40 * precioTotal THEN
             SIGNAL SQLSTATE '45004'
@@ -185,7 +184,7 @@ BEGIN
     WHERE id = NEW.tallaId;
 
     IF (categoriaProducto <> categoriaTalla) THEN
-        SIGNAL SQLSTATE '45006'
+        SIGNAL SQLSTATE '45005'
         SET MESSAGE_TEXT =
             'La categoría del producto debe coincidir con la categoría de la talla';
     END IF;
@@ -205,7 +204,7 @@ BEGIN
     WHERE id = NEW.localId;
 
     IF (tipoLocal = 'ALMACÉN') THEN
-        SIGNAL SQLSTATE '45007'
+        SIGNAL SQLSTATE '45006'
         SET MESSAGE_TEXT =
             'No se permiten reseñas sobre almacenes';
     END IF;
@@ -225,7 +224,7 @@ BEGIN
     WHERE id = NEW.productoId;
 
     IF (colorPrincipal = NEW.colorId) THEN
-        SIGNAL SQLSTATE '45008'
+        SIGNAL SQLSTATE '45007'
         SET MESSAGE_TEXT =
             'El color secundario no puede coincidir con el color principal';
     END IF;
