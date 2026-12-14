@@ -206,7 +206,8 @@ AND v1.valoracionMedia = (
     WHERE v3.localId = v1.localId
         AND v3.pedidosGestionados = v1.pedidosGestionados
 )
-ORDER BY v1.localId ASC;
+ORDER BY v1.localId ASC
+LIMIT 1;
 
 -- R.F.14: Reseñas y valoraciones negativas (< 5) de comercios y pedidos
 SELECT
