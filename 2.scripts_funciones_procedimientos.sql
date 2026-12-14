@@ -129,9 +129,20 @@ DELIMITER ;
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_producto_nuevo_color(prodId INT,
 	colId INT)
+	
 BEGIN
 	-- producto que voy a clonar
 	DECLARE producto ROW TYPE OF productos;
+	
+	-- para evitar crear productos del mismo color, la función no tendría mucho sentido
+	if ((SELECT colorPrincipalId
+	FROM productos
+	WHERE id = prodId) = colId) then
+		SIGNAL SQLSTATE '45009'
+		SET MESSAGE_TEXT = 'El color seleccionado ya existe';
+	END if;
+	
+	-- lo clono
 	SELECT * INTO producto
 		FROM productos
 		WHERE id = prodId;
@@ -191,7 +202,7 @@ RETURNS DECIMAL(4, 2)
 	RETURN COALESCE((SELECT ROUND(AVG(Pedidos.valoracion), 2)
 		FROM Pedidos
 		WHERE Pedidos.empleadoId = empId
-		    AND Pedidos.valoracion IS NOT NULL), 0);
+		    AND Pedidos.valoracion IS NOT NULL), 5);
 	END;
 //
 DELIMITER ;
@@ -204,7 +215,7 @@ BEGIN
 	if (SELECT COUNT(f_estadoPago(pedidos.id)) FROM pedidos
 		WHERE pedidos.clienteId = cliId AND f_estadoPago(pedidos.id) = 'PENDIENTE'
 		GROUP BY pedidos.clienteId) IS NULL then
-			SIGNAL SQLSTATE '45003'
+			SIGNAL SQLSTATE '45010'
 			SET MESSAGE_TEXT = 'El cliente seleccionado no tiene deudas';
 	END if;
 	FOR ped IN (SELECT * FROM pedidos
@@ -223,8 +234,12 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE p_oferta_de_temporada(temp VARCHAR(32), descuento DECIMAL(3,2), ffin DATE)
 BEGIN
 	if (descuento > 0.2) then
-		SIGNAL SQLSTATE '45004'
+		SIGNAL SQLSTATE '45011'
 		SET MESSAGE_TEXT = 'Descuento de temporada excesivamente alto';
+	END if;
+	if (NOT temp = 'PRIMAVERA' OR NOT temp = 'VERANO' OR NOT temp = 'OTOÑO' OR NOT temp = 'INVIERNO' OR NOT temp = 'POLIVALENTE') then
+		SIGNAL SQLSTATE '45012'
+		SET MESSAGE_TEXT = 'La temporada indicada no existe';
 	END if;
 	FOR prod IN (SELECT *
 		FROM productos
@@ -248,10 +263,10 @@ BEGIN
 	AND pedidos.fechaEnvio IS NOT NULL
 	AND TIMESTAMPDIFF(DAY, pedidos.fechaEnvio, CURRENT_DATE) <= 30), 0) > 5000) THEN
 		UPDATE empleados
-		SET salario = salario * (100 + subida) / 100
+		SET salario = salario * (1 + subida)
 		WHERE id = empId;
 	ELSE 
-		SIGNAL SQLSTATE '45004'
+		SIGNAL SQLSTATE '45013'
 			SET MESSAGE_TEXT = 'El empleado no cumple los requisitos para una subida de sueldo';
 	END if;
 END;
@@ -295,5 +310,3 @@ RETURNS DECIMAL(10, 2)
 	END;
 //
 DELIMITER ;
-
-
