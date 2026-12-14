@@ -240,7 +240,7 @@ VALUES
 -- PRUEBAS DE TRIGGERS (tras el poblado inicial)
 -- Ejecutar cada prueba por selección. Si el cliente SQL se detiene al dar el
 -- error esperado, ejecutar ROLLBACK en la misma sesión antes de continuar.
-\*
+/*
 -- Disyunción (45009). El usuario 2 ya es empleado.
 INSERT INTO Clientes (usuarioId, direccionEnvio) VALUES (2, 'Calle Mayor 1');
 
@@ -309,4 +309,4 @@ VALUES (1, 2, 'Servicio', 'Buena atención', 8);
 
 -- RN-009 (45008). El blanco ya es el color principal del producto 1.
 INSERT INTO ColoresSecundarios (productoId, colorId) VALUES (1, 2);
-*\
+*/
