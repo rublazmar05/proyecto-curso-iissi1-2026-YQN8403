@@ -570,7 +570,7 @@ quiero que el color secundario de un producto no pueda ser igual al color princi
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_9_1.svg)
+![Diagrama de clases UML del sistema KUMAFU](imagenes/kumafu_UML_9_1_1.svg)
 
 ### 5.2. Escenarios de prueba
 
