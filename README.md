@@ -137,7 +137,7 @@ Este glosario recoge los términos específicos del dominio de KUMAFU, ordenados
 #### R.F.1. Deuda del cliente
 
 - **Como:** administrador.
-- **Quiero:** conocer cuánto dinero debe un cliente a la empresa entre todos sus pedidos enviados, pero no pagados completamente.
+- **Quiero:** conocer cuánto dinero debe un cliente a la empresa entre todos sus pedidos, independientemente de su estado de envío.
 - **Para:** saber qué clientes son de mayor confianza.
 
 #### R.F.2. Información del precio total
