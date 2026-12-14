@@ -63,7 +63,7 @@ CREATE TABLE Resenas (
     clienteId INT,
     localId INT NOT NULL,
     asunto VARCHAR (63) NOT NULL,
-    comentario TEXT NOT NULL,
+    comentario TEXT,
     valoracion INT (2) NOT NULL CHECK (valoracion >= 1 AND valoracion <= 10) ,
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON DELETE SET NULL
@@ -145,7 +145,7 @@ CREATE TABLE Pedidos (
     id INT PRIMARY KEY AUTO_INCREMENT,
 	clienteId INT,
     empleadoId INT,
-    fechaRealizacion DATE NOT NULL DEFAULT (CURRENT_DATE()),
+    fechaRealizacion DATE NOT NULL,
     fechaEnvio DATE,
     fechaEntrega DATE,
     comentario TEXT,
