@@ -275,7 +275,7 @@ ROLLBACK;
 -- Solicitud anterior a la compra.
 INSERT INTO Devoluciones (pedidoId, fechaSolicitud) VALUES (4, '2026-11-21');
 -- Solicitud exactamente 30 días después.
-INSERT INTO Devoluciones (pedidoId, fechaSolicitud) VALUES (4, '2026-12-22');
+INSERT INTO Devoluciones (pedidoId, fechaSolicitud) VALUES (1, '2028-12-22');
 
 -- RN-004 (45003). Primer pago parcial de un pedido inferior a 500 €.
 INSERT INTO Pagos (pedidoId, cantidad) VALUES (4, 10.00);
@@ -285,16 +285,16 @@ INSERT INTO Pagos (pedidoId, cantidad) VALUES (5, f_precioTotal(5));
 
 -- RN-005 (45004). Crear un pedido con fecha de envío.
 INSERT INTO Pedidos (clienteId, empleadoId, fechaRealizacion, fechaEnvio)
-VALUES (6, 2, '2026-11-01', '2026-11-02');
+VALUES (6, 4, '2026-11-01', '2026-11-02');
 
 -- RN-005 (45004). Enviar el pedido 4 sin haber recibido ningún pago.
-UPDATE Pedidos SET fechaEnvio = '2026-11-23' WHERE id = 4;
+UPDATE Pedidos SET fechaEnvio = '2026-12-15' WHERE id = 4;
 
 -- RN-006. El trigger corrige el precio incorrecto sin lanzar excepción.
 START TRANSACTION;
 INSERT INTO LineasPedido (pedidoId, productoConTallaId, cantidadProducto, precioUnitario)
-VALUES (4, 2, 1, 999.00);
-SELECT precioUnitario FROM LineasPedido WHERE pedidoId = 4 AND productoConTallaId = 2;
+VALUES (4, 5, 1, 999.00);
+SELECT precioUnitario FROM LineasPedido WHERE pedidoId = 4 AND productoConTallaId = 5;
 -- Resultado esperado: 14.39 (15.99 con un 10 % de descuento).
 ROLLBACK;
 
